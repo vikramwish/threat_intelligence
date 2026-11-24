@@ -1,0 +1,1288 @@
+{
+  "profile": {
+    "uuid": "011adc73-51df-4388-911c-795aadf95e5d",
+    "metadata": {
+      "title": "SL5 Standard for AI Security - Integrated Security Control Profile",
+      "last-modified": "2026-11-13T00:00:00.000Z",
+      "version": "0.1.3",
+      "oscal-version": "1.1.3",
+      "roles": [
+        {
+          "id": "creator",
+          "title": "Document Creator"
+        },
+        {
+          "id": "contact",
+          "title": "Contact"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "58d041e7-96f0-412a-8c44-9e6c4439820e",
+          "type": "organization",
+          "name": "Security Level 5",
+          "email-addresses": [
+            "standard@sl5.org"
+          ],
+          "links": [
+            {
+              "href": "https://sl5.org",
+              "rel": "homepage"
+            }
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "creator",
+          "party-uuids": [
+            "58d041e7-96f0-412a-8c44-9e6c4439820e"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://standard.sl5.org/cite",
+          "rel": "citation"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "rel": "license"
+        },
+        {
+          "href": "https://standard.sl5.org/license",
+          "rel": "license-notice"
+        }
+      ],
+      "props": [
+        {
+          "name": "keywords",
+          "value": "AI Security, Frontier AI, Nation-State Security, NIST SP 800-53, NIST SP 800-161, Integrated Security Control Profile"
+        }
+      ],
+      "remarks": "The CC BY 4.0 grant applies to SL5-authored selections, parameter assignments, and supplemental guidance only. Imported or transcribed NIST material retains its NIST public-domain/CC0 provenance; see the linked license notice."
+    },
+    "imports": [
+      {
+        "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/78650f02ad9321bb7b817846f8fbd4f2bcd620de/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "ac-2",
+              "ac-2.13",
+              "ac-3",
+              "ac-3.2",
+              "ac-4",
+              "ac-4.15",
+              "ac-4.9",
+              "cm-7",
+              "cm-7.5",
+              "ia-3",
+              "ir-4",
+              "pe-19",
+              "pe-19.1",
+              "pe-2",
+              "pe-2.3",
+              "pe-3",
+              "pe-3.8",
+              "pm-12",
+              "ps-2",
+              "ps-3",
+              "ps-6",
+              "ra-3",
+              "sa-11",
+              "sa-17",
+              "sa-20",
+              "sa-21",
+              "sa-4",
+              "sc-12",
+              "sc-13",
+              "sc-15",
+              "sc-15.3",
+              "sc-28",
+              "sc-28.3",
+              "sc-29",
+              "sc-32",
+              "sc-49",
+              "sc-7",
+              "sc-7.10",
+              "sc-7.21",
+              "sc-8",
+              "sc-8.1",
+              "sc-8.5",
+              "si-3",
+              "si-3.10",
+              "si-4",
+              "si-7",
+              "si-7.10",
+              "si-7.15",
+              "si-7.9",
+              "sr-10",
+              "sr-11",
+              "sr-3",
+              "sr-3.1",
+              "sr-3.3",
+              "sr-5",
+              "sr-5.2",
+              "sr-6",
+              "sr-9",
+              "sr-9.1"
+            ]
+          }
+        ]
+      },
+      {
+        "href": "catalogs/NIST_SP-800-161r1-upd1_sr-13_catalog.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "sr-13"
+            ]
+          }
+        ]
+      }
+    ],
+    "modify": {
+      "set-parameters": [
+        {
+          "param-id": "ac-04_odp",
+          "values": [
+            "All external data must be isolated in staging area; transfer to internal systems permitted only for data that completes screening successfully; data that fails screening must be quarantined and prevented from transfer"
+          ]
+        },
+        {
+          "param-id": "ac-04.09_odp.01",
+          "values": [
+            "Data quarantined by automated detection systems (AC-4(15))"
+          ]
+        },
+        {
+          "param-id": "ac-04.09_odp.02",
+          "values": [
+            "Automated detection systems flag content as potentially malicious; detection systems encounter processing errors or ambiguous cases"
+          ]
+        },
+        {
+          "param-id": "ac-04.15_odp.01",
+          "values": [
+            "Adversarial content (poisoning attempts, jailbreak attempts, adversarial examples)"
+          ]
+        },
+        {
+          "param-id": "ia-03_odp.01",
+          "values": [
+            "AI accelerators within Weight Enclaves"
+          ]
+        },
+        {
+          "param-id": "ia-03_odp.02",
+          "values": [
+            "Local; remote; network connection"
+          ]
+        },
+        {
+          "param-id": "pe-02.03_odp.01",
+          "values": [
+            "Formal access authorizations for all information contained within the system"
+          ]
+        },
+        {
+          "param-id": "pe-03.08_odp",
+          "values": [
+            "All Red Zone entry and exit points"
+          ]
+        },
+        {
+          "param-id": "ps-02_odp",
+          "values": [
+            "Annually and upon significant changes to position duties or access requirements"
+          ]
+        },
+        {
+          "param-id": "ps-03_odp.01",
+          "values": [
+            "Rescreening frequency rises with a position's access, on the schedule the organization's vetting path sets, and a more sensitive position is never rescreened less often than a less sensitive one. Rescreen upon role change requiring a higher designation or upon triggering events from continuous monitoring."
+          ]
+        },
+        {
+          "param-id": "ps-06_odp.01",
+          "values": [
+            "Annually"
+          ]
+        },
+        {
+          "param-id": "ps-06_odp.02",
+          "values": [
+            "Upon a change in position designation, upon rescreening per PS-3, when agreements are updated, or annually"
+          ]
+        },
+        {
+          "param-id": "sc-07_odp",
+          "values": [
+            "Not applicable - SL5 Network contains no publicly accessible system components"
+          ]
+        },
+        {
+          "param-id": "sc-07.21_odp.01",
+          "values": [
+            "Weight Enclaves (air-gapped subnetworks hosting covered models and weight-accessing systems)"
+          ]
+        },
+        {
+          "param-id": "sc-07.21_odp.02",
+          "values": [
+            "Model training, inference, fine-tuning, mechanistic interpretability, and other operations requiring direct weight access"
+          ]
+        },
+        {
+          "param-id": "sc-08.01_odp",
+          "values": [
+            "Prevent unauthorized disclosure; detect changes"
+          ]
+        },
+        {
+          "param-id": "sc-08.05_odp.01",
+          "values": [
+            "Protected Distribution System per CNSSI 7003 [8]"
+          ]
+        },
+        {
+          "param-id": "sc-08.05_odp.02",
+          "values": [
+            "Prevent unauthorized disclosure; detect changes to information"
+          ]
+        },
+        {
+          "param-id": "sc-15.03_odp.01",
+          "values": [
+            "All systems and devices"
+          ]
+        },
+        {
+          "param-id": "sc-15.03_odp.02",
+          "values": [
+            "Red Zones"
+          ]
+        },
+        {
+          "param-id": "sc-28.03_odp.01",
+          "values": [
+            "Hardware-protected key store"
+          ]
+        },
+        {
+          "param-id": "sc-29_odp",
+          "values": [
+            "Inline network encryptors at facility boundaries (at least two encryptors from different suppliers per inter-facility connection)"
+          ]
+        },
+        {
+          "param-id": "sc-49_odp",
+          "values": [
+            "AI accelerator secure execution environment; host system"
+          ]
+        },
+        {
+          "param-id": "si-07.10_odp.01",
+          "values": [
+            "AI accelerators within Weight Enclaves"
+          ]
+        },
+        {
+          "param-id": "si-07.10_odp.02",
+          "values": [
+            "Cryptographic verification using manufacturer-provisioned keys; hardware-protected firmware storage"
+          ]
+        },
+        {
+          "param-id": "si-07.15_odp",
+          "values": [
+            "All code executing on AI accelerators within Weight Enclaves, including operator binaries"
+          ]
+        }
+      ],
+      "alters": [
+        {
+          "control-id": "ac-3.2",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Organizations define privileged commands and actions requiring dual authorization based on their operational context, with emphasis on operations involving covered models or cryptographic keys protecting them. Dual authorization reduces single-actor compromise risk, which is particularly important given the limitations of private-sector vetting against sophisticated adversaries. At least one person with the most sensitive designation (PS-2) must take part in dual authorization for weight operations.\n\nTechnical enforcement through cryptographic split-knowledge mechanisms or multi-party authorization workflows."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-4",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "External data may contain adversarial content including backdoor attacks in training data, jailbreak attempts in inference inputs, and malicious patterns in code (including inputs designed to compromise LLM-based code review or hardening systems). As models handle critical security engineering tasks and sensitive AI research, successful attacks could lead to sabotaged research, exfiltration of covered models, or compromised security outputs. Correlated supply chain attacks targeting both software and AI training data could amplify impact.\n\nThe organization enforces mandatory staging isolation: all external data is received into staging areas physically separated from internal systems. Transfer mechanisms enforce screening requirements, preventing bypass of the isolation boundary. Data remains isolated until automated screening validates it. This architecture prevents unscreened or malicious data from reaching internal systems."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-4.15",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Adversarial content designed to compromise AI models or data center operations constitutes unsanctioned information. Detection applies to all data that could be consumed as input by AI models: training datasets, evaluation data, prompts, code, configuration files, images, audio, video, and structured data. All supported modalities (text, images, video, audio, code, structured data) must be screened regardless of intended use.\n\nOrganizations determine detection thresholds through risk assessment (per RA-3), balancing false positives against false negatives. Risk-based tiering applies stricter thresholds to higher-risk data (e.g., training data, infrastructure code).\n\nDetection systems must resist adversarial bypass attacks. Robust adversarial content detection remains an open research problem; best-available defensive measures are insufficient against sophisticated adversaries. Organizations invest in research and development to advance detection capabilities, understanding that breakthroughs in adversarial robustness are necessary to fully address this threat. Section 1.3 highlights this as a key open question."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-4.9",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "The organization requires human review of quarantined data before making clearance or rejection decisions. The organization defines review scope based on operational capacity and false positive rates: either all quarantined data or a sample sufficient to validate detection effectiveness.\n\nHuman reviews provide oversight of automated detection, enabling identification of false positives, confirmation of true detections, and discovery of attack patterns not yet captured by automated mechanisms. Higher-risk data receives more intensive review."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-7.5",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Weight Enclaves employ deny-all, permit-by-exception policies ensuring only vetted code executes with direct access to covered models. Authorized software undergoes testing and evaluation appropriate to the nation-state threat model (see SA-11) and cryptographic signing per SC-12 before deployment. Interactive coding environments are prohibited within Weight Enclaves; all code must complete testing and signing before enclave deployment.\n\nThe broader SL5 Network (outside Weight Enclaves) supports rapid prototyping and experimentation by enabling the execution of code that has not passed the full human review process. A primary use case is automated AI R&D where covered models generate and execute research experiments; these experiments execute in confined physical or virtual machine environments with limited privileges in the broader SL5 Network, not within Weight Enclaves. Organizations apply allow-by-exception principles for software executing outside confined environments, balancing development velocity with security."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-3",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI accelerators authenticate using cryptographic mechanisms anchored in a hardware root of trust. For distributed operation, accelerators authenticate each other before exchanging data, without host-mediated trust.\n\nAccelerators support remote attestation: cryptographically proving their identity and configuration state to remote parties. Attestation enables data providers to verify they are communicating with a legitimate accelerator running authorized firmware before sending sensitive data. Boot measurements collected during secure boot are signed using hardware-protected keys, creating a cryptographic proof that can be verified without trusting the host."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-19.1",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Red Zones implement TEMPEST emanations countermeasures informed by TEMPEST/1-92: RF shielding and dedicated power conditioning that prevent electromagnetic signal egress and power-line analysis [9], [17]. In addition, this standard requires that Red Zone shielding and power conditioning resist adversary-controlled active signals, including inbound signal injection used to influence system behavior, and that emissions policies define the permitted energy flows across each Red Zone boundary in both directions. See Section 2 (ICD 705 Facility Requirements) for construction details."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-2.3",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Unescorted Red Zone access requires both formal physical-access authorization and vetting in proportion to what the person can reach (PS-3). Wherever covered model weights or the keys protecting them can be reached, that vetting is for the most sensitive designation (PS-2). Two authorized individuals must be present at all times (two-person integrity). Anyone without both conditions, including vendors, requires continuous escort by an authorized person who meets them, with all activities logged."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-3.8",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "All Red Zone entry points use access control vestibules (mantraps) with interlocking doors, multi-factor authentication, and anti-tailgating sensors. Mantraps prevent tailgating\u2014following an authorized person through a door\u2014and credential sharing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pm-12",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Continuous monitoring gets more intensive as a position's access grows, from account auditing and, where the law allows, periodic criminal checks for the least sensitive positions to intensive monitoring of compartmented system interactions for the most sensitive. The organization keeps its own monitoring under a government partnership (PS-3); government vetting adds to it.\n\nThe insider threat program coordinates information security, personnel security, legal, HR, and physical security. Escalation triggers protective actions including access suspension (per AC-2(13)) when risk indicators emerge."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-2",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "The organization designates every position by risk, based on its access to covered models and security-critical infrastructure. Positions with custody of covered model weights or of the cryptographic keys protecting them receive the most sensitive designation. How positions are graded below that depends on the vetting path the organization uses (PS-3)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-3",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Personnel with unescorted access to Weight Enclaves must be vetted in proportion to that access. Vetting for the most sensitive positions is an active area of research, and Security Level 5 is developing two paths to meet it [21].\n\nThe first is a formal government partnership that relies on existing government investigation and adjudication authorities. This provides the strongest assurance but requires government participation and may depend on new legal authority.\n\nThe second is the Sensitivity Levels (SenL) Framework, an industry-adapted vetting model that labs can deploy without government participation, though it would benefit greatly from government information-sharing. SenL classifies personnel into levels (SenL-1 through SenL-5) by the sensitivity of the access they hold.\n\nProvisional access during vetting requires compensating controls."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-6",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Access agreements get stricter as a position's access grows, within what the law allows. The organization keeps its own agreements under a government partnership (PS-3); government agreements add to them."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-11",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3]. Testing includes counterfeit detection, verification of component origins, examination of configuration settings, and physical inspection."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-17",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3]. Architecture decisions should address security and resilience considerations, including component selection strategies that enable availability through multiple supplier options."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-20",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for customized development of critical components where supply chain risk is unacceptable, including maintaining source code, build scripts, and tests to ensure continued maintenance capability."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-21",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for screening personnel with access to hardware development environments or critical components, including validation processes for both internal developers and key personnel from system integrators. External developer personnel are designated by risk in the same way as internal staff (PS-2)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-4",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI Accelerator Security Features: Acquisition contracts for AI accelerators specify hardware security features as functional requirements: integrated root-of-trust with hardware-provisioned identity (SC-28(3)), device-controlled memory isolation (SC-49), interconnect encryption (SC-8(1)), execution integrity verification (SI-7(9), SI-7(10), SI-7(15)), attestation capability (IA-3), and tamper protection (SR-9, SR-9(1)).\n\nThese features require advance engagement with chip providers\u2014security features must be designed into silicon before tapeout. Organizations communicate requirements during architecture and design phases, not after chips are available, and include provisions for pre-acceptance assessment (SR-5(2)).\n\nShielded Rack Enclosures: Nation-state adversaries can extract sensitive information from electromagnetic emissions. Advanced AI models could potentially modulate EM emissions for covert communication. Facility-level shielding (per Section 2) protects the perimeter; shielded rack enclosures provide defense in depth or internal compartmentalization.\n\nShielded rack enclosures meeting the NSA 94-106 Figure 1 attenuation requirements at each of its test frequencies (1 kHz through 10 GHz) [10], or an equivalent verified design, are required for systems within Weight Enclaves processing covered models. Organizations may deploy shielded racks for other systems based on threat modeling."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-13",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "This standard requires post-quantum (quantum-resistant) cryptographic algorithms for inline network encryptors at inter-facility boundaries per SC-8(1); the specific algorithms are selected in accordance with current guidance from a recognized national cryptographic authority and are not fixed by this standard. Cryptographic uses and types for other contexts are specified by applicable frameworks and organizational policies (CNSSI 1253 requires NIST FIPS-compliant key-management processes for unclassified NSS [4]; CNSS Policy 15 requires NSA-approved cryptography to protect national security systems [27])."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-15.3",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "No wireless devices or collaborative computing devices (cameras, microphones, video conferencing) are permitted in Red Zones. All equipment must be hardwired with wireless capabilities physically removed or disabled."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-28.3",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI accelerators within Weight Enclaves provide a dedicated secure element for cryptographic keys used in encrypted data paths and attestation. The host system cannot access this key storage.\n\nHardware-provisioned identity keys (e.g., e-fuse keys embedded during manufacturing) serve as the accelerator\u2019s unforgeable identity, enabling the accelerator to prove its identity to remote parties."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-29",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "The organization deploys at least two inline network encryptors from different suppliers in series for each inter-facility connection, consistent with the NSA \u201cRule of Two\u201d [11]. Different suppliers means different manufacturers or companies producing the encryptors. This heterogeneity protects against supplier-specific implementation vulnerabilities in firmware, hardware design, key management implementations, or protocol handling. Supplier diversity alone does not provide cryptographic diversity: the two layers must not share a cryptographic hardness assumption, so each encryptor implements quantum-resistant protection from a different algorithm family (e.g., a lattice-based KEM in one layer and a symmetric pre-shared-key construction or code-based KEM in the other), ensuring a single cryptanalytic breakthrough cannot defeat both layers."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-32",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Weight Enclaves constitute separate physical and logical domains within the SL5 Network. This partitioning protects covered models from unauthorized access by other SL5 Network components while enabling interactions through managed interfaces per SC-7(21). Separation is enforced through network segmentation, access controls, and physical isolation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-49",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI accelerators within Weight Enclaves implement hardware-enforced separation establishing the accelerator as an independent security domain from the host. The accelerator prevents memory access from the host to regions containing sensitive data via DMA or other mechanism. This configuration is controlled by the accelerator and not the host. The host cannot override these policies even with privileged access."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "The SL5 Network encompasses SL5 model development, training, and deployment operations. External network connections are prohibited to prevent unauthorized access and exfiltration while supporting SL5 activities.\n\nThe SL5 Network may span multiple physical locations connected through managed interfaces with encrypted channels. Network access locations implement physical security per PE family controls."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.10",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Organizations prevent exfiltration of covered models through physical bandwidth limitation on outbound flows from Weight Enclaves. Hardware-enforced rate limiting provides deterministic throughput caps that prevent weight exfiltration, even if attempts go undetected. This assumes covered models are substantially larger than required outputs crossing the boundary; if this assumption does not hold, alternative controls are required. Limits are calibrated based on model size and organizational threat model to make weight exfiltration infeasible within acceptable time scales.\n\nBoundary bandwidth may be preserved through multiple strategies: placing systems requiring high data volumes within the Weight Enclave per SC-7(21) to avoid boundary bandwidth consumption entirely, or minimizing outbound data volume by processing outputs within the Weight Enclave before transfer. Examples include stripping thinking tokens from inference responses, aggregating results, extracting only necessary information, or exfiltrating high-level experiment plans to be implemented by less capable models running in the broader SL5 Network.\n\nOrganizations implement additional exfiltration prevention mechanisms, such as bandwidth accounting and monitoring, detection and response capabilities per SI-4 and IR-4, monitoring for steganography, and traffic profile analysis. Physical bandwidth limitation serves as the hard cap that bounds exfiltration risk even if other mechanisms are bypassed or detection fails."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.21",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Weight Enclaves isolate systems requiring direct access to covered models within the SL5 Network. This isolation protects against weight exfiltration while enabling operations such as training, inference, fine-tuning, and mechanistic interpretability. Boundary protection mechanisms enable code deployment and API access while preventing weight exfiltration.\n\nEach Weight Enclave resides in a single physical facility. Multiple Weight Enclaves may be established at different facilities, but may not be directly connected via network. Transfers exceeding the Weight Enclave outbound bandwidth limit must occur via encrypted physical media with appropriate physical safeguards. This has significant implications for geographically distributed training; Section 1.3 highlights this as a key open question.\n\nSystems not requiring direct weight access operate outside Weight Enclaves, including lower-risk models. Weight Enclaves execute only authorized software (CM-7(5))."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-8.1",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Accelerator Interconnect Encryption: AI accelerators within Weight Enclaves cryptographically protect all data transmitted over chip-to-chip interconnects (e.g., NVLink, UALink, custom fabrics). Hardware-level encryption prevents interception from physical interconnects during distributed operation.\n\nInterconnect encryption protects data between accelerators; end-to-end encryption (where data arrives encrypted from origin and is re-encrypted before host-accessible export) protects data from host access at trust boundary crossings. Both are required. The accelerator must revoke host memory access before decrypting incoming data and complete encryption before restoring host access.\n\nInter-Facility Encryption: The organization implements cryptographic protection for all inter-facility network traffic within the SL5 Network using inline network encryptors deployed at facility boundaries. Inline network encryptors must implement post-quantum (quantum-resistant) cryptographic algorithms. The organization selects specific algorithms and parameters in accordance with current guidance from a recognized national cryptographic authority (e.g., NIST post-quantum cryptography standards or the NSA CNSA 2.0 suite [25], [26]); this standard does not mandate a specific algorithm. Whether or not FIPS-validated, each inline network encryptor must implement protections equivalent to the non-algorithm requirements of FIPS 140-3 Security Level 3 [28], including tamper-resistant and tamper-evident physical protection, identity-based operator authentication, self-tests, and secure management and zeroization of sensitive security parameters. Key management procedures must securely provision, synchronize where applicable, rotate, recover, revoke, and zeroize keys across corresponding endpoints; plaintext secret or private key entry or output requires a trusted channel and split knowledge. The organization deploys at least two inline network encryptors from different suppliers in series at each inter-facility connection per SC-29."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-8.5",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "All Weight Enclave network traffic leaving the Red Zone perimeter requires PDS per CNSSI 7003. Unlike standard SCIF requirements (which apply only to unencrypted traffic), SL5 requires PDS for all Weight Enclave traffic including encrypted inter-building connections."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-3",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Adversarial content in AI model inputs (poisoned training data, jailbreak attempts, adversarial examples) is treated as malicious code. Standard malicious code protection mechanisms apply, including automated detection updates, alerting, and false positive handling."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-3.10",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "The organization retains samples of detected adversarial content for analysis to understand attack mechanisms and improve detection capabilities. Analysis techniques vary based on attack type and available research, as effective analysis methods for adversarial AI content remain an active research area.\n\nAnalysis results feed continuous improvement: updating detection systems, refining thresholds, and identifying detection vulnerabilities. The organization tracks attack patterns and collects indicators of compromise (IOCs) from internal detections and external threat intelligence sources, distributing IOCs to detection developers, reviewers, and security operations.\n\nThe organization tracks which data was screened with which detector versions to enable re-scanning when detection capabilities improve significantly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.10",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI accelerators accept only manufacturer-signed firmware, verified using keys embedded in hardware during manufacturing. The accelerator rejects unsigned or incorrectly signed firmware even with full host system access.\n\nFirmware protection is essential because firmware implements all other security mechanisms. If an attacker can modify firmware, they can disable memory isolation, attestation, and encrypted data paths."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.15",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI accelerators verify that code is cryptographically signed before execution. This extends beyond firmware to operator binaries composing workload execution.\n\nThe organization ensures that approved workloads cannot be exploited by a compromised host to exfiltrate confidential information. Beyond verifying that individual operations do not leak data, this requires preventing composition attacks where small operations are sequenced to construct exfiltration channels.\n\nExample approaches include task sequence verification, where firmware ensures operations execute in an approved sequence preventing a host from constructing malicious workflows, and restricting workloads to fused kernels that have been verified to not exfiltrate data individually or through composition.\n\nOrganizations implement continuous attestation verification with tamper-evident logging."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.9",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI accelerators verify boot integrity using hardware-based mechanisms rooted in the hardware root-of-trust. Boot measurements are stored for attestation (IA-3), enabling remote verification that the accelerator booted with authorized firmware. Boot process verification for other system components is specified by applicable frameworks (CNSSI 1253 specifies boot integrity verification for all components that support it) and organizational policies."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-10",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for physical inspection of critical hardware components prior to initial use and periodically thereafter, using techniques such as radiographic examination, material analysis, and electrical testing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-11",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for prevention of counterfeit components through use of qualified bidders lists (QBL) and qualified manufacturers lists (QML). While not available to private companies unless contracting for the government, the Trusted Foundry program could be useful for some components if government cooperation is available [22]."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-13",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for maintaining a comprehensive, criticality-based inventory of all suppliers documenting supplier identities, products provided, and assigned risk levels."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-3.1",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for diversifying the supply base to eliminate single points of failure, particularly for critical components where feasible. Where market constraints limit supplier diversity, apply compensating supply chain risk mitigations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-3.3",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for contractual flow-down of security requirements from prime contractors to relevant sub-tier contractors throughout the supply chain, with due diligence on upstream dependencies including fourth- and fifth-party suppliers."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-5.2",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Organizations assess a sample of AI accelerators before acceptance to verify that hardware security features function as specified: that memory isolation prevents host access, attestation produces valid cryptographic proofs, and firmware verification rejects unsigned code."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-6",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for rigorous, continuous assessment of all suppliers against consistent baseline criteria evaluating security, integrity, resilience, quality, trustworthiness, and authenticity."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-9",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "AI accelerators within Weight Enclaves implement comprehensive tamper protection. Sensitive data must exist unencrypted during computation, making the compute cores attractive targets for physical attack. Tamper protection extends to all contexts where confidential data exists in plaintext\u2014not just the root-of-trust components.\n\nSpecific mechanisms are determined based on threat model and risk assessment. Detection mechanisms identify tampering attempts; response mechanisms may include zeroization of sensitive data."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-9.1",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "name": "sl5-guidance",
+                  "ns": "https://sl5.org/ns/oscal",
+                  "class": "sl5-supplemental-guidance",
+                  "prose": "Chip providers employ anti-tamper technologies throughout the accelerator development lifecycle, including design, manufacturing, and integration phases. An attacker who can modify the chip during manufacturing can install hardware backdoors that bypass all other security mechanisms."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "0f8768c4-df6e-5630-9ecf-90fb131e1ec9",
+          "title": "Introduction: About Security Level 5",
+          "description": "Security Level 5 is a non-profit cross-industry effort working to ensure frontier AI infrastructure can achieve nation-state-level security by 2028/2029. We are a core team of engineers and security strategists leading a 100-person technical track (comprising security engineers from frontier AI labs, government security specialists, and datacenter colocation providers) alongside an executive track of AI industry security leaders providing steering input. Security Level 5 is named after the highest security level in RAND's Securing AI Model Weights framework: the level the standard exists to make reachable.\nOver the past nine months, we have conducted a series of workshops and research programs to clarify what it takes to reach Security Level 5 in a way that is sensitive to competitive pressures, the need to maintain speed of innovation, and the reality of a rapidly shifting threat landscape. Our mission is to create the optionality for frontier AI labs to reach Security Level 5 in the coming years, and to be able to activate that security level within six months of choosing to do so.\nIn service of that mission, we have convened this broad task force to clarify what needs to be done, and in particular what needs to be done early, to preserve that optionality. This standard represents one output of that collaborative effort.\nFor more information or to engage with our work, contact us at standard@sl5.org or visit sl5.org.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "introduction:about-security-level-5"
+            }
+          ]
+        },
+        {
+          "uuid": "36b9e431-12b8-50da-9a57-cf5e20eed604",
+          "title": "Introduction: About This Document",
+          "description": "Security Level 5 (SL5) is a security posture for AI systems that could plausibly thwart top-priority operations by the world's most cyber-capable institutions: those with extensive resources, state-level infrastructure, and expertise years ahead of the public state of the art. The SL5 terminology originates from the RAND Corporation's 2024 report \"Securing AI Model Weights\" [1].\nVersion 0.1 of the SL5 standard focuses on requirements with long lead times: interventions that must be planned years in advance, such as facility construction, hardware procurement, and organizational capability development. We prioritize these requirements because preserving optionality for SL5 by 2028/2029 requires starting now. These capabilities cannot be retrofitted on short notice when the need becomes urgent. Some requirements represent significant departures from current-day standard practice. We believe bold measures are necessary for this level of security and see clear opportunities to optimize existing and novel solutions for the AI industry while addressing practical operational requirements. Our organization exists to begin paving this path. Some requirements approximate government security capabilities where private-sector approaches may be insufficient. We identify these gaps and note where government involvement may ultimately be necessary.\nThis standard was developed collaboratively with frontier AI laboratories, government partners, and security experts through sustained engagement over several months. As version 0.1, significant refinement is expected through continued stakeholder engagement. We explicitly invite frontier AI labs, government agencies, datacenter operators, and security researchers to engage with this work, whether through direct collaboration, feedback, or implementation experience. Please reach out through standard@sl5.org.\nThe SL5 Standard is an integrated security control profile for frontier AI infrastructure, anchored in NIST SP 800-53 Rev. 5 and extended with NIST SP 800-161 Rev. 1 Update 1 supply-chain controls and ICD 705-derived facility requirements [2], [3], [6], [7], [18], [19]. This is comparable in structure to high-assurance baselines such as FedRAMP High that combine requirements and guidance from multiple authorities rather than deriving every requirement from one publication. We use NIST SP 800-53 as the primary control vocabulary because it is a battle-tested framework familiar to high-security organizations. The profile format supports adoption by organizations already implementing NIST controls and clearly expresses the SL5-specific selection, parameter assignments, and supplemental guidance without restating an entire baseline.\nMany other security controls are necessary for SL5, including most controls from existing high-security baselines. Future revisions will provide detailed mappings from DoD Impact Level 6 (IL6) and its reference frameworks (FedRAMP High and CNSSI 1253) to SL5 requirements [4], [5]. The machine-readable OSCAL profile imports selected controls from the NIST SP 800-53 Rev. 5 catalog and a separately published local catalog for SR-13 from NIST SP 800-161 Rev. 1 Update 1 [2], [3]. Physical security requirements draw on ICD 705 and ICS 705-1 as a basis and are published as a separate normative section because they do not map cleanly to individual SP 800-53 controls [6], [7], [18], [19].",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "introduction:about-this-document"
+            }
+          ]
+        },
+        {
+          "uuid": "28f99b43-4093-51ff-a3f8-29ddd14736a2",
+          "title": "Threat Model",
+          "description": "The primary adversaries for SL5 systems are the top-priority operations of the world's most cyber-capable institutions\u2014operations comparable to 1,000 individuals with expertise years ahead of the public state of the art, spending years with budgets up to $1 billion, backed by state-level infrastructure and access developed over decades. A primary use case for SL5 is an AI lab approaching fully automated AI R&D. OpenAI has already announced they expect to have automated researchers by 2028 [23]. Anthropic's CEO has similarly noted that AI \"may be only 1\u20132 years away from a point where the current generation of AI autonomously builds the next\" [24]. At this stage, the economic value of frontier AI models derives increasingly from conducting internal automated R&D and accelerating scientific advances, more so than from serving the model to customers. Models capable of automating AI research could enable rapid recursive improvement in AI capabilities, with huge economic potential and significant implications for geopolitics. Nation-state adversaries have strong incentives to acquire such capabilities or prevent rivals from doing so.\nThe targets of SL5 protection are critical assets held by the frontier AI labs. These critical assets include \u201ccovered models\u201d\u2014frontier AI models passing capability thresholds designated by the organization as requiring SL5 protection, AI research and software that could enable adversaries to develop comparable capabilities, inputs (which could be used to poison or backdoor) and outputs (which could be used to distill or reverse engineer). The security objectives are the confidentiality, integrity, and availability of these critical assets.\nThe standard also addresses risks from misaligned or compromised AI models that may attempt to sabotage research or exfiltrate themselves, which constitute a distinct form of insider threat. Mitigations for this threat class substantially overlap with nation-state defenses; this revision does not include mitigations specific to misaligned AI, though future revisions will likely address this threat class more directly.\nAttack vectors include insider threats, supply chain compromise, physical intrusion, network exploitation, side-channel attacks, and adversarial inputs designed to compromise AI systems.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "threat-model:intro"
+            }
+          ]
+        },
+        {
+          "uuid": "3fceaadf-97cd-588d-96fb-fc68a186d4bd",
+          "title": "Security Architecture Overview",
+          "description": "This section summarizes the SL5 security architecture across five security streams: network, physical, machine, personnel, and supply chain.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "security-architecture:intro"
+            }
+          ]
+        },
+        {
+          "uuid": "c07bf8fd-217c-5b3a-984f-4a8bf2e46405",
+          "title": "Security Architecture Overview: Network Security",
+          "description": "The SL5 Network is air-gapped from external networks and supports model development, training, and internal deployment operations. The SL5 Network may span multiple geographically distributed facilities, including remote office locations (such as in San Francisco) and other datacenters connected via encrypted inter-facility links. All facilities must comply with all SL5 requirements including applicable ICD 705 guidance for physical security [6], [7], [18], [19].\n[Figure] Fig. 1. SL5 Network Architecture showing the relationship between Weight Enclaves, the broader SL5 Network, and inter-facility connections.\nWeight Enclaves provide additional isolation within the SL5 Network for systems with direct access to covered models. This separation enables stricter controls on the most sensitive assets\u2014covered model weights\u2014while supporting R&D operations and remote work locations in the broader SL5 Network. Systems requiring direct weight access (training, inference, fine-tuning, mechanistic interpretability) operate within Weight Enclaves under strict allow-by-exception code execution; all code must complete testing and signing before deployment. Research experiments conducted by AI models are executed in confined environments in the broader SL5 Network (see Figure 1), outside the Weight Enclaves. Each Weight Enclave resides in a single physical facility. Transfers exceeding the Weight Enclave outbound bandwidth limit must occur via encrypted physical media. This has significant implications for geographically distributed training: such training may prove infeasible under this constraint, or may require substantially different approaches than current practice. One speculative example is distributed RL training with daily gradient synchronization via physical media transfer. Section 1.3 highlights this as a key open question.\nKey interventions:\n- Air-gapped SL5 Network with no external network connections\n- Weight Enclaves isolated within SL5 Network, containing only minimal necessary software with strict allow-by-exception code execution\n- Single-facility restriction for Weight Enclaves; inter-enclave transfers exceeding bandwidth limits require encrypted physical media\n- Dual inline network encryptors from different suppliers (per NSA \u201cRule of Two\u201d) for inter-facility SL5 Network connections [11]\n- Post-quantum (quantum-resistant) cryptographic algorithms for network encryptors, with specific algorithms selected per recognized national cryptographic guidance [25], [26]\n- Physical bandwidth limitation on Weight Enclave boundaries preventing weight exfiltration even if other security measures fail\nSee Section 3.11 for detailed control specifications.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "security-architecture:network-security"
+            }
+          ]
+        },
+        {
+          "uuid": "2bcef470-89d6-5d68-aba2-835f4edd1fbb",
+          "title": "Security Architecture Overview: Physical Security",
+          "description": "SL5 facilities are constructed to an applicable subset of ICD 705, providing physical access control, emanations protection, and transmission security [6], [7], [18], [19]. The applicable subset depends on whether the prioritized threat model covers theft of model weights and cryptographic keys alone or extends to sabotage, autonomy threats, and algorithmic IP theft. SL5-level security may warrant an updated version of ICD 705 plus AI-datacenter- and AI-SCIF-specific overlays. Following SCIF terminology, Red Zones are areas where SL5-protected information may be processed or stored; Black Zones are areas with no network path to SL5-protected information. All SL5 Network hardware and access locations reside within Red Zones.\nKey interventions:\n- ICD 705 facility construction with applicable TEMPEST countermeasures (RF shielding, power conditioning) [6], [7], [9], [19]\n- Access control vestibules (mantraps) at all entry points to prevent tailgating\n- Protected Distribution Systems (PDS) per CNSSI 7003 for nearby connections [8]\n- Shielded rack enclosures with at least 100 dB attenuation at NSA 94-106 test frequencies (1 kHz\u201310 GHz) for Weight Enclave systems processing covered models [10]\nSee Section 2 for detailed facility requirements and Section 3.5 for related control specifications.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "security-architecture:physical-security"
+            }
+          ]
+        },
+        {
+          "uuid": "4354d559-5376-5ac7-8453-aea7dd68f984",
+          "title": "Security Architecture Overview: Machine Security",
+          "description": "AI accelerators require hardware security features that enable protection of covered models even when the host system is compromised, when data traversing physical interconnects is intercepted, or when the hardware itself is physically attacked. Only authorized, cryptographically signed code executes on Weight Enclave accelerators (see SI-7(15)), reducing the attack surface. These capabilities enable end-to-end encrypted data paths where data arrives encrypted from origin, is decrypted only within the accelerator, and is re-encrypted before any host-accessible export.\n[Figure] Fig. 2. AI Accelerator Security Architecture showing the accelerator as an independent security domain with device-controlled memory isolation and end-to-end encrypted data paths.\nKey interventions:\n- Integrated root-of-trust with hardware-provisioned identity, secure key storage, and attestation capability\n- Device-controlled memory isolation allowing accelerators to deny host access independent of host software\n- Interconnect encryption protecting data transmitted between accelerators during distributed operation\n- Tamper protection for compute cores and accelerator memory where data exists unencrypted during computation\n- Execution integrity verification ensuring only authorized code executes on accelerators\nCurrent commercial AI accelerators vary in confidential computing capabilities [12], and gaps remain relative to SL5 requirements. For example, NVIDIA Blackwell's memory isolation and code verification depend on a CPU TEE rather than being accelerator-controlled, and commercial threat models exclude physical attacks [13], [20].\nCurrent implementations also lack mechanisms preventing composition attacks, where individually-authorized operations are combined to exfiltrate data. Two approaches show promise. The Ascend-CC research architecture (2024) demonstrates confidential computing that excludes the CPU from the trusted computing base, using device-controlled memory isolation and firmware-level task sequence attestation [14]. Alternatively, restricting workloads to fused kernels verified to not exfiltrate data individually or through composition avoids the need for vendor engagement but may increase implementation complexity for organizations.\nOrganizations must engage accelerator vendors during architecture phases\u2014hardware security features require years to develop, and influence over roadmaps cannot be gained retroactively.\nSee Sections 3.3 and 3.12 for related control specifications.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "security-architecture:machine-security"
+            }
+          ]
+        },
+        {
+          "uuid": "7162be2f-7c42-53f2-a5aa-ece83315eec3",
+          "title": "Security Architecture Overview: Personnel Security",
+          "description": "Security Level 5 is developing the Sensitivity Levels (SenL) Framework, and organizations can use it today [21]. SenL is one of two vetting paths (PS-3), with five levels of graduated vetting and monitoring. It is an industry model, not a government clearance.\nKey interventions:\n- Position risk designation based on access to covered models and critical infrastructure\n- Vetting depth scales with access, from baseline checks to verified subject and reference interviews for the most sensitive positions\n- Monitoring intensity scales from periodic checks to intensive monitoring of compartmented system interactions\n- Access agreements get stricter as access grows\n- Dual authorization for critical operations involving covered models\n- Formal physical-access authorization and vetting in proportion to access required for unescorted Red Zone access, with two-person integrity\nOrganizations may need to pursue government involvement (through classified contract pathways, information sharing arrangements, or new statutory authority) to achieve personnel security sufficient for the stated threat model. Section 1.3 highlights this as a key open question.\nSee Sections 3.6 and 3.7 for detailed control specifications.\n[Figure] Fig. 3. Personnel Security Program showing the organizational investment required to vet the most sensitive positions: vetting pipeline, continuous operations, legal navigation, ICD 705 facilities, and potential government pathways [21].",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "security-architecture:personnel-security"
+            }
+          ]
+        },
+        {
+          "uuid": "19cc93a0-1f2e-5507-bd03-b8e89e5f1bad",
+          "title": "Security Architecture Overview: Supply Chain Security",
+          "description": "Hardware supply chain integrity requirements address risks from compromised components. Hardware supply chain requirements follow NIST SP 800-161 Rev. 1 Update 1 guidance directly [3].\nData entering the SL5 environment from external sources must be screened for adversarial content\u2014poisoning attacks, jailbreak attempts, and adversarial examples that could compromise AI systems or sabotage research. External data is a critical input to AI system development, analogous to hardware components; both can carry embedded attacks from upstream sources, and correlated attacks targeting both software and training data could amplify impact.\nRobust adversarial content detection remains an open research problem; best-available defensive measures are insufficient against sophisticated adversaries [15], [16]. This standard mandates staging isolation and investment in detection research, understanding that breakthroughs in adversarial robustness are necessary to fully address this threat. Section 1.3 highlights this as a key open question.\nKey interventions:\n- Adversarial content screening for all external data, with staging isolation until data completes automated detection and human review\n- Supplier governance: criticality-based inventory, continuous assessment against security baseline, qualified bidders/manufacturers lists, supply base diversity where feasible, requirements flow-down to sub-tier contractors\n- Component integrity assurance: comprehensive testing including counterfeit detection, physical inspection, tamper detection, developer screening\nSee Sections 3.1 and 3.10 for detailed control specifications.\n[Figure] Fig. 4. Adversarial Robustness threat model showing how external data can carry attacks that activate at training time or test time, the mitigations required (staging isolation, automated detection, human review), and the consequence if defenses fail.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "security-architecture:supply-chain-security"
+            }
+          ]
+        },
+        {
+          "uuid": "ea26bee2-633e-54c4-a1ad-3a59b4091239",
+          "title": "ICD 705 Facility Requirements",
+          "description": "Physical security forms the foundation for all other SL5 protections [6], [7], [18], [19]. This section specifies facility construction requirements that have no direct NIST SP 800-53 equivalent. These requirements draw on an applicable subset of ICD 705 and ICS 705-1 (Physical and Technical Standards for Sensitive Compartmented Information Facilities), published by the Office of the Director of National Intelligence [6], [7], [18], [19]. The particular subset is determined by whether the threat model being prioritized is theft of model weights and cryptographic keys, or also extends to sabotage, autonomy threats, and algorithmic IP theft. SL5-level security may generally warrant an updated version of ICD 705 plus potential additional AI-datacenter and AI-SCIF specific overlays. ICD 705 provides detailed specifications for perimeter construction, intrusion detection, access control, acoustic protection, and TEMPEST countermeasures; this section summarizes key requirements and SL5-specific adaptations.\nAdaptation for SL5:\n- \u201cSL5-protected information\u201d (covered models and secrets) replaces \u201cClassified Information\u201d [21]\n- Chief Security Officer (CSO) or Site Security Manager serves as accreditation authority",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "icd-705:intro"
+            }
+          ]
+        },
+        {
+          "uuid": "dd7dd33b-0252-580b-bd45-7aa24bd03496",
+          "title": "ICD 705 Facility Requirements: Security in Depth",
+          "description": "Facility design implements Security in Depth (SID)\u2014layered security controls that increase the probability of detecting unauthorized access attempts before reaching the Red Zone perimeter. Layers may include perimeter fencing, building access controls, and controlled areas surrounding Red Zones. SID considerations should inform site selection and building layout.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "icd-705:security-in-depth"
+            }
+          ]
+        },
+        {
+          "uuid": "ece97b3c-a53a-5761-9a00-8d0805825050",
+          "title": "ICD 705 Facility Requirements: Zone Architecture",
+          "description": "Red Zone: The SL5 Network operates within Red Zones\u2014physically hardened environments constructed to ICD 705/ICS 705-1 standards. Any system with network access to SL5-protected information must be within a Red Zone. Red Zones may span multiple geographically distributed facilities.\nBlack Zone: Areas with no network path to SL5-protected information. Black Zones may exist within the same facility as Red Zones but are completely network-isolated.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "icd-705:zone-architecture"
+            }
+          ]
+        },
+        {
+          "uuid": "64a12534-9242-504e-9161-aeaf5c28b11e",
+          "title": "ICD 705 Facility Requirements: Construction",
+          "description": "Red Zones form complete physical enclosures per ICS 705-1\u2014walls, floor, and ceiling create a continuous barrier with no gaps. Acoustic attenuation (Sound Group 3 or 4) prevents eavesdropping through the perimeter [7], [19]. Windows are prohibited; where required by safety codes, they must be non-opening with RF/optical shielding. All utility penetrations (HVAC, power, fire suppression) must maintain perimeter integrity.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "icd-705:construction"
+            }
+          ]
+        },
+        {
+          "uuid": "02dc5a3f-aa55-593d-97d5-e41bb64acd9d",
+          "title": "ICD 705 Facility Requirements: TEMPEST",
+          "description": "Red Zones require TEMPEST countermeasures per NSTISSAM TEMPEST/1\u201192, pre-engineered into construction to the maximum extent practicable [9], [17]. RF shielding prevents electromagnetic signal egress from the perimeter, dedicated power conditioning prevents power-line analysis, and all equipment must be hardwired\u2014no wireless devices permitted.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "icd-705:tempest"
+            }
+          ]
+        },
+        {
+          "uuid": "dae5d7a9-3dad-553e-b922-b4cfd22dd604",
+          "title": "ICD 705 Facility Requirements: Intrusion Detection",
+          "description": "Red Zones require intrusion detection systems (IDS) per ICD 705 Chapter 7, with sensors covering all perimeter entry points and motion detection within the space. Alarm response time requirements depend on storage type: 5 minutes for open storage (Sensitive compartmented information (SCI) material accessible outside containers), 15 minutes for closed storage (SCI material secured in General Services Administration (GSA)-approved containers when unoccupied) [6], [7], [19].",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "icd-705:intrusion-detection"
+            }
+          ]
+        },
+        {
+          "uuid": "696cd2fa-13e2-57df-9465-9b92dedc10fe",
+          "title": "ICD 705 Facility Requirements: Transmission Security",
+          "description": "All Weight Enclave traffic leaving the Red Zone perimeter requires Protected Distribution Systems (PDS) per CNSSI 7003\u2014including encrypted inter-building connections [8]. PDS provides physical protection through hardened conduit and alarmed carriers.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "icd-705:transmission-security"
+            }
+          ]
+        },
+        {
+          "uuid": "99987762-1530-5688-b408-2842328f6093",
+          "title": "Open Questions",
+          "description": "This is a first draft and we value transparency about areas of genuine uncertainty, whether due to conflicting expert perspectives or limited access to relevant information. Our goal is to achieve both strong security and operational effectiveness. We seek input to resolve these uncertainties directly\u2014evidence that changes our assessment may change the requirements\u2014as well as creative approaches that accomplish both. The following questions have significant architectural or policy implications:\n- Personnel vetting limitations: Whether private-sector vetting is sufficient for SL5, or whether government involvement (through classified contract pathways, information sharing, or new legal authority) is required to achieve adequate personnel security. We welcome input from organizations with experience in either approach.\n- Adversarial detection feasibility: Whether robust detection of adversarial content is achievable against sophisticated adversaries, given that this remains an active research problem. This standard mandates staging isolation and investment in detection research, but it is uncertain whether breakthroughs sufficient to address the threat will materialize. We welcome detection approaches or architectural mitigations.\n- Inter-enclave network security: Whether long-distance network connections can be adequately secured against nation-state adversaries, even with multiple validated inline encryptors in series. If such connections cannot be secured, the physical media requirement for high-bandwidth transfers would significantly constrain or preclude geographically distributed training. We seek both security analysis on network connection viability and, if the constraint stands, creative approaches to distributed training under physical media requirements.\nAdditional open questions are documented in Appendix A.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "open-questions:intro"
+            }
+          ]
+        },
+        {
+          "uuid": "432991f4-4728-513a-a5e8-5d4ac85cf0c2",
+          "title": "Open Questions: Machine Security",
+          "description": "- Availability of accelerators meeting SL5 hardware security requirements in time for deployment\n- Feasibility of workload integrity mechanisms (e.g., task sequence attestation, kernel fusion) for expected workloads such as training, inference, fine-tuning, and mechanistic interpretability",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "open-questions:machine-security"
+            }
+          ]
+        },
+        {
+          "uuid": "00d827c9-1bd6-5c53-9d19-5eb8702f21c4",
+          "title": "Open Questions: Cryptographic Protection",
+          "description": "- Selection of specific post-quantum cryptographic algorithms for inline network encryptors as the standards mature, given that this standard requires post-quantum protection but defers the specific algorithms to current guidance from a recognized national cryptographic authority",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "open-questions:cryptographic-protection"
+            }
+          ]
+        },
+        {
+          "uuid": "8a13b686-9d39-548d-9031-e106bd6bff1f",
+          "title": "Open Questions: Physical Security",
+          "description": "- TEMPEST zone classification for Red Zones\n- Shared infrastructure isolation (power, cooling, fire suppression) between distributed Red Zones\n- Level of physical isolation required for Weight Enclaves (rack, room, or building level separation)\n- ICD 705 private accreditation: Whether CSO or Site Security Manager self-certification provides meaningful assurance relative to government accreditation, and the implications for security posture",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "open-questions:physical-security"
+            }
+          ]
+        },
+        {
+          "uuid": "46efb711-b0f3-50f1-b85d-c1ba8e2f7981",
+          "title": "Open Questions: Network Security",
+          "description": "- Specific bandwidth thresholds for exfiltration prevention (calibrated to model size and threat model)\n- Redundancy architectures for fail-closed encryptors",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "open-questions:network-security"
+            }
+          ]
+        },
+        {
+          "uuid": "140e2816-2d14-5b3f-951c-4ad9ff6b00cb",
+          "title": "Open Questions: Personnel Security",
+          "description": "- Screening equivalency standards for non-US citizens and international offices\n- Monitoring feasibility in high-restriction states (California CPRA/ICRAA, Illinois BIPA)",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "open-questions:personnel-security"
+            }
+          ]
+        },
+        {
+          "uuid": "909ef180-c068-50b7-ae65-02afad7dbea5",
+          "title": "Open Questions: Supply Chain Security",
+          "description": "- Testing/certification approaches for adversarial content detection system robustness\n- Processing state tracking for new modality onboarding",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "open-questions:supply-chain-security"
+            }
+          ]
+        },
+        {
+          "uuid": "b25ff508-c45d-5e73-a06e-219f0a06ed08",
+          "title": "Control Specifications: introduction",
+          "description": "This section presents an integrated security control profile for frontier AI infrastructure. It selects and tailors 59 controls from NIST SP 800-53 Rev. 5 and adds SR-13 from NIST SP 800-161 Rev. 1 Update 1. Section 2 contains ICD 705-derived facility requirements that do not map cleanly to individual controls in either OSCAL catalog. This release focuses on the long lead time interventions highlighted in Section 1. Future revisions will explicitly map the SL5 profile to DoD Impact Level 6 (IL6) and its reference frameworks, including FedRAMP High and CNSSI 1253.\nControls are organized by control family. For the 59 controls imported from NIST SP 800-53, \"NIST Control Text\" and \"NIST Discussion\" are sourced from the official SP 800-53 Rev. 5 OSCAL catalog. For SR-13, those sections are a complete local OSCAL transcription of the control statement and Supplemental C-SCRM Guidance from NIST SP 800-161 Rev. 1 Update 1; two apparent source-document editorial errors are normalized and documented in the catalog metadata. \"SL5 Supplemental Guidance\" and \"Parameter Values\" are additions specific to this standard. Where a Parameter Values section is absent or a particular assignment remains open, organizations define the value based on their implementation context.",
+          "props": [
+            {
+              "name": "narrative-section",
+              "ns": "https://sl5.org/ns/oscal",
+              "value": "controls:intro"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

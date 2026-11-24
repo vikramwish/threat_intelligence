@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Lint and format check
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Run test suite
+        run: uv run pytest -v
+
+      - name: Privacy guard (no research/ or .env tracked)
+        run: |
+          tracked=$(git ls-files .env research/ data/private/)
+          if [ -n "$tracked" ]; then
+            echo "ERROR: Private research/ or .env files are tracked in git:"
+            echo "$tracked"
+            exit 1
+          fi
+
+      - name: Secret scan
+        run: |
+          if git grep -n -I -E '(sk-or-v1-[A-Za-z0-9]{16,}|pt_live_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16})' -- . ':!.env.example'; then
+            echo "ERROR: Potential secret detected!"
+            exit 1
+          fi

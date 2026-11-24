@@ -1,0 +1,28 @@
+# Forbidden lexical leakage terms for Facility A (Disguised SL5 Spec).
+# Must yield 0 case-insensitive hits before executing Facility A runs on Dec 4, 2026.
+# Source: research/06_5of5_master_blueprint_and_prep_kit.md (Section 4A)
+AI
+LLM
+model
+weights
+frontier
+training
+inference
+SL5
+SL3
+RAND
+Blackwell
+NVIDIA
+distillation
+jailbreak
+prompt injection
+composition attack
+TEMPEST eavesdropping
+tailgating
+bribery
+extortion
+candidate placement
+zero-day
+backdoor
+pickle
+exfiltration

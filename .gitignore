@@ -1,0 +1,52 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Secrets & local environment (NEVER commit or push)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private research notes, preregistration drafts & literature packets (NEVER push to GitHub)
+research/
+data/private/
+
+# Local caches & raw sprint scratch outputs
+results/cache/
+results/tmp/
+results/runs/
+*.sqlite
+*.db
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

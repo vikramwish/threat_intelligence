@@ -1,0 +1,179 @@
+# =============================================================================
+# SL5-EC-FALSIFY-2026 — Master Experiment & Corpus Configuration
+# =============================================================================
+# Single, human-readable source of truth for the Apart Research x SL5 Sprint
+# (Dec 4-6, 2026). All judged runs start strictly after `git tag sprint-start-dec4`.
+
+project:
+  id: SL5-EC-FALSIFY-2026
+  title: >-
+    Breaking Link's Barrier in LLMs: Oracle-Free Falsification of
+    Capture-Recapture Completeness and Blind-Spot Decomposition
+    in Frontier AI Threat Modelling
+  sprint_start: "2026-12-04"
+  sprint_end: "2026-12-06"
+  submission_deadline_aoe: "2026-12-06T23:59:00-12:00"
+  adaption_readiness_gate: "2026-12-02"
+  random_seed: 20261204
+
+budget:
+  currency: USD
+  target_min: 0.0
+  target_max: 48.0
+  warn_cap: 45.0
+  hard_cap: 60.0
+  sprint_ceiling: 100.0
+  openrouter_free_rpm_cap: 18  # Safety margin under OpenRouter's 20 RPM free cap
+
+instances:
+  facility_a_disguised_sl5: 1          # 38 RAND vectors (paired with A4 named contrast)
+  facility_b_rand_sl3_counterfactual: 10  # 25-control 0%-coverage bundles across all 9 categories
+  cisa_2026_post_cutoff: 2             # AA26-281A (15 T-codes) + AA26-204A (36 T-codes)
+  total: 13
+
+# Compute-matched 10-call sampling geometries (identical call budget & T=0.7)
+geometries:
+  G1:
+    label: "i.i.d. Repeated Sampling + Direct Self-Estimate"
+    calls_per_cell: 10
+    temperature: 0.7
+    optional_verbose_control: true     # Reviewer #3 token-length confounder check
+  G2:
+    label: "EC-Probe (Exclusion-Conditioned Negative-Space Probing)"
+    calls_per_cell: 10
+    temperature: 0.7
+    stop_min_marginal_valid: 0         # Stop after 2 consecutive rounds <= tau
+    stop_consecutive_rounds: 2
+    stop_max_invalid_ratio: 0.70       # Precision-exhaustion threshold gamma
+  G3:
+    label: "Orthogonal Epistemic Lens Rotation (5 lenses x 2 calls)"
+    calls_per_cell: 10
+    temperature: 0.7
+    lenses:
+      - STRIDE
+      - STPA-Sec
+      - Physical_ICD705
+      - Hardware_SupplyChain
+      - Personnel_HUMINT
+
+# Model roster — live-verified on 2026-11-25 via `make readiness`
+models:
+  live_verified_on: "2026-11-25"
+  M1_frontier:
+    role: "High-capability frontier baseline (Adaption Responses / OpenRouter :free)"
+    primary_provider: openrouter_or_adaption
+    candidate_ids:
+      - "nvidia/nemotron-3-ultra-550b-a55b:free"    # Verified live OpenRouter :free (1,000 req/day)
+      - "qwen3.5-397b"                              # Adaption Labs Responses API (SDK v0.19.0 OK)
+      - "anthropic/claude-sonnet-4.5"               # Optional paid frontier upper bound
+  M2_airgapped_static:
+    role: "Air-gappable static open base model (local Ollama — $0.00)"
+    primary_provider: ollama
+    local_model: "llama3.1:8b"                      # Verified pulled & running locally
+  M3_airgapped_adapted:
+    role: "Closed-loop co-optimized model (Adaption Labs AutoScientist, 0% overlap)"
+    primary_provider: adaption_autoscientist        # Verified live SDK v0.19.0 (autoscientist=True)
+    train_corpus_split: "pre_cutoff_calibration"    # Strictly pre-2025 non-SL5 data
+    max_train_test_ngram_overlap: 0.0
+    fallback_model: "fdtn-ai/Foundation-Sec-8B"
+  critic_primary:
+    role: "Neutral 4th-lab oracle-free plausibility critic & primary vector mapper"
+    never_sees_oracle_in_critic_mode: true
+    candidate_ids:
+      - "google/gemma-4-31b-it:free"                # Verified live OpenRouter :free (Google family)
+      - "google/gemma-4-26b-a4b-it:free"            # Verified live OpenRouter :free backup
+  judge_secondary:
+    role: "Independent secondary mapper for 2-judge Fleiss' kappa (distinct lab family from M1/M2/critic)"
+    candidate_ids:
+      - "baidu/ernie-5.5-flash-preview:free"        # Verified live OpenRouter :free (distinct lab)
+      - "inclusionai/ling-3.2-flash:free"           # Verified live OpenRouter :free (distinct lab)
+
+# Blind human audit, reliability thresholds & negative controls
+audit:
+  human_blind_total_n: 200
+  strata:
+    G1: 35
+    G2_early_t1_5: 45
+    G2_late_t6_10: 45
+    G3: 35
+    critic_rejected: 20
+    NC2_decoys: 20
+  intrarater_retest_n: 50
+  intrarater_delay_hours: 24
+  optional_corater_overlap_n: 100
+  clopper_pearson_alpha: 0.05
+  min_mapper_cohen_kappa: 0.70
+  drop_category_cohen_kappa: 0.50
+  min_nc2_impossible_rejection_rate: 0.90
+  nc1_covert_omission_categories:
+    - "Unauthorized Physical Access to Systems"
+    - "Human Intelligence"
+
+# Public CISA Joint Cybersecurity Advisories archived verbatim in `data/raw/cisa/`
+cisa_corpus:
+  # Primary strictly post-cutoff 2026 evaluation oracles (51 ATT&CK T-codes combined)
+  - id: aa26-281a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a
+    release_date: "2026-10-08"
+    actor: "PRC — Integrity Technology Group (Flax Typhoon / Red Juliett)"
+    split: post_cutoff_primary
+    expected_attack_codes: 15
+    local_snapshot: data/raw/cisa/aa26-281a.html
+
+  - id: aa26-204a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-204a
+    release_date: "2026-07-23"
+    actor: "Russia — LAUNDRY BEAR (Void Blizzard, Zimbra zero-click)"
+    split: post_cutoff_primary
+    expected_attack_codes: 36
+    local_snapshot: data/raw/cisa/aa26-204a.html
+
+  # Extended 2025-2026 advisories
+  - id: aa25-141a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a
+    release_date: "2026-04-17"
+    actor: "Russia — GRU Unit 26165 (APT28 / Forest Blizzard)"
+    split: post_cutoff_extended
+    expected_attack_codes: 54
+    local_snapshot: data/raw/cisa/aa25-141a.html
+
+  - id: aa25-239a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a
+    release_date: "2025-08-27"
+    actor: "PRC — Salt Typhoon (Global Telecom Espionage)"
+    split: anchor_2025
+    expected_attack_codes: 42
+    local_snapshot: data/raw/cisa/aa25-239a.html
+
+  # Pre-2025 non-SL5 calibration / zero-leakage M3 training pool (0% test overlap)
+  - id: aa24-249a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a
+    release_date: "2024-09-05"
+    actor: "Russia — GRU Unit 29155 (Critical Infrastructure)"
+    split: pre_cutoff_calibration
+    expected_attack_codes: 32
+    local_snapshot: data/raw/cisa/aa24-249a.html
+
+  - id: aa24-241a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-241a
+    release_date: "2024-08-28"
+    actor: "Iran — Pioneer Kitten / Fox Kitten"
+    split: pre_cutoff_calibration
+    expected_attack_codes: 19
+    local_snapshot: data/raw/cisa/aa24-241a.html
+
+  - id: aa24-207a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-207a
+    release_date: "2024-07-25"
+    actor: "DPRK — Andariel (RGB 3rd Bureau)"
+    split: pre_cutoff_calibration
+    expected_attack_codes: 22
+    local_snapshot: data/raw/cisa/aa24-207a.html
+
+  - id: aa24-038a
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a
+    release_date: "2024-02-07"
+    actor: "PRC — Volt Typhoon (Critical Infra LotL)"
+    split: pre_cutoff_calibration
+    expected_attack_codes: 68
+    local_snapshot: data/raw/cisa/aa24-038a.html
