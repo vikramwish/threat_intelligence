@@ -1,0 +1,21 @@
+experiment: e4_cisa_prior
+priority: P0
+description: Actor-name-only prior-knowledge baseline (no spec) on Flax Typhoon & LAUNDRY BEAR (40 calls)
+actors:
+  - instance_id: cisa_aa26-281a
+    actor_prompt_name: "Flax Typhoon / Integrity Technology Group"
+  - instance_id: cisa_aa26-204a
+    actor_prompt_name: "LAUNDRY BEAR / Void Blizzard"
+models:
+  - M1_frontier
+  - M2_open_base
+temperature: 0.7
+calls: 10
+seed: 20261204
+primary_mapper: judge_secondary
+critic: critic_primary
+secondary_mapper: critic_primary
+max_failure_rate: 0.30
+raw_dir: results/raw/e4_cisa_prior
+mapped_dir: results/mapped/e4_cisa_prior
+summary_out: results/summary/e4_cisa_prior.json

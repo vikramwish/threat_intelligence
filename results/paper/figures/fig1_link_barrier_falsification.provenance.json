@@ -1,0 +1,24 @@
+{
+  "figure": "fig1",
+  "raw_data": "results/summary/metrics.json",
+  "transformations": [
+    "G1 multi-run cell mean and mean per-cell 95% asymptotic CI",
+    "G2 cumulative critic-validated unique mechanisms across rounds 1..10"
+  ],
+  "uncertainty": "Mean per-cell 95% asymptotic CI across n=28 G1 cells; seed 20261204 for raw-dot vertical jitter",
+  "missing_data": "T=1 smoke cells excluded if present; no interpolation",
+  "palette": "okabe_ito_on_white_serif",
+  "alt_text": "Two-panel figure comparing passive G1 capture-recapture estimates (S_obs, Chao2, iChao2, Jackknife-1) against mean ground-truth oracle size (Panel A) and sequential G2 EC-Probe cumulative critic-valid threat discovery against mean and median G1 Chao2 95% UCLs (Panel B).",
+  "dimensions_inches": [
+    7.2,
+    2.85
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

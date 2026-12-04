@@ -23,12 +23,19 @@ coverage.xml
 
 # Private research notes, preregistration drafts & literature packets (NEVER push to GitHub)
 research/
+reports/
 data/private/
 
 # Local caches & raw sprint scratch outputs
 results/cache/
 results/tmp/
 results/runs/
+results/raw/
+results/mapped/
+results/audit/
+results/calibration_smoke/
+results/calibration_*/
+results/autoscientist_prep/
 *.sqlite
 *.db
 

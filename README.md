@@ -33,15 +33,16 @@ Every tracked file exists for a specific reason. Private drafts, literature note
 ```text
 .
 ├── configs/
-│   ├── experiment.yaml       # Single source of truth: models, 3x3 factorial, audit strata, CISA corpus
+│   ├── experiment.yaml       # Single source of truth: 4-lab model matrix, 3x3 factorial, audit strata, CISA corpus
 │   └── forbidden_terms.txt   # 25 forbidden terms enforced on Disguised Facility A (must hit 0)
 ├── data/
-│   └── raw/                  # Official public datasets only (SL5 JSON, RAND SL3 JS, RAND-38 CSV, CISA HTMLs)
+│   ├── raw/                  # Official public datasets (SL5 JSON, RAND SL3 JS, RAND-38 CSV, CISA HTMLs + SHA-256)
+│   └── specs/                # Facility A disguised spec (0 forbidden hits) & named A4 contamination contrast
 ├── scripts/
-│   └── check_readiness.py    # One-command pre-sprint Launch Readiness Dashboard (env, data, live API quotas)
-├── src/sl5_ec_falsify/       # Judged sprint package (intentionally empty until git tag `sprint-start-dec4`)
-├── tests/
-│   └── test_preflight.py     # Automated checks for public data integrity, config invariants & privacy guards
+│   ├── prepare_public_data.py # Reproducible public dataset archiver + SHA-256 manifest builder
+│   └── check_readiness.py    # One-command Launch Readiness Dashboard (env, data, live API quotas & model catalogs)
+├── src/sl5_ec_falsify/       # Modular research harness (oracles, estimators, client, geometries, judge, audit_cli, analysis, figures, cli)
+├── tests/                    # Automated preflight, PC1 1,000-trial Monte Carlo, zero-overlap & end-to-end mock pipeline tests
 ├── Makefile                  # Short human-readable commands (`make help`)
 ├── pyproject.toml            # Python 3.13 dependencies & Ruff/Pytest settings
 └── .env.example              # Safe environment variable template (copy to gitignored `.env`)
@@ -58,11 +59,14 @@ make install
 # 2. Copy environment template and add local API keys (never commit `.env`)
 cp .env.example .env
 
-# 3. Verify environment, public data checksums, live API quotas, and Ollama
+# 3. Verify environment, public data checksums, and live Adaption Labs + OpenRouter model catalogs
 make readiness
 
-# 4. Run lint, preflight tests, privacy guard, and secret scan
+# 4. Run Ruff lint/format, pytest suite (including PC1 Monte Carlo gate), privacy guard, and secret scan
 make check
+
+# 5. Run live pre-sprint calibration smoke test on pre-2025 CISA AA24-241A + NC2 (0 held-out evals touched)
+make smoke
 ```
 
 ---
@@ -71,12 +75,12 @@ make check
 
 To comply strictly with the Apart Research × SL5 Sprint Prior-Work Rule (*only weekend Dec 4–6 work is judged; anything prepared beforehand is transparently declared*):
 
-| Artifact Category | Prepared Before Dec 4 (Pre-Sprint) | Written During Dec 4–6 (Judged Sprint) |
+| Artifact Category | Prepared Before Dec 4 (Pre-Sprint) | Written / Executed During Dec 4–6 (Judged Sprint) |
 |---|---|---|
-| **Environment & Tooling** | `pyproject.toml`, `uv.lock`, `Makefile`, `.github/workflows/ci.yml`, `scripts/check_readiness.py`, `tests/test_preflight.py` | — |
-| **Public Reference Data** | Official `sl5-profile.json` (v0.1.3), `rand-sl3-controls-data.js` (RR-A4704-1), `rand_38_vectors.csv`, verbatim CISA HTML archives (`data/raw/cisa/`), `configs/experiment.yaml` | Disguised & named Facility A specs, 10 generated Facility B counterfactual bundles, parsed CISA oracle splits |
-| **Experiment & Analysis Code** | **None** (`src/sl5_ec_falsify/__init__.py` is an empty placeholder) | **100% of `src/sl5_ec_falsify/`** (`oracles`, `estimators`, `client`, `geometries`, `judge`, `audit_cli`, `analysis`, `figures`) and all unit/Monte Carlo tests — cleanly demarcated by `git tag sprint-start-dec4` |
-| **Runs, Audits & Manuscript** | Pre-sprint literature review & formal preregistration (local only, gitignored) | **100% of LLM runs**, blind stratified $n=200$ human audit + 24h re-test, statistical analyses `A1`–`A5`, Figures 1–3, Tables 1–2, and the ≤8-page PDF + Dual-Use Appendix |
+| **Environment & Tooling** | `pyproject.toml`, `uv.lock`, `Makefile`, `.github/workflows/ci.yml`, `scripts/prepare_public_data.py`, `scripts/check_readiness.py` | — |
+| **Public Reference Data & Specs** | Official `sl5-profile.json` (v0.1.3), `rand-sl3-controls-data.js` (RR-A4704-1), verified 38/38 `rand_38_vectors.csv`, verbatim CISA HTML archives (`data/raw/cisa/`), `data/specs/facility_a_{disguised,named}.md`, `configs/experiment.yaml` | — |
+| **Experiment & Analysis Harness** | Reusable harness in `src/sl5_ec_falsify/` (`oracles`, `estimators`, `client`, `geometries`, `judge`, `audit_cli`, `analysis`, `figures`, `cli`), automated unit + `PC1` Monte Carlo tests, and live pre-2025 calibration smoke tests (`aa24-241a` + `NC2` only) | Any sprint-weekend protocol refinements + full fresh execution (`--fresh --confirm-sprint-window`) tagged at `sprint-start-dec4` |
+| **Evaluations, Adaptation, Audits & Paper** | **None on held-out test set** (`0` live runs executed on the 13 held-out evaluation instances; `0` `AutoScientist` training runs launched) | **100% of runs on the 13 held-out instances**, fresh Adaption Labs `AutoScientist` (`google/gemma-4-31B-it`) training run, blind stratified $n=200$ human audit + 24h re-test, statistical analyses `A1`–`A5`, Figures 1–3, Tables 1–2, and the ≤8-page PDF + Dual-Use Appendix |
 
 ---
 

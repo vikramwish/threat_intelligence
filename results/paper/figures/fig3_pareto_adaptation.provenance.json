@@ -1,0 +1,25 @@
+{
+  "figure": "fig3",
+  "raw_data": "results/summary/metrics.json",
+  "transformations": [
+    "Per-(model, geometry) token sums and mean recall across 13 instances",
+    "Per-model mean recall, critic invalid rate, and 10-bin ECE across G1/G2/G3"
+  ],
+  "uncertainty": "Panel B error bars show +/- 1 SE across primary cells per model",
+  "missing_data": "No missing groups; M3 plotted once hosted stack eval completes",
+  "palette": "okabe_ito_on_white+hatching+shape_redundancy",
+  "x_axis_mode": "k_tokens",
+  "alt_text": "Two-panel figure showing compute-vs-recall Pareto frontier across M1/M2 and G1/G2/G3 with shape-coded geometries and color-coded models (Panel A), and hatched grouped bars with +/- 1 SE error bars comparing recall, critic invalid rate, and 10-bin ECE between M1 and M2 (Panel B).",
+  "dimensions_inches": [
+    7.2,
+    2.95
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

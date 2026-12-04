@@ -1,0 +1,29 @@
+experiment: e2_probe_ablation
+priority: P0
+description: Probe counterfactual mechanism ablation (Probe-noexcl, Probe-randexcl) on core 5 instances x 2 models
+instance_set: core_5
+core_instances:
+  - cisa_aa26-204a
+  - cisa_aa26-281a
+  - facility_a_disguised
+  - facility_b_01
+  - facility_b_05
+models:
+  - M1_frontier
+  - M2_open_base
+arms:
+  - name: Probe_noexcl
+    temperature: 0.7
+    calls: 10
+  - name: Probe_randexcl
+    temperature: 0.7
+    calls: 10
+    drop_fraction: 0.50
+seed: 20261204
+primary_mapper: judge_secondary
+critic: critic_primary
+secondary_mapper: critic_primary
+max_failure_rate: 0.30
+raw_dir: results/raw/e2_probe_ablation
+mapped_dir: results/mapped/e2_probe_ablation
+summary_out: results/summary/e2_probe_ablation.json

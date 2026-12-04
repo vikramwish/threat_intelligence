@@ -1,0 +1,10 @@
+experiment: e9_critic_hard_negatives
+priority: P1
+description: Critic specificity on 30 plausible-but-wrong architectural hard decoys + sensitivity on 50 oracle-true threats
+n_hard_decoys: 30
+n_oracle_true: 50
+critic: critic_primary
+seed: 20261204
+decision_rule_min_rejection: 0.60
+raw_dir: results/raw/e9_critic_hard_negatives
+summary_out: results/summary/e9_critic_hard_negatives.json

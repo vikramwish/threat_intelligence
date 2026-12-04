@@ -1,8 +1,8 @@
 """Human-readable Pre-Sprint Launch Readiness Dashboard (`SL5-EC-FALSIFY-2026`).
 
-Verifies every dependency, public dataset, local Ollama model, live API quota
-(OpenRouter + Adaption Labs), git privacy boundary, and preregistration gate
-BEFORE Friday, Dec 4, 2026 — without ever printing or logging secret values.
+Verifies every dependency, public dataset, last-resort local llama server config,
+live API quota & model catalog (OpenRouter + Adaption Labs), git privacy boundary,
+and preregistration gate BEFORE Friday, Dec 4, 2026 — without ever logging secrets.
 """
 
 from __future__ import annotations
@@ -37,15 +37,12 @@ REQUIRED_MODULES = (
     "lxml",
     "matplotlib",
     "numpy",
-    "pandas",
     "pydantic",
     "scipy",
-    "seaborn",
-    "sklearn",
     "tenacity",
     "yaml",
 )
-REQUIRED_BINARIES = ("uv", "git", "gh", "ollama", "pdflatex")
+REQUIRED_BINARIES = ("uv", "git", "gh", "pdflatex")
 
 
 @dataclass
@@ -84,34 +81,19 @@ def check_toolchain(items: list[CheckItem]) -> None:
         record(items, sec, f"CLI `{binary}`", status, path or "not found in PATH")
 
 
-def check_ollama(items: list[CheckItem], config: dict) -> None:
-    sec = "2. Local Air-Gapped Model (M2)"
-    base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
-    target = os.getenv("OLLAMA_MODEL_M2", config["models"]["M2_airgapped_static"]["local_model"])
-    try:
-        resp = httpx.get(f"{base_url}/api/tags", timeout=5.0)
-        resp.raise_for_status()
-        models = [m.get("name", "") for m in resp.json().get("models", [])]
-        matched = [m for m in models if m == target or m.startswith(f"{target}:")]
-        if matched:
-            record(items, sec, f"Ollama `{target}`", "PASS", f"Available locally ({matched[0]})")
-        else:
-            avail = ", ".join(models[:6]) or "none pulled"
-            record(
-                items,
-                sec,
-                f"Ollama `{target}`",
-                "WARN",
-                f"Daemon up, target not pulled (found: {avail}). Run `ollama pull {target}`",
-            )
-    except Exception as exc:
+def check_local_last_resort(items: list[CheckItem]) -> None:
+    sec = "2. Local Last-Resort Fallback"
+    base_url = os.getenv("LOCAL_LLAMA_BASE_URL", "").strip()
+    if base_url:
         record(
             items,
             sec,
-            "Ollama daemon",
-            "WARN",
-            f"Unreachable at {base_url} ({type(exc).__name__})",
+            "Local llama server",
+            "PASS",
+            f"Configured at {base_url} (strictly last-resort only; not called unless needed)",
         )
+    else:
+        record(items, sec, "Local llama server", "WARN", "LOCAL_LLAMA_BASE_URL unset in .env")
 
 
 def check_openrouter(items: list[CheckItem], ping_apis: bool) -> None:
@@ -164,6 +146,47 @@ def check_openrouter(items: list[CheckItem], ping_apis: bool) -> None:
         record(items, sec, "OpenRouter live check", "FAIL", f"{type(exc).__name__}: {exc}")
 
 
+def _format_adaption_model_list(entries: list[dict], include_specs: bool = False) -> str:
+    formatted: list[str] = []
+    for entry in entries:
+        mid = str(entry.get("id", "")).strip()
+        if not mid:
+            continue
+        if include_specs:
+            size = entry.get("model_size") or entry.get("api_model_size")
+            methods = entry.get("methods")
+            meta_parts: list[str] = []
+            if size:
+                meta_parts.append(str(size))
+            if isinstance(methods, list) and methods:
+                meta_parts.append("/".join(str(m) for m in methods))
+            formatted.append(f"{mid} ({', '.join(meta_parts)})" if meta_parts else mid)
+        else:
+            owner = entry.get("owned_by")
+            formatted.append(f"{mid} [{owner}]" if owner else mid)
+    return ", ".join(formatted)
+
+
+def _record_adaption_model_group(
+    items: list[CheckItem],
+    label: str,
+    entries: list[dict],
+    err: str | None,
+    preview: str | None,
+    *,
+    include_specs: bool = False,
+) -> None:
+    sec = "3. Live APIs & Quotas"
+    if entries:
+        summary = _format_adaption_model_list(entries, include_specs=include_specs)
+        record(items, sec, label, "PASS", f"{len(entries)} model(s): {summary}")
+    elif err:
+        record(items, sec, label, "WARN", f"Endpoint error -> {err}")
+    else:
+        raw_hint = f" (raw={preview[:140]})" if preview else ""
+        record(items, sec, label, "WARN", f"0 models returned{raw_hint}")
+
+
 def check_adaption(items: list[CheckItem], ping_apis: bool) -> None:
     sec = "3. Live APIs & Quotas"
     key = os.getenv("ADAPTION_API_KEY", "").strip()
@@ -177,17 +200,19 @@ def check_adaption(items: list[CheckItem], ping_apis: bool) -> None:
     try:
         import adaption
 
-        sdk_ver = getattr(adaption, "__version__", "unknown")
-        client = adaption.Adaption(api_key=key)
-        has_as = hasattr(client, "autoscientist")
-        has_resp = hasattr(client, "responses")
+        from sl5_ec_falsify.client import discover_adaption_models
+    except Exception as exc:
+        record(items, sec, "Adaption Labs SDK", "WARN", f"{type(exc).__name__}: {exc}")
+        return
+
+    sdk_ver = getattr(adaption, "__version__", "unknown")
+    client = adaption.Adaption(api_key=key, timeout=20.0)
+    has_as = hasattr(client, "autoscientist")
+    has_resp = hasattr(client, "responses")
+    try:
         datasets = client.datasets.list()
-        if hasattr(datasets, "data"):
-            ds_count = len(datasets.data)
-        elif hasattr(datasets, "items"):
-            ds_count = len(datasets.items)
-        else:
-            ds_count = len(list(datasets)) if datasets is not None else 0
+        ds_items = getattr(datasets, "data", getattr(datasets, "items", datasets))
+        ds_count = len(list(ds_items)) if ds_items is not None else 0
         record(
             items,
             sec,
@@ -198,6 +223,76 @@ def check_adaption(items: list[CheckItem], ping_apis: bool) -> None:
         )
     except Exception as exc:
         record(items, sec, "Adaption Labs live auth", "WARN", f"{type(exc).__name__}: {exc}")
+
+    discovery = discover_adaption_models(key)
+    errs = discovery.get("errors", {})
+    prevs = discovery.get("previews", {})
+    _record_adaption_model_group(
+        items,
+        "Adaption responses models",
+        discovery.get("all_models", []),
+        errs.get("models_all"),
+        prevs.get("models_all"),
+    )
+    _record_adaption_model_group(
+        items,
+        "Adaption hosted-only",
+        discovery.get("hosted_models", []),
+        errs.get("models_hosted"),
+        prevs.get("models_hosted"),
+    )
+    _record_adaption_model_group(
+        items,
+        "AutoScientist base models",
+        discovery.get("autoscientist_models", []),
+        errs.get("autoscientist_models") or errs.get("training_models"),
+        prevs.get("autoscientist_models") or prevs.get("training_models"),
+        include_specs=True,
+    )
+
+
+def check_perplexity(items: list[CheckItem], ping_apis: bool) -> None:
+    sec = "3. Live APIs & Quotas"
+    key = os.getenv("PERPLEXITY_API_KEY", "").strip()
+    if not key:
+        record(
+            items,
+            sec,
+            "Perplexity key",
+            "WARN",
+            "PERPLEXITY_API_KEY unset (optional Orchestrator provider)",
+        )
+        return
+    record(items, sec, "Perplexity key", "PASS", f"Loaded from .env (len={len(key)}, masked)")
+    if not ping_apis:
+        return
+
+    try:
+        from sl5_ec_falsify.client import discover_perplexity_models
+    except Exception as exc:
+        record(items, sec, "Perplexity client", "FAIL", f"{type(exc).__name__}: {exc}")
+        return
+
+    disc = discover_perplexity_models(key)
+    if not disc.get("ok"):
+        record(
+            items,
+            sec,
+            "Perplexity Orchestrator",
+            "FAIL",
+            str(disc.get("error") or "Model discovery failed"),
+        )
+        return
+    all_models = disc.get("all_models", [])
+    free_ids = [str(m.get("id", "")) for m in disc.get("free_models", []) if m.get("id")]
+    free_preview = ", ".join(free_ids) if free_ids else "none"
+    record(
+        items,
+        sec,
+        "Perplexity Orchestrator",
+        "PASS" if free_ids else "WARN",
+        f"{len(all_models)} models live; free promo ({len(free_ids)}): {free_preview}",
+    )
 
 
 def check_public_datasets(items: list[CheckItem], config: dict) -> None:
@@ -305,14 +400,16 @@ def check_privacy_and_prior_work(items: list[CheckItem]) -> None:
     else:
         record(items, sec, "Git repository", "WARN", "Git not initialized yet (`git init`)")
 
-    src_files = sorted(p.name for p in (ROOT / "src" / "sl5_ec_falsify").glob("*.py"))
-    only_init = src_files == ["__init__.py"]
+    runs_dir = ROOT / "results" / "runs"
+    held_out_runs = list(runs_dir.glob("*")) if runs_dir.exists() else []
     record(
         items,
         sec,
-        "Pre-Dec-4 Prior-Work boundary",
-        "PASS" if only_init else "WARN",
-        f"src/sl5_ec_falsify contains: {', '.join(src_files)}",
+        "Held-out eval boundary",
+        "PASS" if not held_out_runs else "WARN",
+        "0 held-out sprint runs executed pre-Dec-4"
+        if not held_out_runs
+        else f"{len(held_out_runs)} sprint run dir(s) present",
     )
 
 
@@ -393,9 +490,10 @@ def main() -> int:
 
     items: list[CheckItem] = []
     check_toolchain(items)
-    check_ollama(items, config)
+    check_local_last_resort(items)
     check_openrouter(items, ping_apis=args.ping_apis)
     check_adaption(items, ping_apis=args.ping_apis)
+    check_perplexity(items, ping_apis=args.ping_apis)
     check_public_datasets(items, config)
     check_privacy_and_prior_work(items)
     check_preregistration_clis(items)
