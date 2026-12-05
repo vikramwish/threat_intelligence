@@ -221,7 +221,7 @@ def plot_e7_chao2_plateau(e7: dict[str, Any], out_dir: Path) -> tuple[Path, Path
         series = (
             ("s_obs_frac", "Observed", "#111827", "o", "-"),
             ("chao2_frac", "Chao2 estimate", "#52525B", "s", "--"),
-            ("ucl_frac_uncapped", "Chao2 95% UCL", "#9CA3AF", "^", ":"),
+            ("ucl_frac_uncapped", "Chao2 95% UCL", "#6B7280", "^", ":"),
         )
         ax.axhline(1.0, color="#111827", linewidth=0.9)
         for key, label, col, mk, ls in series:
@@ -231,7 +231,7 @@ def plot_e7_chao2_plateau(e7: dict[str, Any], out_dir: Path) -> tuple[Path, Path
             ax.fill_between(ts, lo, hi, color=col, alpha=0.16, linewidth=0)
             ax.plot(ts, med, color=col, marker=mk, linestyle=ls, markersize=4.5)
             ax.text(ts[-1] + 0.15, med[-1], label, color=col, va="center", fontsize=TXT)
-        ax.text(ts[0], 1.03, "true count", va="bottom", fontsize=TXT)
+        ax.text(ts[-1] + 0.15, 1.03, "true count", va="bottom", fontsize=TXT)
         ax.set_xlim(ts[0] - 0.2, ts[-1] + 1.9)
         ax.set_xticks(ts)
         ax.set_ylim(bottom=0.0)
@@ -466,7 +466,15 @@ def plot_e5a_omission_power(e5a: dict[str, Any], out_dir: Path) -> tuple[Path, P
                 linestyle=lines[i % len(lines)],
                 markersize=4.5,
             )
-            ax_a.text(102.5, ys[-1], f"$T = {t}$", color=col, va="center", fontsize=TXT)
+            near_alpha = abs(ys[-1] - alpha_pct) < 4.0
+            ax_a.text(
+                102.5,
+                alpha_pct + 1.5 if near_alpha else ys[-1],
+                f"$T = {t}$",
+                color=col,
+                va="bottom" if near_alpha else "center",
+                fontsize=TXT,
+            )
         ax_a.axhline(alpha_pct, color="#111827", linewidth=0.8, linestyle=(0, (1, 2)))
         ax_a.text(1.0, alpha_pct + 1.5, f"$\\alpha$ = {alpha_pct:.0f}%", fontsize=TXT, va="bottom")
         ax_a.set_xlim(-2.0, 116.0)
@@ -484,11 +492,16 @@ def plot_e5a_omission_power(e5a: dict[str, Any], out_dir: Path) -> tuple[Path, P
         for key, label, col, mk, ls in monitors:
             ys = [float(e5a["fwer_s0_by_t"][key][str(t)]) * 100.0 for t in t_grid]
             ax_b.plot(t_grid, ys, color=col, marker=mk, linestyle=ls, markersize=4.5)
-            ax_b.text(t_grid[-1] + 0.9, ys[-1], label, color=col, va="center", fontsize=TXT)
+            near_alpha = abs(ys[-1] - alpha_pct) < 4.0
+            ax_b.text(
+                t_grid[-1] + 0.9,
+                alpha_pct + 1.5 if near_alpha else ys[-1],
+                label,
+                color=col,
+                va="bottom" if near_alpha else "center",
+                fontsize=TXT,
+            )
         ax_b.axhline(alpha_pct, color="#111827", linewidth=0.8, linestyle=(0, (1, 2)))
-        ax_b.text(
-            t_grid[0], alpha_pct + 1.2, f"$\\alpha$ = {alpha_pct:.0f}%", fontsize=TXT, va="bottom"
-        )
         ax_b.set_xticks(t_grid)
         ax_b.set_xlim(t_grid[0] - 1.5, t_grid[-1] + 15.5)
         ax_b.set_ylim(0.0, 100.0)
@@ -746,7 +759,7 @@ def plot_e8_theorem1_mc(e8: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
             ax.grid(True, **NEUTRAL_GRID)
         axes[0].set_ylabel("Detection Power ($\\alpha=0.05$)")
         axes[0].set_ylim(0.0, 1.05)
-        axes[0].legend(frameon=False, loc="center left", fontsize=8)
+        axes[-1].legend(frameon=False, loc="lower right", fontsize=8)
 
         return _save_with_manifest(
             fig,

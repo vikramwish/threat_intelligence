@@ -590,6 +590,13 @@ def _register_e7(
             int(cov.get("q1_le_2_count", 0)),
         ),
         (
+            "e7_q1_ge_3_count",
+            "RegESevenQThreeCount",
+            q3_n,
+            str(q3_n),
+            q3_n,
+        ),
+        (
             "e7_q1_ge_3_fail_rate",
             "RegESevenQThreeFailPct",
             round(float(cov.get("q1_ge_3_miss_rate", 0.0)), 4),
