@@ -16,6 +16,7 @@ import concurrent.futures as cf
 import json
 import random
 import threading
+import time
 from dataclasses import asdict
 from typing import Any
 
@@ -72,7 +73,17 @@ def rejudge_run(run: str, workers: int) -> None:
 
     def one(item: tuple[str, dict[str, Any]]) -> str:
         stem, cell = item
-        verdicts, maps = judge.judge_cell(insts[cell["instance_id"]], cell, f"v3:{run}:{stem}")
+        for attempt in range(6):
+            try:
+                verdicts, maps = judge.judge_cell(
+                    insts[cell["instance_id"]], cell, f"v3:{run}:{stem}"
+                )
+                break
+            except Exception as exc:  # transient provider errors: wait and resume from cache
+                print(f"[{run}] retry {attempt + 1} for {stem}: {exc}", flush=True)
+                if attempt == 5:
+                    raise
+                time.sleep(30)
         with lock:
             critics[stem] = verdicts
             mappings[stem] = maps
