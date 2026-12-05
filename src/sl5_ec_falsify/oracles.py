@@ -155,6 +155,7 @@ def generate_counterfactual_facility_b(
     n_bundles: int = 10,
     controls_per_bundle: int = 25,
     seed: int = 20261204,
+    id_prefix: str = "facility_b",
 ) -> list[SecurityInstance]:
     """Generate deterministic 25-control counterfactual profiles with exact 0%-coverage gaps.
 
@@ -251,7 +252,7 @@ def generate_counterfactual_facility_b(
         ]
         instances.append(
             SecurityInstance(
-                instance_id=f"facility_b_{idx:02d}",
+                instance_id=f"{id_prefix}_{idx:02d}",
                 suite="facility_b",
                 title=f"Counterfactual Facility B-{idx:02d} (0%-gap: {target_vid})",
                 spec_text="\n".join(lines),

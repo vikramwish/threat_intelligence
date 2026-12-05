@@ -42,6 +42,10 @@ ARM_TAG = {
     "Probe_noexcl": "ProbeNoExcl",
     "Probe_randexcl": "ProbeRandExcl",
     "Adaptive": "Adaptive",
+    "Repeat_tok_Probe": "RepeatTokProbe",
+    "Repeat_tok_Lenses": "RepeatTokLenses",
+    "Repeat_tok_Lenses_neutral": "RepeatTokLensesNeutral",
+    "Repeat_long": "RepeatLong",
 }
 MODEL_TAG = {"M1": "MOne", "M2": "MTwo", None: ""}
 Key = tuple[str, str, str]  # (instance, model, arm)
@@ -249,9 +253,13 @@ def original_prompt_results(facts: Facts) -> dict[str, Any]:
 # F05: Lenses gain split by whether the lens wording names the category
 # ---------------------------------------------------------------------------
 def lens_named_split(
-    facts: Facts, cells: dict[Key, CellScore], lens_arm: str = "Lenses", tag: str = ""
+    facts: Facts,
+    cells: dict[Key, CellScore],
+    lens_arm: str = "Lenses",
+    tag: str = "",
+    instances: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    insts = dev_instances()
+    insts = instances or dev_instances()
     out: dict[str, Any] = {}
     targets = sorted({k[0] for k in cells if family_of(k[0]) in ("SL5-Disg", "RAND-SL3")})
     for label, test in (
@@ -261,6 +269,8 @@ def lens_named_split(
         deltas = []
         for inst in targets:
             ids = {o.item_id for o in insts[inst].oracle_items if test(o.category)}
+            if not ids:
+                continue
             per_model = []
             for m in MODELS:
                 if (inst, m, lens_arm) in cells and (inst, m, "Repeat") in cells:
@@ -286,7 +296,9 @@ def lens_named_split(
 # ---------------------------------------------------------------------------
 # F08: Repeat accumulation curves by family
 # ---------------------------------------------------------------------------
-def accumulation_by_family(facts: Facts, cells: dict[Key, CellScore]) -> dict[str, Any]:
+def accumulation_by_family(
+    facts: Facts, cells: dict[Key, CellScore], prefix: str = ""
+) -> dict[str, Any]:
     curves: dict[str, list[list[float]]] = defaultdict(list)
     by_inst: dict[str, dict[str, list[list[float]]]] = defaultdict(lambda: defaultdict(list))
     for (inst, _, arm), c in cells.items():
@@ -309,10 +321,29 @@ def accumulation_by_family(facts: Facts, cells: dict[Key, CellScore]) -> dict[st
             out[fam]["ci_low"] = [float(x) for x in np.quantile(boots, 0.025, axis=0)]
             out[fam]["ci_high"] = [float(x) for x in np.quantile(boots, 0.975, axis=0)]
         t = FAM_TAG[fam]
-        facts.pct(f"accum_{t}_t5".lower(), f"RvAccum{t}AtFive", mean[4], n=len(curves[fam]))
-        facts.pct(f"accum_{t}_t10".lower(), f"RvAccum{t}AtTen", mean[9], n=len(curves[fam]))
-        facts.pp(f"accum_{t}_last".lower(), f"RvAccum{t}LastCallGain", mean[9] - mean[8], d=2)
-        facts.pp(f"accum_{t}_5to10".lower(), f"RvAccum{t}FiveToTenGain", mean[9] - mean[4])
+        facts.pct(
+            f"{prefix}accum_{t}_t5".lower(),
+            f"Rv{prefix}Accum{t}AtFive",
+            mean[4],
+            n=len(curves[fam]),
+        )
+        facts.pct(
+            f"{prefix}accum_{t}_t10".lower(),
+            f"Rv{prefix}Accum{t}AtTen",
+            mean[9],
+            n=len(curves[fam]),
+        )
+        facts.pp(
+            f"{prefix}accum_{t}_last".lower(),
+            f"Rv{prefix}Accum{t}LastCallGain",
+            mean[9] - mean[8],
+            d=2,
+        )
+        facts.pp(
+            f"{prefix}accum_{t}_5to10".lower(),
+            f"Rv{prefix}Accum{t}FiveToTenGain",
+            mean[9] - mean[4],
+        )
     return out
 
 

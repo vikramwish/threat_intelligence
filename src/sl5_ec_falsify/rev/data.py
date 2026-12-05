@@ -47,7 +47,7 @@ def family_of(instance_id: str) -> str:
         return "CISA"
     if instance_id == "facility_a_disguised":
         return "SL5-Disg"
-    if instance_id.startswith("facility_b_"):
+    if instance_id.startswith(("facility_b_", "facility_c_")):
         return "RAND-SL3"
     return "control"
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 import pytest
 
@@ -91,7 +93,7 @@ def test_fw4_union_recall_is_monotone_and_ends_at_the_full_union() -> None:
     cells = _cells()
     out = run_fw4(Facts("x"), cells)
     curve = out["diverse"]["per_instance"]["facility_b_01"]
-    assert all(b >= a - 1e-12 for a, b in zip(curve, curve[1:], strict=False))
+    assert all(b >= a - 1e-12 for a, b in itertools.pairwise(curve))
     union = set().union(
         *[
             cells[("facility_b_01", m, a)].detected
