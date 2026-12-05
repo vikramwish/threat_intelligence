@@ -38,8 +38,30 @@ def _write(name: str, payload: dict) -> None:
 
 def run_dev(n_reps: int) -> None:
     sources, label = judging_sources()
-    out, _ = build_dev(sources)
+    out, dev_facts = build_dev(sources)
     out["judging"] = label
+    if label != "legacy":
+        # F07: how the headline development numbers moved under the single judging pipeline
+        legacy, _ = build_dev(dev.LEGACY_JUDGING)
+        moved = {}
+        for arm in ("Repeat", "Probe", "Lenses"):
+            old_v = legacy["arms"][arm]["all"]["recall"]
+            moved[arm] = {"legacy": old_v, "v3": out["arms"][arm]["all"]["recall"]}
+            dev_facts.pct(f"legacy_{arm}_recall".lower(), f"RvLegacy{arm}Recall", old_v)
+        for a, b in (("Probe", "Repeat"), ("Lenses", "Repeat")):
+            row = legacy["contrasts"][f"{a}_vs_{b}"]["all"]
+            moved[f"{a}_vs_{b}"] = {"legacy": row["mean"],
+                                    "v3": out["contrasts"][f"{a}_vs_{b}"]["all"]["mean"]}
+            dev_facts.pp(f"legacy_{a}_vs_{b}_delta".lower(), f"RvLegacy{a}Vs{b}Delta",
+                         row["mean"])
+            dev_facts.pp_ci(f"legacy_{a}_vs_{b}_ci".lower(), f"RvLegacy{a}Vs{b}CI",
+                            row["ci_low"], row["ci_high"])
+        leg = legacy["chao2_calibration"]["le2"]
+        dev_facts.frac("legacy_chao_le2_below", "RvLegacyChaoQLeTwoBelowFrac", leg["below"],
+                       leg["n"])
+        dev_facts.pct("legacy_never_share", "RvLegacyNeverShare",
+                      legacy["never_detected"]["share_zero"])
+        out["moved_from_legacy"] = moved
     _write("rev_dev.json", out)
     methods = tuple(a for a in ("Repeat", "Probe", "Lenses", "Lenses_neutral") if a in out["arms"])
     tabs = {
