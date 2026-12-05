@@ -183,6 +183,11 @@ def main() -> int:
     ap.add_argument("--runs", default=",".join(DEV_RUNS))
     ap.add_argument("--workers", type=int, default=16)
     args = ap.parse_args()
+    import faulthandler
+    import os
+
+    if os.getenv("PHASE2_DUMP_AFTER"):
+        faulthandler.dump_traceback_later(int(os.environ["PHASE2_DUMP_AFTER"]), repeat=False)
     if args.lenses_neutral:
         run_lenses_neutral_dev(args.workers)
     if args.e9:
