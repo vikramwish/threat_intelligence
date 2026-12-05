@@ -11,6 +11,7 @@ from sl5_ec_falsify.figures_v2 import (
     plot_e5a_omission_power,
     plot_e7_chao2_calibration,
     plot_e8_theorem1_mc,
+    plot_story_figure,
 )
 from sl5_ec_falsify.registry import ROOT, build_registry
 from sl5_ec_falsify.zero_call_analyses import (
@@ -138,6 +139,10 @@ def main() -> int:
     (summary_dir / "e8_theorem1_mc.json").write_text(json.dumps(e8, indent=2), encoding="utf-8")
     plot_e8_theorem1_mc(e8, fig_dir)
     print(f"  E8 all Theorem 1 bounds satisfied: {e8['all_bounds_satisfied']}")
+
+    e4_path = summary_dir / "e4_cisa_prior.json"
+    e4_data = json.loads(e4_path.read_text(encoding="utf-8")) if e4_path.exists() else None
+    plot_story_figure(metrics_glm, e7, e5a, fig_dir, e4_summary=e4_data)
 
     reg = build_registry(
         metrics_path=glm_path,

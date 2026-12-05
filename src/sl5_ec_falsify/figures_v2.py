@@ -116,9 +116,9 @@ def plot_e7_chao2_calibration(e7: dict[str, Any], out_dir: Path) -> tuple[Path, 
         h26 = e7.get("heldout_26") or {}
         labels = [
             "All Repeat\n(n=26)",
-            "$Q_1 \\le 1$\nCells",
-            "$Q_1 \\le 2$\nCells",
-            "$Q_1 \\ge 3$\nCells",
+            "$Q_1 \\leq 1$\nCells",
+            "$Q_1 \\leq 2$\nCells",
+            "$Q_1 \\geq 3$\nCells",
         ]
         miss_rates = [
             1.0 - float(h26.get("ucl_ge_s_true_rate", 0.0)),
@@ -150,7 +150,7 @@ def plot_e7_chao2_calibration(e7: dict[str, Any], out_dir: Path) -> tuple[Path, 
             )
         ax_b.set_xticks(range(len(labels)), labels)
         ax_b.set_ylim(0.0, 115.0)
-        ax_b.set_ylabel("Chao2 UCL Miss Rate (\\% $< S_{\\mathrm{true}}$)")
+        ax_b.set_ylabel("Chao2 UCL Miss Rate (% $< S_{\\mathrm{true}}$)")
         ax_b.set_title("B. Chao2 Undercoverage by Singleton Count")
         ax_b.grid(axis="y", linestyle=":", color="#D1D5DB", linewidth=0.7)
 
@@ -222,5 +222,156 @@ def plot_e8_theorem1_mc(e8: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
                 "palette": "okabe_ito_on_white",
                 "alt_text": "Four-panel log-scale plot comparing simulated optimal passive test "
                 "and Chao2 Q1 test power against Theorem 1 minimax upper bound across T=5..40.",
+            },
+        )
+
+
+def _extract_laundry_bear_bars(
+    metrics_glm: dict[str, Any],
+    e4_summary: dict[str, Any] | None,
+) -> list[tuple[str, float, str]]:
+    by_im = {
+        (c["instance_id"], c["model_role"], c["geometry"]): c
+        for c in (metrics_glm.get("cells") or [])
+    }
+    bars: list[tuple[str, float, str]] = []
+    if e4_summary:
+        for r in e4_summary.get("rows") or []:
+            if r.get("instance_id") == "cisa_aa26-204a" and r.get("model_role") == "M1_frontier":
+                bars.append(
+                    ("Prior only\n(no spec)", float(r["prior_only_recall"]) * 100.0, "gray")
+                )
+                break
+    g1 = by_im.get(("cisa_aa26-204a", "M1_frontier", "G1"))
+    g2 = by_im.get(("cisa_aa26-204a", "M1_frontier", "G2"))
+    g3 = by_im.get(("cisa_aa26-204a", "M1_frontier", "G3"))
+    if g1:
+        bars.append(("Passive Repeat\n(Chao2=9.0)", float(g1["recall"]) * 100.0, "vermilion"))
+    if g3:
+        bars.append(("Active Lenses\n(T=10)", float(g3["recall"]) * 100.0, "sky"))
+    if g2:
+        bars.append(("Active Probe\n(T=10)", float(g2["recall"]) * 100.0, "blue"))
+    union_ids = {
+        oid
+        for m in ("M1_frontier", "M2_airgapped_static")
+        for g in ("G1", "G2", "G3")
+        if ("cisa_aa26-204a", m, g) in by_im
+        for oid in (by_im[("cisa_aa26-204a", m, g)].get("detected_ids") or [])
+    }
+    if union_ids:
+        bars.append(("Two-Model\nUnion", len(union_ids) / 25.0 * 100.0, "green"))
+    return bars
+
+
+def plot_story_figure(
+    metrics_glm: dict[str, Any],
+    e7: dict[str, Any],
+    e5a: dict[str, Any],
+    out_dir: Path,
+    *,
+    e4_summary: dict[str, Any] | None = None,
+) -> tuple[Path, Path]:
+    """Figure 1 (Story Figure): Running example AA26-204A, Q1<=2 lab rule, and E5a limit."""
+    with _pub_style_context():
+        fig, (ax_a, ax_b, ax_c) = plt.subplots(1, 3, figsize=(7.5, 2.75), layout="constrained")
+
+        # Panel A: Running example (AA26-204A LAUNDRY BEAR, M1)
+        bars_a = _extract_laundry_bear_bars(metrics_glm, e4_summary)
+        y_pos = np.arange(len(bars_a))
+        vals_a = [b[1] for b in bars_a]
+        cols_a = [OKABE_ITO.get(b[2], "#9CA3AF") for b in bars_a]
+        ax_a.barh(y_pos, vals_a, color=cols_a, edgecolor="#1F2937", height=0.62)
+        ax_a.axvline(100.0, color="#111827", linestyle="--", linewidth=0.9)
+        for idx, val in enumerate(vals_a):
+            ax_a.text(
+                val + 2.0,
+                idx,
+                f"{val:.0f}%",
+                va="center",
+                ha="left",
+                fontsize=7.0,
+                fontweight="bold",
+            )
+        ax_a.set_yticks(y_pos, [b[0] for b in bars_a], fontsize=6.8)
+        ax_a.invert_yaxis()
+        ax_a.set_xlim(0.0, 114.0)
+        ax_a.set_xlabel("ATT&CK Recall (% of 25)")
+        ax_a.set_title("A. Running Example (AA26-204A)")
+        ax_a.grid(axis="x", linestyle=":", color="#D1D5DB", linewidth=0.6)
+
+        # Panel B: Sharp Q1 <= 2 sign-off failure rule (E7)
+        h26 = e7.get("heldout_26") or {}
+        q2_n = int(h26.get("q1_le_2_count", 8))
+        q3_n = int(h26.get("q1_ge_3_count", 18))
+        b_lbls = [f"$Q_1 \\leq 2$\n(n={q2_n})", f"$Q_1 \\geq 3$\n(n={q3_n})"]
+        b_vals = [
+            float(h26.get("q1_le_2_miss_rate", 1.0)) * 100.0,
+            float(h26.get("q1_ge_3_miss_rate", 0.0)) * 100.0,
+        ]
+        rects = ax_b.bar(
+            [0, 1],
+            b_vals,
+            color=[OKABE_ITO["vermilion"], OKABE_ITO["green"]],
+            edgecolor="#1F2937",
+            width=0.52,
+        )
+        for rect, val in zip(rects, b_vals, strict=True):
+            ax_b.text(
+                rect.get_x() + rect.get_width() / 2.0,
+                val + 2.5,
+                f"{val:.0f}%",
+                ha="center",
+                va="bottom",
+                fontsize=7.5,
+                fontweight="bold",
+            )
+        ax_b.set_xticks([0, 1], b_lbls)
+        ax_b.set_ylim(0.0, 118.0)
+        ax_b.set_ylabel("Chao2 UCL Failure Rate (%)")
+        ax_b.set_title("B. Lab Rule: Never Trust $Q_1 \\leq 2$")
+        ax_b.grid(axis="y", linestyle=":", color="#D1D5DB", linewidth=0.6)
+
+        # Panel C: Covert omission invisibility & cross-family false alarms (E5a)
+        pgrid_sm = e5a["power_grid"]["same_model"]
+        s_raw = e5a["s_grid"]
+        s_grid = [float(s) * 100.0 for s in s_raw]
+        p_sm10 = [float(pgrid_sm["10"][f"{s:.1f}"]) * 100.0 for s in s_raw]
+        p_sm20 = [float(pgrid_sm["20"][f"{s:.1f}"]) * 100.0 for s in s_raw]
+        cf_far20 = float(e5a["fwer_s0_by_t"]["cross_family"]["20"]) * 100.0
+        ax_c.axvspan(0.0, 50.0, color="#FEE2E2", alpha=0.45, label="Invisible zone")
+        ax_c.plot(
+            s_grid, p_sm10, "o-", color=OKABE_ITO["blue"], markersize=3.5, label="Same-model T=10"
+        )
+        ax_c.plot(
+            s_grid, p_sm20, "s-", color=OKABE_ITO["green"], markersize=3.5, label="Same-model T=20"
+        )
+        ax_c.axhline(
+            cf_far20,
+            color=OKABE_ITO["vermilion"],
+            linestyle="--",
+            linewidth=1.0,
+            label=f"Cross-fam FAR ({cf_far20:.0f}%)",
+        )
+        ax_c.set_xlabel("Covert Suppression $s$ (%)")
+        ax_c.set_ylabel("Detection / Alarm Rate (%)")
+        ax_c.set_ylim(0.0, 100.0)
+        ax_c.set_title("C. Covert Omission Limit")
+        ax_c.grid(True, linestyle=":", color="#D1D5DB", linewidth=0.6)
+        ax_c.legend(frameon=False, loc="upper left", fontsize=6.0)
+
+        return _save_with_manifest(
+            fig,
+            out_dir / "fig_story_laundry_bear",
+            {
+                "figure": "fig_story",
+                "raw_data": "metrics_glm.json, e7_chao2_calibration.json, e5a_omission_power.json",
+                "transformations": [
+                    "Panel A: AA26-204A M1 recall progression + two-model union",
+                    "Panel B: Empirical Chao2 UCL failure rate for Q1 <= 2 vs Q1 >= 3",
+                    "Panel C: E5a same-model omission detection power vs cross-family null FAR",
+                ],
+                "palette": "okabe_ito_on_white",
+                "alt_text": "Three-panel overview figure summarizing AA26-204A recall gains, "
+                "100% Chao2 failure when Q1 <= 2, and covert omission invisibility below 50%.",
             },
         )
