@@ -1152,7 +1152,40 @@
       8.07116129032258,
       15.43032258064516,
       1.2290967741935483
-    ]
+    ],
+    "missed_share_per_cell": {
+      "cisa_aa26-204a|M1_frontier": 0.0,
+      "cisa_aa26-204a|M2_airgapped_static": 0.1929,
+      "cisa_aa26-281a|M1_frontier": 0.0,
+      "cisa_aa26-281a|M2_airgapped_static": 0.0,
+      "facility_a_disguised|M1_frontier": 0.5,
+      "facility_a_disguised|M2_airgapped_static": 0.9187,
+      "facility_b_01|M1_frontier": 0.1059,
+      "facility_b_01|M2_airgapped_static": 0.0375,
+      "facility_b_02|M1_frontier": 0.4018,
+      "facility_b_02|M2_airgapped_static": 2.7,
+      "facility_b_03|M1_frontier": 0.45,
+      "facility_b_03|M2_airgapped_static": 0.0051,
+      "facility_b_04|M1_frontier": 0.4737,
+      "facility_b_04|M2_airgapped_static": 0.2,
+      "facility_b_05|M1_frontier": 0.3789,
+      "facility_b_05|M2_airgapped_static": 1.225,
+      "facility_b_06|M1_frontier": 0.0158,
+      "facility_b_06|M2_airgapped_static": 0.0225,
+      "facility_b_07|M1_frontier": 0.7385,
+      "facility_b_07|M2_airgapped_static": 0.4,
+      "facility_b_08|M1_frontier": 0.0857,
+      "facility_b_08|M2_airgapped_static": 0.525,
+      "facility_b_09|M1_frontier": 2.2781,
+      "facility_b_09|M2_airgapped_static": 0.03,
+      "facility_b_10|M1_frontier": 6.3375,
+      "facility_b_10|M2_airgapped_static": 0.1895
+    },
+    "missed_share_median_by_source": {
+      "cisa": 0.0,
+      "rand_sl3": 0.3895,
+      "sl5_disg": 0.7094
+    }
   },
   "e1_token_contrasts": {
     "probe_vs_repeat_tok": {

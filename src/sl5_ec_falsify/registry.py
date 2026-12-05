@@ -825,9 +825,49 @@ def _register_reviewer_revision(  # noqa: C901
             commit=commit,
         )
 
+    ms = ch.get("missed_share_per_cell") or {}
+    if ms:
+        _add_entry(
+            entries,
+            key="e7_chao2_missed_share_per_cell",
+            latex_macro="RegESevenChaoMissSharePerCell",
+            value=ms,
+            formatted="per-cell map in reviewer_revision.json",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+    for src_key, tag in (("cisa", "CISA"), ("sl5_disg", "SLFive"), ("rand_sl3", "RAND")):
+        val = (ch.get("missed_share_median_by_source") or {}).get(src_key)
+        if val is not None:
+            fv = float(val)
+            _add_entry(
+                entries,
+                key=f"e7_chao2_missed_share_median_{src_key}",
+                latex_macro=f"RegESevenChaoMissShare{tag}Median",
+                value=round(fv, 4),
+                formatted=_pct(fv),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+
     tok = rev.get("e1_token_contrasts") or {}
     contrast("e1_probe_vs_repeat_tok", "EOneProbeVsRepeatTok", tok.get("probe_vs_repeat_tok"))
     contrast("e1_lenses_vs_repeat_tok", "EOneLensesVsRepeatTok", tok.get("lenses_vs_repeat_tok"))
+    lvt = tok.get("lenses_vs_repeat_tok") or {}
+    if "ci_high" in lvt:
+        val = float(lvt["ci_high"]) * 100.0
+        _add_entry(
+            entries,
+            key="e1_lenses_vs_repeat_tok_ci_upper_pp",
+            latex_macro="RegEOneLensesVsRepeatTokCIUpperPP",
+            value=round(val, 2),
+            formatted=f"{val:.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
     ws5_path = summary_dir / "ws5_clustered_stats.json"
     if ws5_path.exists():
         ws5 = json.loads(ws5_path.read_text(encoding="utf-8"))

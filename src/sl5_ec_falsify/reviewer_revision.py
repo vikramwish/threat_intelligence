@@ -222,6 +222,29 @@ def compute_revision_diagnostics(
         if float(c.get("ucl", c.get("ci_high", 0.0)) or 0) > 0 and float(c.get("s_true", 0)) > 0
     ]
 
+    def _src_name(iid: str) -> str:
+        if iid.startswith("cisa_"):
+            return "cisa"
+        if iid == "facility_a_disguised":
+            return "sl5_disg"
+        return "rand_sl3"
+
+    missed_share_cells: dict[str, float | None] = {}
+    missed_by_source: dict[str, list[float]] = defaultdict(list)
+    for c in held:
+        denom = float(c["s_true"]) - float(c["s_obs"])
+        share = None
+        if denom > 0:
+            share = (float(c["chao2"]) - float(c["s_obs"])) / denom
+            missed_by_source[_src_name(str(c["instance_id"]))].append(float(share))
+        key = f"{c['instance_id']}|{c['model_role']}"
+        missed_share_cells[key] = round(float(share), 4) if share is not None else None
+    missed_medians = {
+        src: round(float(np.median(vals)), 4)
+        for src, vals in sorted(missed_by_source.items())
+        if vals
+    }
+
     # E3 standard error across cells of each method's three-seed mean difference.
     e3_se: dict[str, Any] = {}
     if e3:
@@ -271,6 +294,8 @@ def compute_revision_diagnostics(
             },
             "q1_ge3_median_ucl_over_s_true": float(np.median(ratios)) if ratios else None,
             "q1_ge3_ucl_over_s_true": ratios,
+            "missed_share_per_cell": missed_share_cells,
+            "missed_share_median_by_source": missed_medians,
         },
         "e1_token_contrasts": {
             "probe_vs_repeat_tok": (e1.get("contrasts") or {}).get("probe_vs_repeat_tok"),

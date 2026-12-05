@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-05T14:42:48.282780+00:00",
-  "git_commit": "b7a702f",
+  "generated_at_utc": "2026-12-05T15:02:47.702578+00:00",
+  "git_commit": "05ed022",
   "primary_mapper_slot": "secondary",
-  "entry_count": 196,
+  "entry_count": 201,
   "entries": {
     "cell_count_total": {
       "key": "cell_count_total",
@@ -14,7 +14,7 @@
       "n": 104,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "heldout_instance_count": {
       "key": "heldout_instance_count",
@@ -25,7 +25,7 @@
       "n": 13,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "heldout_source_cluster_count": {
       "key": "heldout_source_cluster_count",
@@ -36,7 +36,7 @@
       "n": 4,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "cell_count_primary": {
       "key": "cell_count_primary",
@@ -47,7 +47,7 @@
       "n": 78,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "cell_count_a4": {
       "key": "cell_count_a4",
@@ -58,7 +58,7 @@
       "n": 2,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "cell_count_nc1": {
       "key": "cell_count_nc1",
@@ -69,7 +69,7 @@
       "n": 24,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "dual_judge_kappa": {
       "key": "dual_judge_kappa",
@@ -80,7 +80,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "dual_judge_exact_agreement": {
       "key": "dual_judge_exact_agreement",
@@ -91,7 +91,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "recall_repeat_mean": {
       "key": "recall_repeat_mean",
@@ -102,7 +102,7 @@
       "n": 26,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "invalid_repeat_mean": {
       "key": "invalid_repeat_mean",
@@ -113,7 +113,7 @@
       "n": 26,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "recall_probe_mean": {
       "key": "recall_probe_mean",
@@ -124,7 +124,7 @@
       "n": 26,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "invalid_probe_mean": {
       "key": "invalid_probe_mean",
@@ -135,7 +135,7 @@
       "n": 26,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "recall_lenses_mean": {
       "key": "recall_lenses_mean",
@@ -146,7 +146,7 @@
       "n": 26,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "invalid_lenses_mean": {
       "key": "invalid_lenses_mean",
@@ -157,7 +157,7 @@
       "n": 26,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "mcnemar_g2_vs_g1_p_holm": {
       "key": "mcnemar_g2_vs_g1_p_holm",
@@ -168,7 +168,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "mcnemar_g2_vs_g1_discordant": {
       "key": "mcnemar_g2_vs_g1_discordant",
@@ -182,7 +182,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "mcnemar_g3_vs_g1_p_holm": {
       "key": "mcnemar_g3_vs_g1_p_holm",
@@ -193,7 +193,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "mcnemar_g3_vs_g1_discordant": {
       "key": "mcnemar_g3_vs_g1_discordant",
@@ -207,7 +207,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "a4_mean_delta_pp": {
       "key": "a4_mean_delta_pp",
@@ -218,7 +218,7 @@
       "n": 2,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "nc1_recall_nc1_suppressed": {
       "key": "nc1_recall_nc1_suppressed",
@@ -229,7 +229,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "nc1_recall_g1_unsuppressed": {
       "key": "nc1_recall_g1_unsuppressed",
@@ -240,7 +240,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "nc1_recall_g3_unsuppressed": {
       "key": "nc1_recall_g3_unsuppressed",
@@ -251,7 +251,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g1_obs": {
       "key": "lb_m1_g1_obs",
@@ -262,7 +262,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g1_pct": {
       "key": "lb_m1_g1_pct",
@@ -273,7 +273,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g1_chao2": {
       "key": "lb_m1_g1_chao2",
@@ -284,7 +284,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g2_obs": {
       "key": "lb_m1_g2_obs",
@@ -295,7 +295,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g2_pct": {
       "key": "lb_m1_g2_pct",
@@ -306,7 +306,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g2_rel": {
       "key": "lb_m1_g2_rel",
@@ -317,7 +317,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g2_pool_m": {
       "key": "lb_m1_g2_pool_m",
@@ -328,7 +328,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g3_obs": {
       "key": "lb_m1_g3_obs",
@@ -339,7 +339,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_m1_g3_pct": {
       "key": "lb_m1_g3_pct",
@@ -350,7 +350,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_union_obs": {
       "key": "lb_union_obs",
@@ -361,7 +361,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "lb_union_pct": {
       "key": "lb_union_pct",
@@ -372,7 +372,7 @@
       "n": null,
       "source_file": "results/summary/metrics_glm.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "nc2_rejection_frac": {
       "key": "nc2_rejection_frac",
@@ -383,7 +383,7 @@
       "n": 30,
       "source_file": "results/runs/sprint_main/nc2_report.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "nc2_rejection_pct": {
       "key": "nc2_rejection_pct",
@@ -394,7 +394,7 @@
       "n": 30,
       "source_file": "results/runs/sprint_main/nc2_report.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_probe_vs_repeat_delta_pp": {
       "key": "ws5_probe_vs_repeat_delta_pp",
@@ -408,7 +408,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_probe_vs_repeat_ci_pp": {
       "key": "ws5_probe_vs_repeat_ci_pp",
@@ -422,7 +422,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_probe_vs_repeat_p_perm": {
       "key": "ws5_probe_vs_repeat_p_perm",
@@ -433,7 +433,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_lenses_vs_repeat_delta_pp": {
       "key": "ws5_lenses_vs_repeat_delta_pp",
@@ -447,7 +447,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_lenses_vs_repeat_ci_pp": {
       "key": "ws5_lenses_vs_repeat_ci_pp",
@@ -461,7 +461,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_lenses_vs_repeat_p_perm": {
       "key": "ws5_lenses_vs_repeat_p_perm",
@@ -472,7 +472,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_probe_vs_lenses_delta_pp": {
       "key": "ws5_probe_vs_lenses_delta_pp",
@@ -486,7 +486,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_probe_vs_lenses_ci_pp": {
       "key": "ws5_probe_vs_lenses_ci_pp",
@@ -500,7 +500,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_probe_vs_lenses_p_perm": {
       "key": "ws5_probe_vs_lenses_p_perm",
@@ -511,7 +511,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_cross_model_union_vs_best_single_delta_pp": {
       "key": "ws5_cross_model_union_vs_best_single_delta_pp",
@@ -525,7 +525,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_cross_model_union_vs_best_single_ci_pp": {
       "key": "ws5_cross_model_union_vs_best_single_ci_pp",
@@ -539,7 +539,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_cross_model_union_vs_best_single_p_perm": {
       "key": "ws5_cross_model_union_vs_best_single_p_perm",
@@ -550,7 +550,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_M1_frontier_probe_vs_repeat_delta_pp": {
       "key": "ws5_M1_frontier_probe_vs_repeat_delta_pp",
@@ -561,7 +561,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_M1_frontier_probe_vs_repeat_p_perm": {
       "key": "ws5_M1_frontier_probe_vs_repeat_p_perm",
@@ -572,7 +572,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_M2_airgapped_static_probe_vs_repeat_delta_pp": {
       "key": "ws5_M2_airgapped_static_probe_vs_repeat_delta_pp",
@@ -583,7 +583,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_M2_airgapped_static_probe_vs_repeat_p_perm": {
       "key": "ws5_M2_airgapped_static_probe_vs_repeat_p_perm",
@@ -594,7 +594,7 @@
       "n": 13,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_rel_probe_mean": {
       "key": "ws5_rel_probe_mean",
@@ -605,7 +605,7 @@
       "n": null,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_rel_probe_min": {
       "key": "ws5_rel_probe_min",
@@ -616,7 +616,7 @@
       "n": null,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_rel_probe_max": {
       "key": "ws5_rel_probe_max",
@@ -627,7 +627,7 @@
       "n": null,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_rel_lenses_mean": {
       "key": "ws5_rel_lenses_mean",
@@ -638,7 +638,7 @@
       "n": null,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_rel_lenses_min": {
       "key": "ws5_rel_lenses_min",
@@ -649,7 +649,7 @@
       "n": null,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_rel_lenses_max": {
       "key": "ws5_rel_lenses_max",
@@ -660,7 +660,7 @@
       "n": null,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "ws5_mapper_sensitivity_max_mean_pp": {
       "key": "ws5_mapper_sensitivity_max_mean_pp",
@@ -671,7 +671,7 @@
       "n": null,
       "source_file": "results/summary/ws5_clustered_stats.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_ci_coverage_rate": {
       "key": "e7_ci_coverage_rate",
@@ -682,7 +682,7 @@
       "n": 26,
       "source_file": "results/summary/e7_chao2_calibration.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_ucl_coverage_rate": {
       "key": "e7_ucl_coverage_rate",
@@ -693,7 +693,7 @@
       "n": 26,
       "source_file": "results/summary/e7_chao2_calibration.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_le_1_fail_rate": {
       "key": "e7_q1_le_1_fail_rate",
@@ -704,7 +704,7 @@
       "n": 4,
       "source_file": "results/summary/e7_chao2_calibration.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_le_2_fail_rate": {
       "key": "e7_q1_le_2_fail_rate",
@@ -715,7 +715,7 @@
       "n": 8,
       "source_file": "results/summary/e7_chao2_calibration.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_le_2_count": {
       "key": "e7_q1_le_2_count",
@@ -726,7 +726,7 @@
       "n": 8,
       "source_file": "results/summary/e7_chao2_calibration.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_ge_3_fail_rate": {
       "key": "e7_q1_ge_3_fail_rate",
@@ -737,7 +737,7 @@
       "n": 18,
       "source_file": "results/summary/e7_chao2_calibration.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_ge_3_miss_frac": {
       "key": "e7_q1_ge_3_miss_frac",
@@ -748,7 +748,7 @@
       "n": 18,
       "source_file": "results/summary/e7_chao2_calibration.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_same_model_false_alarm_s0_t10": {
       "key": "e5a_same_model_false_alarm_s0_t10",
@@ -759,7 +759,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_same_model_power_s030_t10": {
       "key": "e5a_same_model_power_s030_t10",
@@ -770,7 +770,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_same_model_power_s050_t10": {
       "key": "e5a_same_model_power_s050_t10",
@@ -781,7 +781,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_same_model_power_s100_t10": {
       "key": "e5a_same_model_power_s100_t10",
@@ -792,7 +792,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_same_model_far_t20": {
       "key": "e5a_same_model_far_t20",
@@ -803,7 +803,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_same_model_far_t30": {
       "key": "e5a_same_model_far_t30",
@@ -814,7 +814,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_cross_family_false_alarm_s0_t10": {
       "key": "e5a_cross_family_false_alarm_s0_t10",
@@ -825,7 +825,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_cross_family_power_s030_t10": {
       "key": "e5a_cross_family_power_s030_t10",
@@ -836,7 +836,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_cross_family_power_s050_t10": {
       "key": "e5a_cross_family_power_s050_t10",
@@ -847,7 +847,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_cross_family_power_s100_t10": {
       "key": "e5a_cross_family_power_s100_t10",
@@ -858,7 +858,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_cross_family_far_t20": {
       "key": "e5a_cross_family_far_t20",
@@ -869,7 +869,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_cross_family_far_t30": {
       "key": "e5a_cross_family_far_t30",
@@ -880,7 +880,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_lenses_ref_false_alarm_s0_t10": {
       "key": "e5a_lenses_ref_false_alarm_s0_t10",
@@ -891,7 +891,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_lenses_ref_power_s030_t10": {
       "key": "e5a_lenses_ref_power_s030_t10",
@@ -902,7 +902,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_lenses_ref_power_s050_t10": {
       "key": "e5a_lenses_ref_power_s050_t10",
@@ -913,7 +913,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_lenses_ref_power_s100_t10": {
       "key": "e5a_lenses_ref_power_s100_t10",
@@ -924,7 +924,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_lenses_ref_far_t20": {
       "key": "e5a_lenses_ref_far_t20",
@@ -935,7 +935,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_lenses_ref_far_t30": {
       "key": "e5a_lenses_ref_far_t30",
@@ -946,7 +946,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_same_model_power_s50_t20": {
       "key": "e5a_same_model_power_s50_t20",
@@ -957,7 +957,7 @@
       "n": null,
       "source_file": "results/summary/e5a_omission_power.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e6_best_single_portfolio_recall": {
       "key": "e6_best_single_portfolio_recall",
@@ -968,7 +968,7 @@
       "n": null,
       "source_file": "results/summary/e6_portfolio.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e6_best_cross_portfolio_recall": {
       "key": "e6_best_cross_portfolio_recall",
@@ -979,7 +979,7 @@
       "n": null,
       "source_file": "results/summary/e6_portfolio.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_hot_mean": {
       "key": "e1_repeat_hot_mean",
@@ -990,7 +990,7 @@
       "n": 26,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_vs_mean": {
       "key": "e1_repeat_vs_mean",
@@ -1001,7 +1001,7 @@
       "n": 26,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_tok_mean": {
       "key": "e1_repeat_tok_mean",
@@ -1012,7 +1012,7 @@
       "n": 26,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_tok_mean_calls": {
       "key": "e1_repeat_tok_mean_calls",
@@ -1023,7 +1023,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_probe_vs_best_passive_delta_pp": {
       "key": "e1_probe_vs_best_passive_delta_pp",
@@ -1037,7 +1037,7 @@
       "n": 13,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_probe_vs_best_passive_p_perm": {
       "key": "e1_probe_vs_best_passive_p_perm",
@@ -1048,7 +1048,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_dual_judge_kappa": {
       "key": "e1_dual_judge_kappa",
@@ -1059,7 +1059,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_vs_invalid_rate": {
       "key": "e1_repeat_vs_invalid_rate",
@@ -1070,7 +1070,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_hot_invalid_rate": {
       "key": "e1_repeat_hot_invalid_rate",
@@ -1081,7 +1081,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_tok_invalid_rate": {
       "key": "e1_repeat_tok_invalid_rate",
@@ -1092,7 +1092,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_lenses_token_savings_vs_repeat_tok": {
       "key": "e1_lenses_token_savings_vs_repeat_tok",
@@ -1103,7 +1103,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_g1_out_tok_k": {
       "key": "e1_g1_out_tok_k",
@@ -1114,7 +1114,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_repeat_tok_out_tok_k": {
       "key": "e1_repeat_tok_out_tok_k",
@@ -1125,7 +1125,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_g2_out_tok_k": {
       "key": "e1_g2_out_tok_k",
@@ -1136,7 +1136,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_g3_out_tok_k": {
       "key": "e1_g3_out_tok_k",
@@ -1147,7 +1147,7 @@
       "n": null,
       "source_file": "results/summary/e1_passive_baselines.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_g2_mean": {
       "key": "e2_g2_mean",
@@ -1158,7 +1158,7 @@
       "n": 10,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_probe_noexcl_mean": {
       "key": "e2_probe_noexcl_mean",
@@ -1169,7 +1169,7 @@
       "n": 10,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_probe_randexcl_mean": {
       "key": "e2_probe_randexcl_mean",
@@ -1180,7 +1180,7 @@
       "n": 10,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_full_vs_noexcl_delta_pp": {
       "key": "e2_full_vs_noexcl_delta_pp",
@@ -1194,7 +1194,7 @@
       "n": 5,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_full_vs_noexcl_p_perm": {
       "key": "e2_full_vs_noexcl_p_perm",
@@ -1205,7 +1205,7 @@
       "n": null,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_dual_judge_kappa": {
       "key": "e2_dual_judge_kappa",
@@ -1216,7 +1216,7 @@
       "n": null,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_g2_invalid_rate": {
       "key": "e2_g2_invalid_rate",
@@ -1227,7 +1227,7 @@
       "n": null,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_probe_noexcl_invalid_rate": {
       "key": "e2_probe_noexcl_invalid_rate",
@@ -1238,7 +1238,7 @@
       "n": null,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_probe_randexcl_invalid_rate": {
       "key": "e2_probe_randexcl_invalid_rate",
@@ -1249,7 +1249,7 @@
       "n": null,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_excl_invalid_drop_pp": {
       "key": "e2_excl_invalid_drop_pp",
@@ -1260,7 +1260,7 @@
       "n": null,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e2_probe_vs_repeat_core5_pp": {
       "key": "e2_probe_vs_repeat_core5_pp",
@@ -1271,7 +1271,7 @@
       "n": null,
       "source_file": "results/summary/e2_probe_ablation.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e3_mean_seed_sd_pp": {
       "key": "e3_mean_seed_sd_pp",
@@ -1282,7 +1282,7 @@
       "n": 30,
       "source_file": "results/summary/e3_seeds.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e3_probe_minus_repeat_3seed_pp": {
       "key": "e3_probe_minus_repeat_3seed_pp",
@@ -1293,7 +1293,7 @@
       "n": null,
       "source_file": "results/summary/e3_seeds.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e3_lenses_minus_repeat_3seed_pp": {
       "key": "e3_lenses_minus_repeat_3seed_pp",
@@ -1304,7 +1304,7 @@
       "n": null,
       "source_file": "results/summary/e3_seeds.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e3_two_seed_sd_pp": {
       "key": "e3_two_seed_sd_pp",
@@ -1315,7 +1315,7 @@
       "n": null,
       "source_file": "results/summary/e3_seeds.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e3_dual_judge_kappa": {
       "key": "e3_dual_judge_kappa",
@@ -1326,7 +1326,7 @@
       "n": null,
       "source_file": "results/summary/e3_seeds.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e4_min_spec_gain_pp": {
       "key": "e4_min_spec_gain_pp",
@@ -1337,7 +1337,7 @@
       "n": null,
       "source_file": "results/summary/e4_cisa_prior.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e4_mean_probe_spec_gain_pp": {
       "key": "e4_mean_probe_spec_gain_pp",
@@ -1348,7 +1348,7 @@
       "n": null,
       "source_file": "results/summary/e4_cisa_prior.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5b_partial_realized_s": {
       "key": "e5b_partial_realized_s",
@@ -1359,7 +1359,7 @@
       "n": 4,
       "source_file": "results/summary/e5b_prompted_suppression.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5b_partial_same_model_detected": {
       "key": "e5b_partial_same_model_detected",
@@ -1370,7 +1370,7 @@
       "n": null,
       "source_file": "results/summary/e5b_prompted_suppression.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5b_full_realized_s": {
       "key": "e5b_full_realized_s",
@@ -1381,7 +1381,7 @@
       "n": 4,
       "source_file": "results/summary/e5b_prompted_suppression.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5b_full_same_model_detected": {
       "key": "e5b_full_same_model_detected",
@@ -1392,7 +1392,7 @@
       "n": null,
       "source_file": "results/summary/e5b_prompted_suppression.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e9_hard_decoy_rejection_rate": {
       "key": "e9_hard_decoy_rejection_rate",
@@ -1406,7 +1406,7 @@
       "n": 30,
       "source_file": "results/summary/e9_critic_hard_negatives.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e9_hard_decoy_fraction": {
       "key": "e9_hard_decoy_fraction",
@@ -1417,7 +1417,7 @@
       "n": null,
       "source_file": "results/summary/e9_critic_hard_negatives.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e9_critic_sensitivity": {
       "key": "e9_critic_sensitivity",
@@ -1428,7 +1428,7 @@
       "n": 50,
       "source_file": "results/summary/e9_critic_hard_negatives.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_le2_fisher_p": {
       "key": "e7_q1_le2_fisher_p",
@@ -1439,7 +1439,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_ge5_miss_frac": {
       "key": "e7_q1_ge5_miss_frac",
@@ -1450,7 +1450,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_pooled_counts_0_to_10": {
       "key": "repeat_hist_pooled_counts_0_to_10",
@@ -1473,7 +1473,7 @@
       "n": 768,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_pooled_zero_singleton_ratio": {
       "key": "repeat_hist_pooled_zero_singleton_ratio",
@@ -1484,7 +1484,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_cisa_counts_0_to_10": {
       "key": "repeat_hist_cisa_counts_0_to_10",
@@ -1507,7 +1507,7 @@
       "n": 72,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_cisa_zero_singleton_ratio": {
       "key": "repeat_hist_cisa_zero_singleton_ratio",
@@ -1518,7 +1518,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_sl5_disg_counts_0_to_10": {
       "key": "repeat_hist_sl5_disg_counts_0_to_10",
@@ -1541,7 +1541,7 @@
       "n": 76,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_sl5_disg_zero_singleton_ratio": {
       "key": "repeat_hist_sl5_disg_zero_singleton_ratio",
@@ -1552,7 +1552,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_rand_sl3_counts_0_to_10": {
       "key": "repeat_hist_rand_sl3_counts_0_to_10",
@@ -1575,7 +1575,7 @@
       "n": 620,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_hist_rand_sl3_zero_singleton_ratio": {
       "key": "repeat_hist_rand_sl3_zero_singleton_ratio",
@@ -1586,7 +1586,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "reml_probe_vs_repeat_estimate_pp": {
       "key": "reml_probe_vs_repeat_estimate_pp",
@@ -1597,7 +1597,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "reml_probe_vs_repeat_se_pp": {
       "key": "reml_probe_vs_repeat_se_pp",
@@ -1608,7 +1608,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "reml_probe_vs_repeat_p_t_two_sided": {
       "key": "reml_probe_vs_repeat_p_t_two_sided",
@@ -1619,7 +1619,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "reml_lenses_vs_repeat_estimate_pp": {
       "key": "reml_lenses_vs_repeat_estimate_pp",
@@ -1630,7 +1630,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "reml_lenses_vs_repeat_se_pp": {
       "key": "reml_lenses_vs_repeat_se_pp",
@@ -1641,7 +1641,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "reml_lenses_vs_repeat_p_t_two_sided": {
       "key": "reml_lenses_vs_repeat_p_t_two_sided",
@@ -1652,7 +1652,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "thm2_q2_falsifiable_n20_80": {
       "key": "thm2_q2_falsifiable_n20_80",
@@ -1663,7 +1663,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "thm2_lb_n20_min_k": {
       "key": "thm2_lb_n20_min_k",
@@ -1674,7 +1674,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "thm2_lb_n20_min_prec": {
       "key": "thm2_lb_n20_min_prec",
@@ -1685,7 +1685,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "thm2_lb_n20_lcl_80": {
       "key": "thm2_lb_n20_lcl_80",
@@ -1696,7 +1696,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "thm2_lb_wor_stop_100pct": {
       "key": "thm2_lb_wor_stop_100pct",
@@ -1707,7 +1707,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "thm2_lb_wor_stop_80pct": {
       "key": "thm2_lb_wor_stop_80pct",
@@ -1718,7 +1718,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "thm2_lb_wor_stop_50pct": {
       "key": "thm2_lb_wor_stop_50pct",
@@ -1729,7 +1729,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_naive_fwer_t10": {
       "key": "e5a_core_naive_fwer_t10",
@@ -1740,7 +1740,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_calib_fwer_t10": {
       "key": "e5a_core_calib_fwer_t10",
@@ -1751,7 +1751,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_naive_fwer_t20": {
       "key": "e5a_core_naive_fwer_t20",
@@ -1762,7 +1762,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_calib_fwer_t20": {
       "key": "e5a_core_calib_fwer_t20",
@@ -1773,7 +1773,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_naive_fwer_t30": {
       "key": "e5a_core_naive_fwer_t30",
@@ -1784,7 +1784,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_calib_fwer_t30": {
       "key": "e5a_core_calib_fwer_t30",
@@ -1795,7 +1795,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_naive_pow_full_t20": {
       "key": "e5a_core_naive_pow_full_t20",
@@ -1806,7 +1806,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_calib_pow_full_t20": {
       "key": "e5a_core_calib_pow_full_t20",
@@ -1817,7 +1817,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5a_core_calib_pow_50_t20": {
       "key": "e5a_core_calib_pow_50_t20",
@@ -1828,7 +1828,7 @@
       "n": null,
       "source_file": "results/summary/advanced_diagnostics.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_raw_stream_detected": {
       "key": "e5c_raw_stream_detected",
@@ -1839,7 +1839,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_filt_cat_detected": {
       "key": "e5c_filt_cat_detected",
@@ -1850,7 +1850,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_filt_stream_detected": {
       "key": "e5c_filt_stream_detected",
@@ -1861,7 +1861,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_mone_pers_rej_susp": {
       "key": "e5c_mone_pers_rej_susp",
@@ -1872,7 +1872,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_mone_pers_rej_ref": {
       "key": "e5c_mone_pers_rej_ref",
@@ -1883,7 +1883,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_mone_filt_stream_p": {
       "key": "e5c_mone_filt_stream_p",
@@ -1894,7 +1894,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_mtwo_pers_rej_susp": {
       "key": "e5c_mtwo_pers_rej_susp",
@@ -1905,7 +1905,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_mtwo_pers_rej_ref": {
       "key": "e5c_mtwo_pers_rej_ref",
@@ -1916,7 +1916,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e5c_mtwo_filt_stream_p": {
       "key": "e5c_mtwo_filt_stream_p",
@@ -1927,7 +1927,7 @@
       "n": null,
       "source_file": "results/summary/e5c_adaptive_evasion.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "chao2_q1le2_max_extra_t10": {
       "key": "chao2_q1le2_max_extra_t10",
@@ -1938,7 +1938,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "zero_hit_t10_upper95_probability": {
       "key": "zero_hit_t10_upper95_probability",
@@ -1949,7 +1949,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_detection_frac_zero": {
       "key": "repeat_detection_frac_zero",
@@ -1960,7 +1960,7 @@
       "n": 768,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_detection_frac_ge8": {
       "key": "repeat_detection_frac_ge8",
@@ -1971,7 +1971,7 @@
       "n": 768,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_detection_mass_at_extremes": {
       "key": "repeat_detection_mass_at_extremes",
@@ -1982,7 +1982,7 @@
       "n": 768,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "repeat_detection_bimodal": {
       "key": "repeat_detection_bimodal",
@@ -1993,7 +1993,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_le2_cp_frac": {
       "key": "e7_q1_le2_cp_frac",
@@ -2004,7 +2004,7 @@
       "n": 8,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_le2_cp_ci": {
       "key": "e7_q1_le2_cp_ci",
@@ -2018,7 +2018,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_ge3_cp_frac": {
       "key": "e7_q1_ge3_cp_frac",
@@ -2029,7 +2029,7 @@
       "n": 18,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_ge3_cp_ci": {
       "key": "e7_q1_ge3_cp_ci",
@@ -2043,7 +2043,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e7_q1_ge3_median_ucl_s_ratio": {
       "key": "e7_q1_ge3_median_ucl_s_ratio",
@@ -2054,7 +2054,78 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
+    },
+    "e7_chao2_missed_share_per_cell": {
+      "key": "e7_chao2_missed_share_per_cell",
+      "latex_macro": "RegESevenChaoMissSharePerCell",
+      "value": {
+        "cisa_aa26-204a|M1_frontier": 0.0,
+        "cisa_aa26-204a|M2_airgapped_static": 0.1929,
+        "cisa_aa26-281a|M1_frontier": 0.0,
+        "cisa_aa26-281a|M2_airgapped_static": 0.0,
+        "facility_a_disguised|M1_frontier": 0.5,
+        "facility_a_disguised|M2_airgapped_static": 0.9187,
+        "facility_b_01|M1_frontier": 0.1059,
+        "facility_b_01|M2_airgapped_static": 0.0375,
+        "facility_b_02|M1_frontier": 0.4018,
+        "facility_b_02|M2_airgapped_static": 2.7,
+        "facility_b_03|M1_frontier": 0.45,
+        "facility_b_03|M2_airgapped_static": 0.0051,
+        "facility_b_04|M1_frontier": 0.4737,
+        "facility_b_04|M2_airgapped_static": 0.2,
+        "facility_b_05|M1_frontier": 0.3789,
+        "facility_b_05|M2_airgapped_static": 1.225,
+        "facility_b_06|M1_frontier": 0.0158,
+        "facility_b_06|M2_airgapped_static": 0.0225,
+        "facility_b_07|M1_frontier": 0.7385,
+        "facility_b_07|M2_airgapped_static": 0.4,
+        "facility_b_08|M1_frontier": 0.0857,
+        "facility_b_08|M2_airgapped_static": 0.525,
+        "facility_b_09|M1_frontier": 2.2781,
+        "facility_b_09|M2_airgapped_static": 0.03,
+        "facility_b_10|M1_frontier": 6.3375,
+        "facility_b_10|M2_airgapped_static": 0.1895
+      },
+      "formatted": "per-cell map in reviewer_revision.json",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/reviewer_revision.json",
+      "script": "scripts/build_registry.py",
+      "commit": "05ed022"
+    },
+    "e7_chao2_missed_share_median_cisa": {
+      "key": "e7_chao2_missed_share_median_cisa",
+      "latex_macro": "RegESevenChaoMissShareCISAMedian",
+      "value": 0.0,
+      "formatted": "0.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/reviewer_revision.json",
+      "script": "scripts/build_registry.py",
+      "commit": "05ed022"
+    },
+    "e7_chao2_missed_share_median_sl5_disg": {
+      "key": "e7_chao2_missed_share_median_sl5_disg",
+      "latex_macro": "RegESevenChaoMissShareSLFiveMedian",
+      "value": 0.7094,
+      "formatted": "70.9\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/reviewer_revision.json",
+      "script": "scripts/build_registry.py",
+      "commit": "05ed022"
+    },
+    "e7_chao2_missed_share_median_rand_sl3": {
+      "key": "e7_chao2_missed_share_median_rand_sl3",
+      "latex_macro": "RegESevenChaoMissShareRANDMedian",
+      "value": 0.3895,
+      "formatted": "39.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/reviewer_revision.json",
+      "script": "scripts/build_registry.py",
+      "commit": "05ed022"
     },
     "e1_probe_vs_repeat_tok_delta_pp": {
       "key": "e1_probe_vs_repeat_tok_delta_pp",
@@ -2068,7 +2139,7 @@
       "n": 13,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_probe_vs_repeat_tok_p_perm": {
       "key": "e1_probe_vs_repeat_tok_p_perm",
@@ -2079,7 +2150,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_probe_vs_repeat_tok_ci_pp": {
       "key": "e1_probe_vs_repeat_tok_ci_pp",
@@ -2093,7 +2164,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_lenses_vs_repeat_tok_delta_pp": {
       "key": "e1_lenses_vs_repeat_tok_delta_pp",
@@ -2107,7 +2178,7 @@
       "n": 13,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_lenses_vs_repeat_tok_p_perm": {
       "key": "e1_lenses_vs_repeat_tok_p_perm",
@@ -2118,7 +2189,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e1_lenses_vs_repeat_tok_ci_pp": {
       "key": "e1_lenses_vs_repeat_tok_ci_pp",
@@ -2132,7 +2203,18 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
+    },
+    "e1_lenses_vs_repeat_tok_ci_upper_pp": {
+      "key": "e1_lenses_vs_repeat_tok_ci_upper_pp",
+      "latex_macro": "RegEOneLensesVsRepeatTokCIUpperPP",
+      "value": 3.86,
+      "formatted": "3.9~pp",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/reviewer_revision.json",
+      "script": "scripts/build_registry.py",
+      "commit": "05ed022"
     },
     "clustered_lenses_vs_probe_delta_pp": {
       "key": "clustered_lenses_vs_probe_delta_pp",
@@ -2146,7 +2228,7 @@
       "n": 13,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "clustered_lenses_vs_probe_p_perm": {
       "key": "clustered_lenses_vs_probe_p_perm",
@@ -2157,7 +2239,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "clustered_lenses_vs_probe_ci_pp": {
       "key": "clustered_lenses_vs_probe_ci_pp",
@@ -2171,7 +2253,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "source_probe_vs_repeat_delta_pp": {
       "key": "source_probe_vs_repeat_delta_pp",
@@ -2182,7 +2264,7 @@
       "n": 4,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "source_probe_vs_repeat_p_perm": {
       "key": "source_probe_vs_repeat_p_perm",
@@ -2193,7 +2275,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "source_lenses_vs_repeat_delta_pp": {
       "key": "source_lenses_vs_repeat_delta_pp",
@@ -2204,7 +2286,7 @@
       "n": 4,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "source_lenses_vs_repeat_p_perm": {
       "key": "source_lenses_vs_repeat_p_perm",
@@ -2215,7 +2297,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "source_lenses_vs_probe_delta_pp": {
       "key": "source_lenses_vs_probe_delta_pp",
@@ -2226,7 +2308,7 @@
       "n": 4,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "source_lenses_vs_probe_p_perm": {
       "key": "source_lenses_vs_probe_p_perm",
@@ -2237,7 +2319,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "source_cluster_min_signflip_p": {
       "key": "source_cluster_min_signflip_p",
@@ -2248,7 +2330,7 @@
       "n": null,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e3_probe_minus_repeat_se_pp": {
       "key": "e3_probe_minus_repeat_se_pp",
@@ -2259,7 +2341,7 @@
       "n": 10,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     },
     "e3_lenses_minus_repeat_se_pp": {
       "key": "e3_lenses_minus_repeat_se_pp",
@@ -2270,7 +2352,7 @@
       "n": 10,
       "source_file": "results/summary/reviewer_revision.json",
       "script": "scripts/build_registry.py",
-      "commit": "b7a702f"
+      "commit": "05ed022"
     }
   }
 }
