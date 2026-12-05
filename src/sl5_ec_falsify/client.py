@@ -355,6 +355,7 @@ class LLMClient:
         )
         self._mock_responses: list[str | dict[str, Any]] = []
         self._lock = threading.RLock()
+        self._returned = threading.local()
         self._adaption_sdk: Any = None
         self._adaption_pause_until = 0.0
         self.allow_fallbacks = allow_fallbacks
@@ -657,6 +658,7 @@ class LLMClient:
                     f"Adaption model unavailable {model_id}: {exc}"
                 ) from exc
         text = getattr(resp, "output_text", "") or ""
+        self._returned.model = str(getattr(resp, "model", "") or "")
         usage = getattr(resp, "usage", None)
         in_tok = int(getattr(usage, "input_tokens", 0) or 0)
         out_tok = int(getattr(usage, "output_tokens", 0) or 0)
@@ -825,6 +827,7 @@ class LLMClient:
             raise ModelUnavailableError(f"Perplexity HTTP {resp.status_code}: {resp.text[:240]}")
         resp.raise_for_status()
         data = resp.json()
+        self._returned.model = str(data.get("model") or "")
         choices = data.get("choices") or []
         content = choices[0]["message"].get("content", "") if choices else ""
         in_tok, out_tok, cost = self._extract_perplexity_usage_cost(data.get("usage") or {}, spec)
@@ -955,9 +958,11 @@ class LLMClient:
         while True:
             attempt += 1
             t0 = time.monotonic()
+            self._returned.model = ""
             effective_model, raw, in_tok, out_tok, cost = self._dispatch_provider_once(
                 spec, system_prompt, user_prompt, temperature, cur_max_tokens
             )
+            returned_model = getattr(self._returned, "model", "")
             latency = time.monotonic() - t0
             total_latency += latency
 
@@ -976,6 +981,7 @@ class LLMClient:
                 "provider": spec.provider,
                 "requested_model_id": spec.model_id,
                 "model_id": effective_model,
+                "returned_model": returned_model,
                 "call_tag": call_tag,
                 "valid_json": valid,
                 "prompt_tokens": in_tok,
@@ -1032,6 +1038,7 @@ class LLMClient:
                         "cache_key": key,
                         "provider": spec.provider,
                         "model_id": effective_model,
+                        "returned_model": returned_model,
                         "raw_text": raw,
                         "prompt_tokens": in_tok,
                         "completion_tokens": out_tok,

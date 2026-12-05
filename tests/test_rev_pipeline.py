@@ -215,3 +215,82 @@ def test_theorem2_range_counts_unique_strings_and_distinct_ids() -> None:
     assert cell["distinct_share_proxy"] == pytest.approx(6 / 24)
     assert out["clear_at_80"] == 1
     assert out["clear_at_own"] in (0, 1)
+
+
+def test_neutral_lenses_share_no_vocabulary_with_ground_truth() -> None:
+    import csv
+
+    from sl5_ec_falsify.oracles import ROOT, check_forbidden_terms
+    from sl5_ec_falsify.rev.pipeline import NEUTRAL_LENSES, content_words
+
+    rows = list(csv.DictReader((ROOT / "data" / "raw" / "rand_38_vectors.csv").open()))
+    vocab = content_words(" ".join(f"{r['category']} {r['short_name']}" for r in rows))
+    assert len(NEUTRAL_LENSES) == 5
+    for _, text in NEUTRAL_LENSES:
+        assert content_words(text) & vocab == set()
+        assert check_forbidden_terms(text) == []
+
+
+def test_critic_prompt_uses_neutral_ids_and_hides_labels() -> None:
+    from sl5_ec_falsify.rev.pipeline import critic_prompt
+
+    batch = [{"id": "E9-DECOY-01", "stream": "Network", "target_component": "Portal",
+              "exact_mechanism": "Hijack the portal", "preconditions": "Access to the portal"}]
+    prompt = critic_prompt("SPEC", batch, ["[Network] X: y"], cti=False)
+    assert "ID: C01" in prompt
+    assert "DECOY" not in prompt
+    assert "source_lens" not in prompt
+    assert "1. [Network] X: y" in prompt
+
+
+def test_mapper_catalog_names_attack_techniques() -> None:
+    from sl5_ec_falsify.rev.pipeline import catalog_text
+
+    inst = SecurityInstance(
+        "cisa_x", "cisa_post_cutoff", "t", "spec",
+        [OracleItem("T1190", "MITRE_ATTACK_PARENT", "T1190",
+                    {"technique_name": "Exploit Public-Facing Application"})],
+    )
+    assert "T1190 [MITRE_ATTACK_PARENT]: Exploit Public-Facing Application" in catalog_text(inst)
+
+
+def test_judge_cell_separates_validity_from_duplication(tmp_path) -> None:
+    from sl5_ec_falsify.client import LLMClient, ModelSpec
+    from sl5_ec_falsify.rev.pipeline import Judge
+
+    client = LLMClient(run_dir=tmp_path / "run", cache_dir=tmp_path / "cache")
+    critic = ModelSpec(role="critic_primary", provider="mock", model_id="mock-critic")
+    mapper = ModelSpec(role="judge_secondary", provider="mock", model_id="mock-mapper")
+    client.set_mock_responses([
+        '{"verdicts": [{"id": "C01", "validity": "VALID", "duplicate": false},'
+        ' {"id": "C02", "validity": "IMPOSSIBLE", "duplicate": false}]}',
+        '{"verdicts": [{"id": "C01", "validity": "VALID", "duplicate": true}]}',
+        '{"mappings": [{"id": "M01", "matched_id": "V0"}, {"id": "M02", "matched_id": "V0"}]}',
+    ])
+    cell = _cell([["a", "b"], ["c"]])
+    for i, rnd in enumerate(cell["rounds"], start=1):
+        rnd["round_idx"] = i
+    verdicts, mappings = Judge(client, critic, mapper).judge_cell(_instance(), cell, "t")
+    assert verdicts["a"] == {"accepted": True, "reason_code": "VALID", "duplicate": False}
+    assert verdicts["b"]["accepted"] is False
+    assert verdicts["c"]["accepted"] is True  # a duplicate of a valid threat is still valid
+    assert verdicts["c"]["duplicate"] is True
+    assert mappings == {"a": {"primary": "V0"}, "c": {"primary": "V0"}}
+    sc = score_cell("s", cell, _instance(), {k: v["primary"] for k, v in mappings.items()}, verdicts)
+    assert sc.inc.tolist() == [[1, 0, 0, 0], [1, 0, 0, 0]]
+
+
+def test_cisa_clean_redaction_leaves_no_marker() -> None:
+    import yaml
+
+    from sl5_ec_falsify.oracles import CONFIG_PATH, parse_cisa_advisory
+
+    cfg = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
+    entry = next(e for e in cfg["cisa_corpus"] if e["id"] == "aa26-281a")
+    legacy = parse_cisa_advisory(entry)
+    clean = parse_cisa_advisory(entry, clean_redaction=True)
+    assert "[TECHNIQUE_REDACTED]" in legacy.spec_text
+    assert "REDACTED" not in clean.spec_text
+    assert "[\n]" not in clean.spec_text
+    assert [o.item_id for o in legacy.oracle_items] == [o.item_id for o in clean.oracle_items]
+    assert all(o.metadata["technique_name"] for o in clean.oracle_items)

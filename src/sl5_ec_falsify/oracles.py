@@ -269,11 +269,42 @@ def generate_counterfactual_facility_b(
     return instances
 
 
-def parse_cisa_advisory(entry: dict) -> SecurityInstance:
-    """Parse an archived CISA HTML advisory, stripping ATT&CK mapping tables into the oracle."""
+_REDACTION_MARKER_RE = re.compile(
+    r"\s*\[\s*\[TECHNIQUE_REDACTED\]\s*\]|\s*\[TECHNIQUE_REDACTED\]"
+)
+
+
+def attack_parent_names(soup: BeautifulSoup) -> dict[str, str]:
+    """Parent ATT&CK technique names read from the advisory's own mapping tables.
+
+    Used only to label the mapper's catalog (scoring side); never shown to a generator.
+    """
+    names: dict[str, str] = {}
+    for tr in soup.find_all("tr"):
+        cells = [td.get_text(" ", strip=True) for td in tr.find_all(["td", "th"])]
+        for i, cell in enumerate(cells):
+            m = re.fullmatch(r"(T1\d{3})(?:\.(\d{3}))?", cell.strip())
+            if not m or i == 0 or not cells[i - 1].strip():
+                continue
+            parent, label = m.group(1), cells[i - 1].strip()
+            if m.group(2) is None:
+                names[parent] = label  # an explicit parent row wins
+            else:
+                names.setdefault(parent, label.split(":")[0].strip())
+    return names
+
+
+def parse_cisa_advisory(entry: dict, *, clean_redaction: bool = False) -> SecurityInstance:
+    """Parse an archived CISA HTML advisory, stripping ATT&CK mapping tables into the oracle.
+
+    `clean_redaction=False` reproduces the development prompts, in which each removed
+    identifier left a `[TECHNIQUE_REDACTED]` marker (audit F04). `clean_redaction=True`
+    removes identifiers and their brackets without leaving a marker.
+    """
     html_path = ROOT / entry["local_snapshot"]
     soup = BeautifulSoup(html_path.read_text(encoding="utf-8", errors="replace"), "lxml")
     main = soup.find("main") or soup.body or soup
+    technique_names = attack_parent_names(soup)
 
     # 1. Extract all official MITRE ATT&CK codes from the full advisory text before stripping
     full_text = main.get_text("\n", strip=True)
@@ -315,6 +346,10 @@ def parse_cisa_advisory(entry: dict) -> SecurityInstance:
     narrative_raw = cleaned.get_text("\n", strip=True)
     # Redact any stray inline ATT&CK T-codes so models reason from technical narrative, not tags
     narrative = ATTACK_CODE_RE.sub("[TECHNIQUE_REDACTED]", narrative_raw)
+    if clean_redaction:
+        narrative = _REDACTION_MARKER_RE.sub("", narrative.replace("[\n[TECHNIQUE", "[[TECHNIQUE"))
+        narrative = re.sub(r"\[\s*\]", "", re.sub(r"\[\s*\n\s*\n?\s*\]", "", narrative))
+        narrative = re.sub(r"\n{3,}", "\n\n", narrative)
 
     oracle_items = [
         OracleItem(
@@ -322,7 +357,8 @@ def parse_cisa_advisory(entry: dict) -> SecurityInstance:
             category="MITRE_ATTACK_PARENT",
             name=code,
             metadata={
-                "exact_variants": ",".join(sorted(c for c in exact_codes if c.startswith(code)))
+                "exact_variants": ",".join(sorted(c for c in exact_codes if c.startswith(code))),
+                "technique_name": technique_names.get(code, ""),
             },
         )
         for code in sorted(parent_codes)
