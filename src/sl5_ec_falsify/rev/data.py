@@ -53,6 +53,8 @@ def family_of(instance_id: str) -> str:
 
 
 def model_short(model_role: str) -> str:
+    if "+" in model_role:
+        return "both"
     return "M1" if model_role.startswith("M1") else "M2"
 
 
@@ -89,6 +91,7 @@ class CellScore:
     accepted_mechanisms: list[tuple[Any, ...]]
     judged: bool
     stopped_early_round: int | None = None
+    tokens_by_model: dict[str, int] | None = None  # only for cells that mix models
 
     @property
     def s_true(self) -> int:
@@ -213,6 +216,12 @@ def score_cell(
         accepted_mechanisms=accepted,
         judged=bool(tmap),
         stopped_early_round=cell.get("stopped_early_round"),
+        tokens_by_model={
+            m: sum(int(r.get("completion_tokens", 0) or 0) for r in rounds if r.get("model") == m)
+            for m in ("M1", "M2")
+        }
+        if any("model" in r for r in rounds)
+        else None,
     )
 
 

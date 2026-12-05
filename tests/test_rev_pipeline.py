@@ -314,3 +314,51 @@ def test_cisa_clean_redaction_leaves_no_marker() -> None:
     assert "[\n]" not in clean.spec_text
     assert [o.item_id for o in legacy.oracle_items] == [o.item_id for o in clean.oracle_items]
     assert all(o.metadata["technique_name"] for o in clean.oracle_items)
+
+
+def test_thompson_policy_prefers_rewarding_arms_and_is_seeded() -> None:
+    from sl5_ec_falsify.rev.adaptive import FRAMES, ThompsonPolicy, session_seed
+
+    a, b = ThompsonPolicy(7), ThompsonPolicy(7)
+    assert [a.choose() for _ in range(5)] == [b.choose() for _ in range(5)]
+    assert session_seed("x", 1) != session_seed("y", 1)
+    pol = ThompsonPolicy(3)
+    for _ in range(30):
+        for f in FRAMES:
+            pol.update(f, "M1" if f == "probe" else "M2", 9.0 if f == "probe" else 0.0)
+    picks = [pol.choose() for _ in range(50)]
+    assert sum(f == "probe" for f, _ in picks) >= 45
+    assert sum(m == "M1" for _, m in picks) >= 45
+
+
+def test_adaptive_session_reward_is_oracle_free(tmp_path) -> None:
+    from sl5_ec_falsify.client import LLMClient, ModelSpec
+    from sl5_ec_falsify.rev.adaptive import run_adaptive_session
+    from sl5_ec_falsify.rev.pipeline import Judge
+
+    client = LLMClient(run_dir=tmp_path / "run", cache_dir=tmp_path / "cache")
+    gen = {m: ModelSpec(role=f"{m}_x", provider="mock", model_id=f"mock-{m}") for m in ("M1", "M2")}
+    judge = Judge(
+        client,
+        ModelSpec(role="critic_primary", provider="mock", model_id="c"),
+        ModelSpec(role="judge_secondary", provider="mock", model_id="m"),
+    )
+    threat = (
+        '{"threats": [{"stream": "Network", "target_component": "Portal", '
+        '"exact_mechanism": "Hijack %d", "preconditions": "x"}]}'
+    )
+    client.set_mock_responses(
+        [
+            threat % 1,
+            '{"verdicts": [{"id": "C01", "validity": "VALID", "duplicate": false}]}',
+            threat % 2,
+            '{"verdicts": [{"id": "C01", "validity": "VALID", "duplicate": true}]}',
+        ]
+    )
+    cell, verdicts = run_adaptive_session(client, judge, gen, _instance(), calls=2, seed=1)
+    trace = cell["policy"]["trace"]
+    assert [t["reward"] for t in trace] == [1, 0]  # the duplicate earns nothing
+    assert cell["policy"]["distinct_accepted"] == 1
+    assert len(verdicts) == 2
+    assert cell["model_role"] == "M1+M2"
+    assert all(r["model"] in ("M1", "M2") for r in cell["rounds"])

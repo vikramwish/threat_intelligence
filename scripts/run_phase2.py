@@ -175,11 +175,55 @@ def run_e9_nc2() -> None:
         print(kind, "n", len(sub), "valid", sum(r["accepted"] for r in sub))
 
 
+def run_adaptive_dev(workers: int, calls: int = 20) -> None:
+    """FW2 on the development set: one adaptive session per instance, then the mapper."""
+    from sl5_ec_falsify.rev.adaptive import run_adaptive_session
+
+    out_dir = RUNS / "dev_adaptive"
+    client = LLMClient(run_dir=out_dir, allow_fallbacks=False)
+    critic, mapper = judge_specs()
+    judge = Judge(client, critic, mapper)
+    specs = generator_specs()
+    insts = dev_instances()
+    m_path, c_path = out_dir / "mappings.json", out_dir / "critic_verdicts.json"
+    mappings = json.loads(m_path.read_text("utf-8")) if m_path.exists() else {}
+    critics = json.loads(c_path.read_text("utf-8")) if c_path.exists() else {}
+    lock = threading.Lock()
+
+    def one(inst_id: str) -> str:
+        stem = f"{inst_id}_both_Adaptive"
+        path = out_dir / f"{stem}.json"
+        if path.exists() and stem in mappings:
+            return stem
+        cell, verdicts = run_adaptive_session(client, judge, specs, insts[inst_id], calls=calls)
+        accepted = [
+            t
+            for r in cell["rounds"]
+            for t in r["threats"]
+            if verdicts.get(str(t["id"]), {}).get("accepted")
+        ]
+        mapped = judge.map_threats(insts[inst_id], accepted, f"v3:dev_adaptive:{stem}")
+        with lock:
+            path.write_text(json.dumps(cell, indent=1), encoding="utf-8")
+            critics[stem] = verdicts
+            mappings[stem] = {
+                str(t["id"]): {"primary": o} for t, o in zip(accepted, mapped, strict=True)
+            }
+            c_path.write_text(json.dumps(critics), encoding="utf-8")
+            m_path.write_text(json.dumps(mappings), encoding="utf-8")
+        return stem
+
+    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+        for stem in pool.map(one, dev_instance_ids()):
+            print("adaptive done", stem, flush=True)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--lenses-neutral", action="store_true")
     ap.add_argument("--rejudge", action="store_true")
     ap.add_argument("--e9", action="store_true")
+    ap.add_argument("--adaptive", action="store_true")
     ap.add_argument("--runs", default=",".join(DEV_RUNS))
     ap.add_argument("--workers", type=int, default=16)
     args = ap.parse_args()
@@ -192,6 +236,8 @@ def main() -> int:
         run_lenses_neutral_dev(args.workers)
     if args.e9:
         run_e9_nc2()
+    if args.adaptive:
+        run_adaptive_dev(args.workers)
     if args.rejudge:
         for run in args.runs.split(","):
             if (RUNS / run).exists():
