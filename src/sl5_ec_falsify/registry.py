@@ -1026,6 +1026,30 @@ def _register_optional_summaries(
     _register_ws3_live_summaries(entries, summary_dir, commit)
     _register_reviewer_revision(entries, summary_dir, commit, script)
     _register_human_audit_summaries(entries, ROOT / "results" / "audit", commit)
+    _register_revision_facts(entries, summary_dir, commit)
+
+
+def _register_revision_facts(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str
+) -> None:
+    """Ingest every `rev_*.json` summary that declares its own `facts` (revision pipeline)."""
+    for path in sorted(summary_dir.glob("rev_*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for key, row in (payload.get("facts") or {}).items():
+            if key in entries:
+                raise ValueError(f"Duplicate registry key from {path.name}: {key}")
+            _add_entry(
+                entries,
+                key=key,
+                latex_macro=row["latex_macro"],
+                value=row["value"],
+                formatted=row["formatted"],
+                source_file=str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+                script=str(payload.get("script", "scripts/run_revision_analyses.py")),
+                commit=commit,
+                ci=row.get("ci"),
+                n=row.get("n"),
+            )
 
 
 def _register_e1(
