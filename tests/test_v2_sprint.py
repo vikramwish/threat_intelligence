@@ -187,3 +187,69 @@ def test_ws1_2_and_ws1_3_audit_trap_and_a4_exclusion(tmp_path: Path) -> None:
 def test_ws2_t1_invalid_eta_raises(bad_eta: float) -> None:
     with pytest.raises(ValueError, match="eta must lie in"):
         min_passive_calls_for_power(bad_eta)
+
+
+def test_ws3_e4_and_e9_scorers(tmp_path: Path) -> None:
+    from sl5_ec_falsify.ws3_scoring import score_e4_cisa_prior, score_e9_hard_negatives
+
+    e4_dir = tmp_path / "exp_e4"
+    e4_dir.mkdir()
+    (e4_dir / "e4_prior_summary.json").write_text(
+        json.dumps(
+            [
+                {
+                    "instance_id": "cisa_aa26-281a",
+                    "actor": "Flax Typhoon",
+                    "model_role": "M1_frontier",
+                    "model_id": "qwen3.5-397b",
+                    "oracle_total": 11,
+                    "valid_calls": 10,
+                    "matched_oracle_codes": ["T1003", "T1059"],
+                    "prior_only_recall": 0.1818,
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    metrics_glm = {
+        "cells": [
+            {
+                "instance_id": "cisa_aa26-281a",
+                "model_role": "M1_frontier",
+                "geometry": "G1",
+                "recall": 0.7273,
+            },
+            {
+                "instance_id": "cisa_aa26-281a",
+                "model_role": "M1_frontier",
+                "geometry": "G2",
+                "recall": 0.8182,
+            },
+        ]
+    }
+    e4 = score_e4_cisa_prior(e4_dir, metrics_glm)
+    assert e4["decision_rule"]["all_repeat_exceed_prior"] is True
+    assert e4["rows"][0]["spec_attributable_repeat_pp"] > 50.0
+
+    e9_dir = tmp_path / "exp_e9"
+    e9_dir.mkdir()
+    (e9_dir / "e9_report_mock.json").write_text(
+        json.dumps(
+            {
+                "experiment": "E9",
+                "hard_decoys_total": 30,
+                "hard_decoys_rejected": 30,
+                "hard_decoy_rejection_rate": 1.0,
+                "hard_decoy_rejection_ci95": [0.8843, 1.0],
+                "oracle_true_total": 50,
+                "oracle_true_accepted": 47,
+                "critic_sensitivity": 0.94,
+                "passed_60pct_gate": True,
+                "decision_rule": "PASS",
+            }
+        ),
+        encoding="utf-8",
+    )
+    e9 = score_e9_hard_negatives(e9_dir)
+    assert e9["passed_60pct_gate"] is True
+    assert e9["hard_decoys_rejected"] == 30
