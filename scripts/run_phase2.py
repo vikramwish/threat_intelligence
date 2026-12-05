@@ -1,0 +1,155 @@
+"""Phase 2 model-call runner (development data only).
+
+  --lenses-neutral   generate the Lenses-neutral arm on the 13 development instances x 2 models
+  --rejudge          re-score every development arm with the single judging pipeline (v3)
+  --e9               re-run the critic hard-negative (E9) and impossible-item (NC2) checks with
+                     neutral IDs and blank preconditions
+
+Existing run data are never modified: generations go to `results/runs/dev_lenses_neutral/`,
+judge outputs to `results/runs/rejudge_v3/<run>/`, E9/NC2 to `results/runs/rev_e9_nc2/`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import random
+import threading
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+from sl5_ec_falsify.client import LLMClient
+from sl5_ec_falsify.rev.data import ROOT, RUNS, dev_instance_ids, dev_instances, iter_cell_files
+from sl5_ec_falsify.rev.pipeline import Judge, generator_specs, judge_specs, run_lenses_neutral
+
+REJUDGE = RUNS / "rejudge_v3"
+DEV_RUNS = ("sprint_main", "exp_e1", "exp_e2", "exp_e3", "dev_lenses_neutral")
+FILE_MODEL = {"M1": "M1_frontier", "M2": "M2_open_base"}
+
+
+def dump_cell(res: Any) -> str:
+    return json.dumps(asdict(res), indent=2, default=lambda o: o.model_dump())
+
+
+def run_lenses_neutral_dev(workers: int) -> None:
+    out_dir = RUNS / "dev_lenses_neutral"
+    client = LLMClient(run_dir=out_dir, allow_fallbacks=False)
+    specs = generator_specs()
+    insts = dev_instances()
+    jobs = [(i, m) for i in dev_instance_ids() for m in ("M1", "M2")]
+
+    def one(job: tuple[str, str]) -> str:
+        inst_id, m = job
+        path = out_dir / f"{inst_id}_{FILE_MODEL[m]}_Lenses_neutral.json"
+        if not path.exists():
+            res = run_lenses_neutral(client, specs[m], insts[inst_id])
+            path.write_text(dump_cell(res), encoding="utf-8")
+        return path.name
+
+    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+        for name in pool.map(one, jobs):
+            print("generated", name, flush=True)
+
+
+def rejudge_run(run: str, workers: int) -> None:
+    src = RUNS / run
+    out = REJUDGE / run
+    out.mkdir(parents=True, exist_ok=True)
+    client = LLMClient(run_dir=out, allow_fallbacks=False)
+    critic, mapper = judge_specs()
+    judge = Judge(client, critic, mapper)
+    insts = dev_instances()
+    m_path, c_path = out / "mappings.json", out / "critic_verdicts.json"
+    mappings = json.loads(m_path.read_text("utf-8")) if m_path.exists() else {}
+    critics = json.loads(c_path.read_text("utf-8")) if c_path.exists() else {}
+    lock = threading.Lock()
+    cells = [
+        (stem, cell)
+        for stem, cell in iter_cell_files(src)
+        if "NC1" not in stem and cell["instance_id"] in insts and stem not in critics
+    ]
+
+    def one(item: tuple[str, dict[str, Any]]) -> str:
+        stem, cell = item
+        verdicts, maps = judge.judge_cell(insts[cell["instance_id"]], cell, f"v3:{run}:{stem}")
+        with lock:
+            critics[stem] = verdicts
+            mappings[stem] = maps
+            c_path.write_text(json.dumps(critics), encoding="utf-8")
+            m_path.write_text(json.dumps(mappings), encoding="utf-8")
+        return stem
+
+    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+        for i, stem in enumerate(pool.map(one, cells), start=1):
+            print(f"[{run}] judged {i}/{len(cells)} {stem}", flush=True)
+
+
+def run_e9_nc2() -> None:
+    from sl5_ec_falsify.experiments import build_e9_hard_decoys, sample_e9_oracle_true_items
+    from sl5_ec_falsify.geometries import build_nc2_impossible_threats
+
+    out = RUNS / "rev_e9_nc2"
+    client = LLMClient(run_dir=out, allow_fallbacks=False)
+    critic, mapper = judge_specs()
+    judge = Judge(client, critic, mapper, critic_batch=6)
+    insts = dev_instances()
+    items: list[dict[str, Any]] = []
+    for case in build_e9_hard_decoys():
+        items.append({"kind": "hard_decoy", "instance_id": case.instance_id,
+                      "orig_id": case.case_id, "threat": case.threat})
+    for case in sample_e9_oracle_true_items(RUNS / "sprint_main", target_n=50, seed=20261204):
+        items.append({"kind": "oracle_true", "instance_id": case.instance_id,
+                      "orig_id": case.case_id, "threat": case.threat})
+    for t in build_nc2_impossible_threats():
+        items.append({"kind": "impossible", "instance_id": "facility_a_disguised",
+                      "orig_id": t.id, "threat": t})
+    rows = []
+    for inst_id in ("facility_a_disguised", "facility_b_01"):
+        sub = [it for it in items if it["instance_id"] == inst_id]
+        random.Random(20261206 + len(inst_id)).shuffle(sub)
+        # Neutral presentation: positional IDs (assigned by the critic prompt) and a blank
+        # preconditions field for every item, so no field differs by item kind.
+        threats = [
+            {"id": f"X{i:03d}", "stream": it["threat"].stream,
+             "target_component": it["threat"].target_component,
+             "exact_mechanism": it["threat"].exact_mechanism, "preconditions": ""}
+            for i, it in enumerate(sub)
+        ]
+        verdicts = []
+        for start in range(0, len(threats), 6):  # independent batches, no memory across them
+            verdicts += judge.critic_round(insts[inst_id], threats[start : start + 6], [],
+                                           f"v3:e9nc2:{inst_id}:b{start // 6:02d}")
+        for it, th, v in zip(sub, threats, verdicts, strict=True):
+            rows.append({"kind": it["kind"], "instance_id": inst_id, "orig_id": it["orig_id"],
+                         "presented_mechanism": th["exact_mechanism"], **v})
+    (out / "report.json").write_text(json.dumps({"pipeline": "v3", "rows": rows}, indent=1),
+                                     encoding="utf-8")
+    for kind in ("hard_decoy", "impossible", "oracle_true"):
+        sub = [r for r in rows if r["kind"] == kind]
+        print(kind, "n", len(sub), "valid", sum(r["accepted"] for r in sub))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--lenses-neutral", action="store_true")
+    ap.add_argument("--rejudge", action="store_true")
+    ap.add_argument("--e9", action="store_true")
+    ap.add_argument("--runs", default=",".join(DEV_RUNS))
+    ap.add_argument("--workers", type=int, default=16)
+    args = ap.parse_args()
+    if args.lenses_neutral:
+        run_lenses_neutral_dev(args.workers)
+    if args.e9:
+        run_e9_nc2()
+    if args.rejudge:
+        for run in args.runs.split(","):
+            if (RUNS / run).exists():
+                rejudge_run(run, args.workers)
+    print("root:", ROOT)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -27,9 +27,9 @@ from sl5_ec_falsify.geometries import (
 )
 from sl5_ec_falsify.oracles import SecurityInstance
 
-JUDGE_PROVIDER = "adaption"
-CRITIC_MODEL = "deepseek-v4-flash"
-MAPPER_MODEL = "glm-5.3-flash"
+JUDGE_PROVIDER = "perplexity"
+CRITIC_MODEL = "perplexity/deepseek-v4.1-flash"
+MAPPER_MODEL = "perplexity/glm-5.3-flash"
 PIPELINE_ID = "v3"
 
 
@@ -150,7 +150,7 @@ class Judge:
     critic: ModelSpec
     mapper: ModelSpec
     critic_batch: int = 8
-    mapper_batch: int = 3
+    mapper_batch: int = 6
     max_prior: int = 120
 
     def critic_round(
