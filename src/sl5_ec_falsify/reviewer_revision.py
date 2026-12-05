@@ -17,6 +17,7 @@ import numpy as np
 
 from sl5_ec_falsify.analysis import load_instance_lookup
 from sl5_ec_falsify.estimators import clopper_pearson_ci
+from sl5_ec_falsify.figures import OKABE_ITO, _pub_style_context, _save_with_manifest
 from sl5_ec_falsify.zero_call_analyses import _load_round_logs
 
 CORE_METHODS = {"G1": "Repeat", "G2": "Probe", "G3": "Lenses"}
@@ -160,20 +161,33 @@ def compute_detection_frequency(run_dir: Path, out_fig: Path) -> dict[str, Any]:
         "mean_frequency": float(np.mean(frequencies)) if frequencies else None,
         "per_cell": per_cell,
     }
-    out_fig.parent.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(7.2, 4.0))
-    ax.bar(range(11), np.asarray(hist) / total, color="#4C72B0", edgecolor="#1f334f")
-    ax.set_xticks(range(11))
-    ax.set_xlabel("Number of 10 Repeat runs surfacing the ground-truth threat")
-    ax.set_ylabel("Fraction of held-out truth threats")
-    ax.set_title(
-        f"Repeat detection frequencies: {frac0 * 100:.1f}% never, {frac8 * 100:.1f}% in ≥8/10 runs"
-    )
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout()
-    fig.savefig(out_fig.with_suffix(".pdf"), bbox_inches="tight")
-    fig.savefig(out_fig.with_suffix(".png"), dpi=220, bbox_inches="tight")
-    plt.close(fig)
+    with _pub_style_context():
+        fig, ax = plt.subplots(figsize=(5.2, 2.75), layout="constrained")
+        ax.bar(
+            range(11),
+            np.asarray(hist) / total * 100.0,
+            color=OKABE_ITO["blue"],
+            edgecolor="#1F2937",
+            width=0.72,
+        )
+        ax.set_xticks(range(11))
+        ax.set_xlabel("Repeat Runs Surfacing the Threat (of 10)")
+        ax.set_ylabel("Held-Out Truth Threats (%)")
+        ax.grid(axis="y", linestyle=":", color="#D1D5DB", linewidth=0.6)
+        _save_with_manifest(
+            fig,
+            out_fig,
+            {
+                "figure": "fig_repeat_detection_frequency",
+                "raw_data": "results/runs/sprint_main round logs (GLM primary mapper)",
+                "transformations": [
+                    "Per ground-truth threat, count of the 10 held-out Repeat runs detecting it",
+                ],
+                "palette": "okabe_ito_on_white",
+                "alt_text": "Histogram of how many of ten Repeat runs surface each held-out "
+                "ground-truth threat, pooled across all held-out Repeat cells.",
+            },
+        )
     return result
 
 
@@ -200,6 +214,8 @@ def compute_revision_diagnostics(
                 "repeat_recall": float(np.mean([r["G1"] for r in sub])),
                 "probe_recall": float(np.mean([r["G2"] for r in sub])),
                 "lenses_recall": float(np.mean([r["G3"] for r in sub])),
+                "probe_minus_repeat_pp": float(np.mean([r["G2"] - r["G1"] for r in sub])) * 100.0,
+                "lenses_minus_repeat_pp": float(np.mean([r["G3"] - r["G1"] for r in sub])) * 100.0,
             }
         )
     source_contrasts = {
@@ -308,15 +324,16 @@ def compute_revision_diagnostics(
 
 def write_source_table(rows: list[dict[str, Any]], out_paths: list[Path]) -> None:
     lines = [
-        r"\begin{tabular}{lcccc}",
+        r"\begin{tabular}{lcccccc}",
         r"\toprule",
-        r"Source & Instances & Repeat & Probe & Lenses \\",
+        r"Source & Instances & Repeat & Probe & Lenses & Probe $-$ Repeat & Lenses $-$ Repeat \\",
         r"\midrule",
     ]
     for r in rows:
         lines.append(
             f"{r['source']} & {r['n_instances']} & {100 * r['repeat_recall']:.1f}\\% & "
-            f"{100 * r['probe_recall']:.1f}\\% & {100 * r['lenses_recall']:.1f}\\% \\\\"
+            f"{100 * r['probe_recall']:.1f}\\% & {100 * r['lenses_recall']:.1f}\\% & "
+            f"${r['probe_minus_repeat_pp']:+.1f}$~pp & ${r['lenses_minus_repeat_pp']:+.1f}$~pp \\\\"
         )
     lines.extend([r"\bottomrule", r"\end{tabular}", ""])
     text = "\n".join(lines)

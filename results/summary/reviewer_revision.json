@@ -1038,7 +1038,9 @@
       "n_cells": 4,
       "repeat_recall": 0.5863636363636364,
       "probe_recall": 0.7718181818181818,
-      "lenses_recall": 0.6590909090909092
+      "lenses_recall": 0.6590909090909092,
+      "probe_minus_repeat_pp": 18.545454545454547,
+      "lenses_minus_repeat_pp": 7.272727272727271
     },
     {
       "source": "SL5-Disg",
@@ -1046,7 +1048,9 @@
       "n_cells": 2,
       "repeat_recall": 0.32894736842105265,
       "probe_recall": 0.4473684210526315,
-      "lenses_recall": 0.39473684210526316
+      "lenses_recall": 0.39473684210526316,
+      "probe_minus_repeat_pp": 11.842105263157892,
+      "lenses_minus_repeat_pp": 6.578947368421054
     },
     {
       "source": "RAND-SL3",
@@ -1054,7 +1058,9 @@
       "n_cells": 20,
       "repeat_recall": 0.4548387096774194,
       "probe_recall": 0.4935483870967742,
-      "lenses_recall": 0.5032258064516129
+      "lenses_recall": 0.5032258064516129,
+      "probe_minus_repeat_pp": 3.870967741935484,
+      "lenses_minus_repeat_pp": 4.838709677419355
     }
   ],
   "source_clustered_contrasts": {

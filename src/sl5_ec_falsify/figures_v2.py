@@ -307,7 +307,7 @@ def plot_story_figure(
         ax_a.invert_yaxis()
         ax_a.set_xlim(0.0, 114.0)
         ax_a.set_xlabel("ATT&CK Recall (% of 25)")
-        ax_a.set_title("A. Running Example (AA26-204A)")
+        ax_a.set_title("A. Running Example (AA26-204A)", fontsize=7.6)
         ax_a.grid(axis="x", linestyle=":", color="#D1D5DB", linewidth=0.6)
 
         # Panel B: Sharp Q1 <= 2 sign-off failure rule (E7)
@@ -339,7 +339,7 @@ def plot_story_figure(
         ax_b.set_xticks([0, 1], b_lbls)
         ax_b.set_ylim(0.0, 118.0)
         ax_b.set_ylabel("Chao2 UCL Failure Rate (%)")
-        ax_b.set_title("B. Lab Rule: Never Trust $Q_1 \\leq 2$")
+        ax_b.set_title("B. Chao2 Upper-Bound Misses by Singleton Count", fontsize=7.6)
         ax_b.grid(axis="y", linestyle=":", color="#D1D5DB", linewidth=0.6)
 
         # Panel C: Covert omission invisibility & cross-family false alarms (E5a)
@@ -366,7 +366,7 @@ def plot_story_figure(
         ax_c.set_xlabel("Covert Suppression $s$ (%)")
         ax_c.set_ylabel("Detection / Alarm Rate (%)")
         ax_c.set_ylim(0.0, 100.0)
-        ax_c.set_title("C. Covert Omission Limit")
+        ax_c.set_title("C. Covert Omission Limit", fontsize=7.6)
         ax_c.grid(True, linestyle=":", color="#D1D5DB", linewidth=0.6)
         ax_c.legend(frameon=False, loc="upper left", fontsize=6.0)
 

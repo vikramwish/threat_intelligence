@@ -1,0 +1,21 @@
+{
+  "figure": "fig_repeat_detection_frequency",
+  "raw_data": "results/runs/sprint_main round logs (GLM primary mapper)",
+  "transformations": [
+    "Per ground-truth threat, count of the 10 held-out Repeat runs detecting it"
+  ],
+  "palette": "okabe_ito_on_white",
+  "alt_text": "Histogram of how many of ten Repeat runs surface each held-out ground-truth threat, pooled across all held-out Repeat cells.",
+  "dimensions_inches": [
+    5.2,
+    2.75
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

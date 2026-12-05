@@ -879,6 +879,27 @@ def _register_reviewer_revision(  # noqa: C901
             lvp["ci_low"], lvp["ci_high"] = lvp["ci_high"], lvp["ci_low"]
             contrast("clustered_lenses_vs_probe", "ClusteredLensesVsProbe", lvp)
 
+    for row in rev.get("source_recall_table") or []:
+        tag = {"CISA": "CISA", "SL5-Disg": "SLFive", "RAND-SL3": "RAND"}.get(str(row["source"]))
+        skey = str(row["source"]).lower().replace("-", "_")
+        for field, mtag in (
+            ("probe_minus_repeat_pp", "ProbeMinusRepeat"),
+            ("lenses_minus_repeat_pp", "LensesMinusRepeat"),
+        ):
+            if tag and field in row:
+                val = float(row[field])
+                _add_entry(
+                    entries,
+                    key=f"source_recall_{skey}_{field}",
+                    latex_macro=f"RegSrcRecall{tag}{mtag}PP",
+                    value=round(val, 2),
+                    formatted=f"{val:+.1f}~pp",
+                    n=int(row["n_cells"]),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+
     sc = rev.get("source_clustered_contrasts") or {}
     for key, macro in (
         ("probe_vs_repeat", "SourceProbeVsRepeat"),
