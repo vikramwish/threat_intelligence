@@ -109,8 +109,9 @@ def profile_interval(
     def prof(n0: float) -> float:
         return fit_poisson(x_all, np.concatenate([[n0], y]))[1]
 
-    grid = np.unique(np.concatenate([np.linspace(0, min(cap, 4 * n_obs + 10), 60),
-                                     np.geomspace(1e-2, cap, 60)]))
+    grid = np.unique(
+        np.concatenate([np.linspace(0, min(cap, 4 * n_obs + 10), 60), np.geomspace(1e-2, cap, 60)])
+    )
     vals = np.array([prof(float(g)) for g in grid])
     top = float(vals.max())
     ok = grid[2.0 * (top - vals) <= CHI2_95]
@@ -122,8 +123,13 @@ def loglinear_estimate(lists: list[set[str]], criterion: str = "aic") -> dict[st
     hist, y = history_table(lists)
     n_obs = int(y.sum())
     if n_obs == 0 or len(lists) < 2:
-        return {"estimate": float(n_obs), "low": float(n_obs), "high": float(n_obs), "pairs": [],
-                "upper_at_cap": False}
+        return {
+            "estimate": float(n_obs),
+            "low": float(n_obs),
+            "high": float(n_obs),
+            "pairs": [],
+            "upper_at_cap": False,
+        }
     pairs, _ = select_pairs(hist, y, criterion)
     prof = profile_interval(hist, y, pairs)
     return {

@@ -22,10 +22,20 @@ SOURCE_SETS: dict[str, tuple[str, ...]] = {
     "diverse_neutral": ("Repeat", "Probe", "Lenses_neutral"),
     "diverse_all": ("Repeat", "Probe", "Lenses", "Lenses_neutral"),
 }
-SET_TAG = {"passive": "Passive", "diverse": "Diverse", "diverse_neutral": "DiverseNeutral",
-           "diverse_all": "DiverseAll", "repeat_alone": "RepeatAlone"}
-EST_TAG = {"loglinear_aic": "LLAic", "loglinear_bic": "LLBic", "chao2_lists": "ChaoLists",
-           "chao2_calls": "ChaoCalls", "ice_lists": "Ice"}
+SET_TAG = {
+    "passive": "Passive",
+    "diverse": "Diverse",
+    "diverse_neutral": "DiverseNeutral",
+    "diverse_all": "DiverseAll",
+    "repeat_alone": "RepeatAlone",
+}
+EST_TAG = {
+    "loglinear_aic": "LLAic",
+    "loglinear_bic": "LLBic",
+    "chao2_lists": "ChaoLists",
+    "chao2_calls": "ChaoCalls",
+    "ice_lists": "Ice",
+}
 INTERVAL_ESTIMATORS = ("loglinear_aic", "loglinear_bic", "chao2_lists", "chao2_calls")
 
 
@@ -71,17 +81,24 @@ def run_fw1(
                 evals.setdefault((name, e_name), {})[inst] = ev
                 out["per_instance"].setdefault(inst, {}).setdefault(name, {})[e_name] = ev
         out["sets"][name] = {
-            "arms": list(arms), "n_lists": len(arms) * len(MODELS), "n_instances": len(usable),
+            "arms": list(arms),
+            "n_lists": len(arms) * len(MODELS),
+            "n_instances": len(usable),
             "mean_calls": float(np.mean(calls)),
             "mean_tokens": {m: float(np.mean(v)) for m, v in toks.items()},
         }
         tag = SET_TAG[name]
         facts.num(f"{prefix}_{name}_lists".lower(), f"Rv{prefix}{tag}Lists", len(arms) * 2)
-        facts.num(f"{prefix}_{name}_calls".lower(), f"Rv{prefix}{tag}Calls", float(np.mean(calls)),
-                  d=1)
+        facts.num(
+            f"{prefix}_{name}_calls".lower(), f"Rv{prefix}{tag}Calls", float(np.mean(calls)), d=1
+        )
         for m in MODELS:
-            facts.add(f"{prefix}_{name}_tok_{m}".lower(), f"Rv{prefix}{tag}TokK{'MOne' if m == 'M1' else 'MTwo'}",
-                      round(float(np.mean(toks[m]))), f"{np.mean(toks[m]) / 1000:.1f}k")
+            facts.add(
+                f"{prefix}_{name}_tok_{m}".lower(),
+                f"Rv{prefix}{tag}TokK{'MOne' if m == 'M1' else 'MTwo'}",
+                round(float(np.mean(toks[m]))),
+                f"{np.mean(toks[m]) / 1000:.1f}k",
+            )
     # Repeat alone: Chao2 on the ten calls of each Repeat cell, averaged within instance
     rep: dict[str, dict[str, float]] = {}
     for inst in insts:
@@ -90,8 +107,9 @@ def run_fw1(
             c = cells.get((inst, m, "Repeat"))
             if c is not None:
                 r = chao2(c.inc)
-                rows.append(evaluate({"estimate": r.estimate, "low": r.ci_low, "high": r.ci_high},
-                                     c.s_true))
+                rows.append(
+                    evaluate({"estimate": r.estimate, "low": r.ci_low, "high": r.ci_high}, c.s_true)
+                )
         if rows:
             rep[inst] = {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
     evals[("repeat_alone", "chao2_calls")] = rep
@@ -120,8 +138,12 @@ def run_fw1(
                 lo, hi = cp_interval(int(round(cover)), n)
                 facts.pct_ci(f"{k}_cover_cp", f"{mac}CoverCP", lo, hi)
             facts.pct(f"{k}_upper", f"{mac}UpperReachPct", row["upper_reaches"], n=n)
-            facts.add(f"{k}_width", f"{mac}RelWidth", round(row["median_rel_width"], 4),
-                      f"{row['median_rel_width']:.2f}")
+            facts.add(
+                f"{k}_width",
+                f"{mac}RelWidth",
+                round(row["median_rel_width"], 4),
+                f"{row['median_rel_width']:.2f}",
+            )
     out["summary"] = summary
     # Paired contrasts (unit: instance): diverse vs passive at matched lists and calls
     out["contrasts"] = {}
@@ -132,8 +154,10 @@ def run_fw1(
                 continue
             common = sorted(set(pa) & set(pb))
             for metric, tag in (("covers", "Cover"), ("abs_bias", "AbsBias")):
+
                 def val(p: dict[str, dict[str, float]], i: str, metric: str = metric) -> float:
                     return abs(p[i]["rel_bias"]) if metric == "abs_bias" else p[i]["covers"]
+
                 deltas = [val(pa, i) - val(pb, i) for i in common]
                 res = cluster_contrast(deltas)
                 out["contrasts"][f"{a}_vs_{b}|{e_name}|{metric}"] = res
@@ -145,8 +169,12 @@ def run_fw1(
     return out
 
 
-def run_fw4(facts: Facts, cells: dict[Key, CellScore], sets: dict[str, tuple[str, ...]] | None = None,
-            prefix: str = "Union") -> dict[str, Any]:
+def run_fw4(
+    facts: Facts,
+    cells: dict[Key, CellScore],
+    sets: dict[str, tuple[str, ...]] | None = None,
+    prefix: str = "Union",
+) -> dict[str, Any]:
     """Mean union recall of j sources, averaged over all subsets of size j, per instance."""
     sets = sets or {k: SOURCE_SETS[k] for k in ("passive", "diverse", "diverse_all")}
     insts = sorted({k[0] for k in cells})
@@ -160,17 +188,23 @@ def run_fw4(facts: Facts, cells: dict[Key, CellScore], sets: dict[str, tuple[str
             s_true = src[0].s_true
             dets = [c.detected for c in src]
             curves[inst] = [
-                float(np.mean([len(set().union(*sub)) / s_true
-                               for sub in itertools.combinations(dets, j)]))
+                float(
+                    np.mean(
+                        [len(set().union(*sub)) / s_true for sub in itertools.combinations(dets, j)]
+                    )
+                )
                 for j in range(1, len(dets) + 1)
             ]
         if len(curves) < 2:
             continue
         arr = np.asarray(list(curves.values()))
-        fam = {f: np.asarray([c for i, c in curves.items() if family_of(i) == f])
-               for f in ("CISA", "SL5-Disg", "RAND-SL3")}
+        fam = {
+            f: np.asarray([c for i, c in curves.items() if family_of(i) == f])
+            for f in ("CISA", "SL5-Disg", "RAND-SL3")
+        }
         out[name] = {
-            "n_lists": arr.shape[1], "n_instances": arr.shape[0],
+            "n_lists": arr.shape[1],
+            "n_instances": arr.shape[0],
             "mean_union_recall": [float(x) for x in arr.mean(axis=0)],
             "by_family": {f: [float(x) for x in a.mean(axis=0)] for f, a in fam.items() if len(a)},
             "per_instance": curves,
@@ -179,19 +213,34 @@ def run_fw4(facts: Facts, cells: dict[Key, CellScore], sets: dict[str, tuple[str
         k_last = arr.shape[1]
         facts.pct(f"{prefix}_{name}_one".lower(), f"Rv{prefix}{tag}AtOne", arr[:, 0].mean())
         facts.pct(f"{prefix}_{name}_all".lower(), f"Rv{prefix}{tag}AtAll", arr[:, -1].mean())
-        facts.pp(f"{prefix}_{name}_last_gain".lower(), f"Rv{prefix}{tag}LastSourceGain",
-                 float((arr[:, -1] - arr[:, -2]).mean()), d=2)
+        facts.pp(
+            f"{prefix}_{name}_last_gain".lower(),
+            f"Rv{prefix}{tag}LastSourceGain",
+            float((arr[:, -1] - arr[:, -2]).mean()),
+            d=2,
+        )
         facts.num(f"{prefix}_{name}_n_lists".lower(), f"Rv{prefix}{tag}NLists", k_last)
     if "diverse" in out and "passive" in out:
         common = sorted(set(out["diverse"]["per_instance"]) & set(out["passive"]["per_instance"]))
-        deltas = [out["diverse"]["per_instance"][i][-1] - out["passive"]["per_instance"][i][-1]
-                  for i in common]
+        deltas = [
+            out["diverse"]["per_instance"][i][-1] - out["passive"]["per_instance"][i][-1]
+            for i in common
+        ]
         res = cluster_contrast(deltas)
         out["diverse_minus_passive_at_all"] = res
-        facts.pp(f"{prefix}_diverse_minus_passive".lower(), f"Rv{prefix}DiverseMinusPassiveDelta",
-                 res["mean"], n=res["n"])
-        facts.pp_ci(f"{prefix}_diverse_minus_passive_ci".lower(),
-                    f"Rv{prefix}DiverseMinusPassiveCI", res["ci_low"], res["ci_high"])
-        facts.pval(f"{prefix}_diverse_minus_passive_p".lower(), f"Rv{prefix}DiverseMinusPassiveP",
-                   res["p"])
+        facts.pp(
+            f"{prefix}_diverse_minus_passive".lower(),
+            f"Rv{prefix}DiverseMinusPassiveDelta",
+            res["mean"],
+            n=res["n"],
+        )
+        facts.pp_ci(
+            f"{prefix}_diverse_minus_passive_ci".lower(),
+            f"Rv{prefix}DiverseMinusPassiveCI",
+            res["ci_low"],
+            res["ci_high"],
+        )
+        facts.pval(
+            f"{prefix}_diverse_minus_passive_p".lower(), f"Rv{prefix}DiverseMinusPassiveP", res["p"]
+        )
     return out

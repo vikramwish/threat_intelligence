@@ -269,9 +269,7 @@ def generate_counterfactual_facility_b(
     return instances
 
 
-_REDACTION_MARKER_RE = re.compile(
-    r"\s*\[\s*\[TECHNIQUE_REDACTED\]\s*\]|\s*\[TECHNIQUE_REDACTED\]"
-)
+_REDACTION_MARKER_RE = re.compile(r"\s*\[\s*\[TECHNIQUE_REDACTED\]\s*\]|\s*\[TECHNIQUE_REDACTED\]")
 
 
 def attack_parent_names(soup: BeautifulSoup) -> dict[str, str]:

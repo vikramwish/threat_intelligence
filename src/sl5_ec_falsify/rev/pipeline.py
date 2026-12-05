@@ -251,9 +251,7 @@ class Judge:
                     if not verdict["duplicate"]:
                         prior.append(compact_mechanism(threat))
         mapped = self.map_threats(instance, accepted, tag) if accepted else []
-        mappings = {
-            str(t["id"]): {"primary": oid} for t, oid in zip(accepted, mapped, strict=True)
-        }
+        mappings = {str(t["id"]): {"primary": oid} for t, oid in zip(accepted, mapped, strict=True)}
         return verdicts, mappings
 
 
@@ -333,8 +331,12 @@ def run_lenses_neutral(
                 temperature=temperature,
                 max_tokens=8192,
                 call_tag=f"{tag_prefix}:{instance.instance_id}:Lenses_neutral:{frame[0]}:rep{rep}",
-                metadata={"instance": instance.instance_id, "geometry": "Lenses_neutral",
-                          "frame": frame[0], "round": idx},
+                metadata={
+                    "instance": instance.instance_id,
+                    "geometry": "Lenses_neutral",
+                    "frame": frame[0],
+                    "round": idx,
+                },
             )
             threats, ok = _parse_threat_list(rec.parsed_json, idx, frame[0])
             rounds.append(

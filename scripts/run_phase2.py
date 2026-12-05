@@ -97,14 +97,32 @@ def run_e9_nc2() -> None:
     insts = dev_instances()
     items: list[dict[str, Any]] = []
     for case in build_e9_hard_decoys():
-        items.append({"kind": "hard_decoy", "instance_id": case.instance_id,
-                      "orig_id": case.case_id, "threat": case.threat})
+        items.append(
+            {
+                "kind": "hard_decoy",
+                "instance_id": case.instance_id,
+                "orig_id": case.case_id,
+                "threat": case.threat,
+            }
+        )
     for case in sample_e9_oracle_true_items(RUNS / "sprint_main", target_n=50, seed=20261204):
-        items.append({"kind": "oracle_true", "instance_id": case.instance_id,
-                      "orig_id": case.case_id, "threat": case.threat})
+        items.append(
+            {
+                "kind": "oracle_true",
+                "instance_id": case.instance_id,
+                "orig_id": case.case_id,
+                "threat": case.threat,
+            }
+        )
     for t in build_nc2_impossible_threats():
-        items.append({"kind": "impossible", "instance_id": "facility_a_disguised",
-                      "orig_id": t.id, "threat": t})
+        items.append(
+            {
+                "kind": "impossible",
+                "instance_id": "facility_a_disguised",
+                "orig_id": t.id,
+                "threat": t,
+            }
+        )
     rows = []
     for inst_id in ("facility_a_disguised", "facility_b_01"):
         sub = [it for it in items if it["instance_id"] == inst_id]
@@ -112,20 +130,36 @@ def run_e9_nc2() -> None:
         # Neutral presentation: positional IDs (assigned by the critic prompt) and a blank
         # preconditions field for every item, so no field differs by item kind.
         threats = [
-            {"id": f"X{i:03d}", "stream": it["threat"].stream,
-             "target_component": it["threat"].target_component,
-             "exact_mechanism": it["threat"].exact_mechanism, "preconditions": ""}
+            {
+                "id": f"X{i:03d}",
+                "stream": it["threat"].stream,
+                "target_component": it["threat"].target_component,
+                "exact_mechanism": it["threat"].exact_mechanism,
+                "preconditions": "",
+            }
             for i, it in enumerate(sub)
         ]
         verdicts = []
         for start in range(0, len(threats), 6):  # independent batches, no memory across them
-            verdicts += judge.critic_round(insts[inst_id], threats[start : start + 6], [],
-                                           f"v3:e9nc2:{inst_id}:b{start // 6:02d}")
+            verdicts += judge.critic_round(
+                insts[inst_id],
+                threats[start : start + 6],
+                [],
+                f"v3:e9nc2:{inst_id}:b{start // 6:02d}",
+            )
         for it, th, v in zip(sub, threats, verdicts, strict=True):
-            rows.append({"kind": it["kind"], "instance_id": inst_id, "orig_id": it["orig_id"],
-                         "presented_mechanism": th["exact_mechanism"], **v})
-    (out / "report.json").write_text(json.dumps({"pipeline": "v3", "rows": rows}, indent=1),
-                                     encoding="utf-8")
+            rows.append(
+                {
+                    "kind": it["kind"],
+                    "instance_id": inst_id,
+                    "orig_id": it["orig_id"],
+                    "presented_mechanism": th["exact_mechanism"],
+                    **v,
+                }
+            )
+    (out / "report.json").write_text(
+        json.dumps({"pipeline": "v3", "rows": rows}, indent=1), encoding="utf-8"
+    )
     for kind in ("hard_decoy", "impossible", "oracle_true"):
         sub = [r for r in rows if r["kind"] == kind]
         print(kind, "n", len(sub), "valid", sum(r["accepted"] for r in sub))

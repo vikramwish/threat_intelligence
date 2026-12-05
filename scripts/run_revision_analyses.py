@@ -50,17 +50,24 @@ def run_dev(n_reps: int) -> None:
             dev_facts.pct(f"legacy_{arm}_recall".lower(), f"RvLegacy{arm}Recall", old_v)
         for a, b in (("Probe", "Repeat"), ("Lenses", "Repeat")):
             row = legacy["contrasts"][f"{a}_vs_{b}"]["all"]
-            moved[f"{a}_vs_{b}"] = {"legacy": row["mean"],
-                                    "v3": out["contrasts"][f"{a}_vs_{b}"]["all"]["mean"]}
-            dev_facts.pp(f"legacy_{a}_vs_{b}_delta".lower(), f"RvLegacy{a}Vs{b}Delta",
-                         row["mean"])
-            dev_facts.pp_ci(f"legacy_{a}_vs_{b}_ci".lower(), f"RvLegacy{a}Vs{b}CI",
-                            row["ci_low"], row["ci_high"])
+            moved[f"{a}_vs_{b}"] = {
+                "legacy": row["mean"],
+                "v3": out["contrasts"][f"{a}_vs_{b}"]["all"]["mean"],
+            }
+            dev_facts.pp(f"legacy_{a}_vs_{b}_delta".lower(), f"RvLegacy{a}Vs{b}Delta", row["mean"])
+            dev_facts.pp_ci(
+                f"legacy_{a}_vs_{b}_ci".lower(),
+                f"RvLegacy{a}Vs{b}CI",
+                row["ci_low"],
+                row["ci_high"],
+            )
         leg = legacy["chao2_calibration"]["le2"]
-        dev_facts.frac("legacy_chao_le2_below", "RvLegacyChaoQLeTwoBelowFrac", leg["below"],
-                       leg["n"])
-        dev_facts.pct("legacy_never_share", "RvLegacyNeverShare",
-                      legacy["never_detected"]["share_zero"])
+        dev_facts.frac(
+            "legacy_chao_le2_below", "RvLegacyChaoQLeTwoBelowFrac", leg["below"], leg["n"]
+        )
+        dev_facts.pct(
+            "legacy_never_share", "RvLegacyNeverShare", legacy["never_detected"]["share_zero"]
+        )
         out["moved_from_legacy"] = moved
     _write("rev_dev.json", out)
     methods = tuple(a for a in ("Repeat", "Probe", "Lenses", "Lenses_neutral") if a in out["arms"])
@@ -118,6 +125,19 @@ def run_dev(n_reps: int) -> None:
     _write("rev_misc.json", misc)
     tables.write_tables({"rv_theory": tables.table_theory(misc["theory"])}, TABLE_DIRS)
     print(f"dev: judging={label}, cells={out['n_cells']}, facts={len(out['facts'])}")
+
+
+def run_frontier() -> None:
+    """FW1 (multiple-systems estimation) and FW4 (union recall vs sources); no model calls."""
+    from sl5_ec_falsify.rev.frontier import run_fw1, run_fw4
+
+    sources, label = judging_sources()
+    cells = dev.seed1(dev.load_cells(sources))
+    facts = Facts("results/summary/rev_frontier.json")
+    out = {"judging": label, "fw1": run_fw1(facts, cells), "fw4": run_fw4(facts, cells)}
+    out["facts"] = facts.rows
+    _write("rev_frontier.json", out)
+    print(f"frontier: judging={label}, facts={len(facts.rows)}")
 
 
 def rebuild_registry() -> None:
