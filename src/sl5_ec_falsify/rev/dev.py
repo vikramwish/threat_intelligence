@@ -212,10 +212,20 @@ def original_prompt_results(facts: Facts) -> dict[str, Any]:
         facts.pct(f"orig_cisa_{arm.lower()}_recall", f"RvOrigCISA{arm}Recall", out[arm], n=4)
     for k, c in cells.items():
         out["cells"]["|".join(k)] = {"s_obs": len(c.detected), "s_true": c.s_true}
-    d_all = _mean([cells[(i, m, "Probe")].recall - cells[(i, m, "Repeat")].recall
-                   for (i, m, a) in cells if a == "Probe"])
-    d_m1 = _mean([cells[(i, "M1", "Probe")].recall - cells[(i, "M1", "Repeat")].recall
-                  for (i, m, a) in cells if a == "Probe" and m == "M1"])
+    d_all = _mean(
+        [
+            cells[(i, m, "Probe")].recall - cells[(i, m, "Repeat")].recall
+            for (i, m, a) in cells
+            if a == "Probe"
+        ]
+    )
+    d_m1 = _mean(
+        [
+            cells[(i, "M1", "Probe")].recall - cells[(i, "M1", "Repeat")].recall
+            for (i, m, a) in cells
+            if a == "Probe" and m == "M1"
+        ]
+    )
     out["probe_minus_repeat"] = d_all
     out["probe_minus_repeat_m1"] = d_m1
     facts.pp("orig_cisa_probe_minus_repeat", "RvOrigCISAProbeMinusRepeat", d_all, n=4)
@@ -264,11 +274,11 @@ def lens_named_split(
         res = cluster_contrast(deltas)
         out[label] = res
         cap = label.capitalize()
-        facts.pp(f"lens{tag}_split_{label}_delta", f"RvLens{tag}Split{cap}Delta", res["mean"],
-                 n=res["n"])
+        facts.pp(
+            f"lens{tag}_split_{label}_delta", f"RvLens{tag}Split{cap}Delta", res["mean"], n=res["n"]
+        )
         facts.pp_ci(
-            f"lens{tag}_split_{label}_ci", f"RvLens{tag}Split{cap}CI", res["ci_low"],
-            res["ci_high"]
+            f"lens{tag}_split_{label}_ci", f"RvLens{tag}Split{cap}CI", res["ci_low"], res["ci_high"]
         )
     return out
 
@@ -278,15 +288,26 @@ def lens_named_split(
 # ---------------------------------------------------------------------------
 def accumulation_by_family(facts: Facts, cells: dict[Key, CellScore]) -> dict[str, Any]:
     curves: dict[str, list[list[float]]] = defaultdict(list)
+    by_inst: dict[str, dict[str, list[list[float]]]] = defaultdict(lambda: defaultdict(list))
     for (inst, _, arm), c in cells.items():
         if arm == "Repeat" and c.calls == 10:
-            curves[family_of(inst)].append(expected_accumulation(c.inc))
+            curve = expected_accumulation(c.inc)
+            curves[family_of(inst)].append(curve)
+            by_inst[family_of(inst)][inst].append(curve)
     out: dict[str, Any] = {}
     for fam in FAMILIES:
         if not curves[fam]:
             continue
         mean = np.mean(np.asarray(curves[fam]), axis=0)
         out[fam] = {"n_cells": len(curves[fam]), "mean_recall_by_call": [float(x) for x in mean]}
+        inst_curves = np.asarray([np.mean(v, axis=0) for v in by_inst[fam].values()])
+        out[fam]["n_instances"] = int(inst_curves.shape[0])
+        if inst_curves.shape[0] >= 2:  # cluster bootstrap over instances
+            rng = np.random.default_rng(20261206)
+            idx = rng.integers(0, inst_curves.shape[0], size=(4000, inst_curves.shape[0]))
+            boots = inst_curves[idx].mean(axis=1)
+            out[fam]["ci_low"] = [float(x) for x in np.quantile(boots, 0.025, axis=0)]
+            out[fam]["ci_high"] = [float(x) for x in np.quantile(boots, 0.975, axis=0)]
         t = FAM_TAG[fam]
         facts.pct(f"accum_{t}_t5".lower(), f"RvAccum{t}AtFive", mean[4], n=len(curves[fam]))
         facts.pct(f"accum_{t}_t10".lower(), f"RvAccum{t}AtTen", mean[9], n=len(curves[fam]))
@@ -345,17 +366,26 @@ def never_detected(
         n=pairs_reach,
     )
     facts.pct(f"{p}_ge8_share", f"Rv{prefix}GeEightShare", hist[8:].sum() / pairs, n=pairs)
-    facts.num(f"{p}_zero_singleton_ratio", f"Rv{prefix}ZeroSingletonRatio", hist[0] / hist[1], d=2)
+    if hist[1]:
+        facts.num(
+            f"{p}_zero_singleton_ratio", f"Rv{prefix}ZeroSingletonRatio", hist[0] / hist[1], d=2
+        )
     for fam in FAMILIES:
         h = by_family[fam]
         if sum(h):
             t = FAM_TAG[fam]
-            facts.pct(f"{p}_never_share_{t}".lower(), f"Rv{prefix}NeverShare{t}", h[0] / sum(h),
-                      n=sum(h))
-            facts.pct(f"{p}_ge8_share_{t}".lower(), f"Rv{prefix}GeEightShare{t}",
-                      sum(h[8:]) / sum(h), n=sum(h))
-            facts.num(f"{p}_never_found_n_{t}".lower(), f"Rv{prefix}NeverFoundN{t}",
-                      len(unreachable[fam]))
+            facts.pct(
+                f"{p}_never_share_{t}".lower(), f"Rv{prefix}NeverShare{t}", h[0] / sum(h), n=sum(h)
+            )
+            facts.pct(
+                f"{p}_ge8_share_{t}".lower(),
+                f"Rv{prefix}GeEightShare{t}",
+                sum(h[8:]) / sum(h),
+                n=sum(h),
+            )
+            facts.num(
+                f"{p}_never_found_n_{t}".lower(), f"Rv{prefix}NeverFoundN{t}", len(unreachable[fam])
+            )
     return out
 
 
@@ -458,8 +488,12 @@ def chao2_calibration(facts: Facts, rows: list[dict[str, Any]], prefix: str = "D
     if ge:
         ratios = [r["ucl"] / r["s_true"] for r in ge]
         out["ge3_median_ucl_ratio"] = float(np.median(ratios))
-        facts.add(f"{p}_chao_ge3_median_ucl_ratio", f"Rv{prefix}ChaoQGeThreeMedianUCLRatio",
-                  round(out["ge3_median_ucl_ratio"], 3), f"{out['ge3_median_ucl_ratio']:.2f}$\\times$")
+        facts.add(
+            f"{p}_chao_ge3_median_ucl_ratio",
+            f"Rv{prefix}ChaoQGeThreeMedianUCLRatio",
+            round(out["ge3_median_ucl_ratio"], 3),
+            f"{out['ge3_median_ucl_ratio']:.2f}$\\times$",
+        )
     return out
 
 
@@ -473,16 +507,26 @@ def q1_vs_recall(facts: Facts, rows: list[dict[str, Any]], prefix: str = "Dev") 
         sp = spearman([r["q1"] for r in sub], [r["recall"] for r in sub])
         le = [r["recall"] for r in sub if r["q1"] <= 2]
         ge = [r["recall"] for r in sub if r["q1"] >= 3]
-        out[tag] = {**sp, "recall_q1_le2": _mean(le), "n_le2": len(le),
-                    "recall_q1_ge3": _mean(ge), "n_ge3": len(ge)}
+        out[tag] = {
+            **sp,
+            "recall_q1_le2": _mean(le),
+            "n_le2": len(le),
+            "recall_q1_ge3": _mean(ge),
+            "n_ge3": len(ge),
+        }
         if sp["rho"] == sp["rho"]:
             facts.num(f"{p}_q1_rho_{tag}", f"Rv{prefix}QOneRho{name}", sp["rho"], d=2, n=sp["n"])
             facts.pval(f"{p}_q1_rho_p_{tag}", f"Rv{prefix}QOneRhoP{name}", sp["p"])
         if le and ge:
-            facts.pct(f"{p}_q1_le2_recall_{tag}", f"Rv{prefix}QOneLeTwoRecall{name}", _mean(le),
-                      n=len(le))
-            facts.pct(f"{p}_q1_ge3_recall_{tag}", f"Rv{prefix}QOneGeThreeRecall{name}", _mean(ge),
-                      n=len(ge))
+            facts.pct(
+                f"{p}_q1_le2_recall_{tag}", f"Rv{prefix}QOneLeTwoRecall{name}", _mean(le), n=len(le)
+            )
+            facts.pct(
+                f"{p}_q1_ge3_recall_{tag}",
+                f"Rv{prefix}QOneGeThreeRecall{name}",
+                _mean(ge),
+                n=len(ge),
+            )
     return out
 
 
@@ -513,9 +557,17 @@ def theorem2_range(
             (k for k in range(n + 1) if hypergeometric_lcl(k, n, pool, alpha=0.05) > r["ucl"]),
             None,
         )
-        per_cell.append({"instance_id": r["instance_id"], "model": r["model"], "pool_m": pool,
-                         "ucl": r["ucl"], "n_audit": n, "min_hits": min_k,
-                         "distinct_share_proxy": share})
+        per_cell.append(
+            {
+                "instance_id": r["instance_id"],
+                "model": r["model"],
+                "pool_m": pool,
+                "ucl": r["ucl"],
+                "n_audit": n,
+                "min_hits": min_k,
+                "distinct_share_proxy": share,
+            }
+        )
     out: dict[str, Any] = {"per_cell": per_cell}
     if not per_cell:
         return out
@@ -524,15 +576,26 @@ def theorem2_range(
 
     def clears(prec: float) -> int:
         return sum(
-            1 for c in per_cell
-            if c["min_hits"] is not None and int(np.floor(prec * c["n_audit"] + 1e-9)) >= c["min_hits"]
+            1
+            for c in per_cell
+            if c["min_hits"] is not None
+            and int(np.floor(prec * c["n_audit"] + 1e-9)) >= c["min_hits"]
         )
 
-    out.update(share_low=lo, share_high=hi, clear_at_low=clears(lo), clear_at_high=clears(hi),
-               clear_at_80=clears(0.80), n_cells=len(per_cell),
-               clear_at_own=sum(
-                   1 for c in per_cell if c["min_hits"] is not None
-                   and int(np.floor(c["distinct_share_proxy"] * c["n_audit"] + 1e-9)) >= c["min_hits"]))
+    out.update(
+        share_low=lo,
+        share_high=hi,
+        clear_at_low=clears(lo),
+        clear_at_high=clears(hi),
+        clear_at_80=clears(0.80),
+        n_cells=len(per_cell),
+        clear_at_own=sum(
+            1
+            for c in per_cell
+            if c["min_hits"] is not None
+            and int(np.floor(c["distinct_share_proxy"] * c["n_audit"] + 1e-9)) >= c["min_hits"]
+        ),
+    )
     facts.num("thm2_cells", "RvThmTwoCells", len(per_cell))
     facts.pct("thm2_share_low", "RvThmTwoShareLow", lo, d=0)
     facts.pct("thm2_share_high", "RvThmTwoShareHigh", hi, d=0)
@@ -540,8 +603,9 @@ def theorem2_range(
     facts.frac("thm2_clear_high", "RvThmTwoClearHighFrac", out["clear_at_high"], len(per_cell))
     facts.frac("thm2_clear_own", "RvThmTwoClearOwnFrac", out["clear_at_own"], len(per_cell))
     facts.frac("thm2_clear_eighty", "RvThmTwoClearEightyFrac", out["clear_at_80"], len(per_cell))
-    lb = next((c for c in per_cell if c["instance_id"] == "cisa_aa26-204a" and c["model"] == "M1"),
-              None)
+    lb = next(
+        (c for c in per_cell if c["instance_id"] == "cisa_aa26-204a" and c["model"] == "M1"), None
+    )
     if lb:
         facts.num("thm2_lb_pool", "RvThmTwoLBPool", lb["pool_m"])
         facts.frac("thm2_lb_min_hits", "RvThmTwoLBMinHitsFrac", lb["min_hits"], lb["n_audit"])

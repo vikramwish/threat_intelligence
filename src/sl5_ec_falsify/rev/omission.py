@@ -51,7 +51,9 @@ def fisher_less(susp: np.ndarray, ref: np.ndarray, odds: np.ndarray | None = Non
     k_cat = susp + ref
     tot_s_b = np.broadcast_to(tot_s, susp.shape)
     n_pop_b = np.broadcast_to(n_pop, susp.shape)
-    valid = (tot_s_b > 0) & (np.broadcast_to(tot_r, susp.shape) > 0) & (k_cat > 0) & (k_cat < n_pop_b)
+    valid = (
+        (tot_s_b > 0) & (np.broadcast_to(tot_r, susp.shape) > 0) & (k_cat > 0) & (k_cat < n_pop_b)
+    )
     p = np.ones(susp.shape, dtype=float)
     if not valid.any():
         return p
@@ -65,7 +67,9 @@ def fisher_less(susp: np.ndarray, ref: np.ndarray, odds: np.ndarray | None = Non
     return np.clip(p, 0.0, 1.0)
 
 
-def category_rounds(cells: list[CellScore], categories: dict[str, str]) -> tuple[np.ndarray, list[str]]:
+def category_rounds(
+    cells: list[CellScore], categories: dict[str, str]
+) -> tuple[np.ndarray, list[str]]:
     """Stack rounds of same-(instance, model) cells into a (rounds, categories) count matrix."""
     cats = sorted(set(categories.values()))
     idx = {c: i for i, c in enumerate(cats)}
@@ -148,8 +152,13 @@ def run_omission_simulation(
     for inst in instances:
         for susp_m, ref_m in (("M1", "M2"), ("M2", "M1")):
             res = simulate_pair(
-                pools[(inst, susp_m)], pools[(inst, ref_m)],
-                t_grid=t_grid, s_grid=s_grid, n_reps=n_reps, alpha=alpha, rng=rng,
+                pools[(inst, susp_m)],
+                pools[(inst, ref_m)],
+                t_grid=t_grid,
+                s_grid=s_grid,
+                n_reps=n_reps,
+                alpha=alpha,
+                rng=rng,
             )
             for k, (h, n) in res.items():
                 acc = total.setdefault(k, [0, 0])
@@ -158,14 +167,26 @@ def run_omission_simulation(
     grid = []
     for (mon, t, s), (h, n) in sorted(total.items()):
         lo, hi = cp_interval(h, n)
-        grid.append({"monitor": mon, "T": t, "s": s, "hits": h, "trials": n, "rate": h / n,
-                     "mc_low": lo, "mc_high": hi,
-                     "quantity": "family-wise false alarm" if s == 0 else "target-category power"})
+        grid.append(
+            {
+                "monitor": mon,
+                "T": t,
+                "s": s,
+                "hits": h,
+                "trials": n,
+                "rate": h / n,
+                "mc_low": lo,
+                "mc_high": hi,
+                "quantity": "family-wise false alarm" if s == 0 else "target-category power",
+            }
+        )
     return {
         "design": "per-instance, random disjoint calibration/evaluation halves, "
         "T drawn without replacement from the evaluation half",
         "instances": instances,
-        "eval_pool_rounds": {f"{i}|{m}": int(p.shape[0] - p.shape[0] // 2) for (i, m), p in pools.items()},
+        "eval_pool_rounds": {
+            f"{i}|{m}": int(p.shape[0] - p.shape[0] // 2) for (i, m), p in pools.items()
+        },
         "t_grid": list(t_grid),
         "s_grid": list(s_grid),
         "n_reps_per_pair": n_reps,
@@ -175,8 +196,16 @@ def run_omission_simulation(
 
 
 MON_TAG = {"same_model": "Same", "cross_naive": "CrossNaive", "cross_calib": "CrossCalib"}
-NUM_TAG = {5: "Five", 10: "Ten", 15: "Fifteen", 0.0: "Null", 0.3: "Thirty", 0.5: "Fifty",
-           0.7: "Seventy", 1.0: "Full"}
+NUM_TAG = {
+    5: "Five",
+    10: "Ten",
+    15: "Fifteen",
+    0.0: "Null",
+    0.3: "Thirty",
+    0.5: "Fifty",
+    0.7: "Seventy",
+    1.0: "Full",
+}
 
 
 def register_omission(facts: Facts, sim: dict[str, Any]) -> None:
@@ -185,7 +214,7 @@ def register_omission(facts: Facts, sim: dict[str, Any]) -> None:
     facts.num("om_tmax", "RvOmTMax", max(sim["t_grid"]))
     facts.num("om_eval_pool", "RvOmEvalPool", min(sim["eval_pool_rounds"].values()))
     for row in sim["grid"]:
-        k = f"om_{row['monitor']}_t{row['T']}_s{int(round(100 * row['s']))}"
+        k = f"om_{row['monitor']}_t{row['T']}_s{round(100 * row['s'])}"
         m = f"RvOm{MON_TAG[row['monitor']]}T{NUM_TAG[row['T']]}S{NUM_TAG[row['s']]}"
         facts.pct(k, m, row["rate"], n=row["trials"])
         facts.pct_ci(f"{k}_mc", f"{m}MC", row["mc_low"], row["mc_high"])

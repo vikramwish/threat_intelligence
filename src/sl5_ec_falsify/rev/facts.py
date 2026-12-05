@@ -67,7 +67,7 @@ class Facts:
         )
 
     def num(self, key: str, macro: str, val: float, *, d: int = 0, **kw: Any) -> None:
-        self.add(key, macro, val, f"{val:.{d}f}" if d else f"{int(round(val))}", **kw)
+        self.add(key, macro, val, f"{val:.{d}f}" if d else f"{round(val)}", **kw)
 
     def pval(self, key: str, macro: str, p: float) -> None:
         self.add(key, macro, round(float(p), 6), "<0.001" if p < 0.001 else f"{p:.3f}")

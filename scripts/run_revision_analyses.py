@@ -1,0 +1,136 @@
+"""Revision pipeline entry point: summaries with registered facts, tables and figures.
+
+Zero model calls. Reads raw run cells and judge outputs, writes `results/summary/rev_*.json`,
+`paper/tables/rv_*.tex`, `results/paper/figures/fig_*.pdf`, then rebuilds the registry.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+from sl5_ec_falsify.rev import dev, figures, tables
+from sl5_ec_falsify.rev.build import CORE5, build_dev
+from sl5_ec_falsify.rev.data import ROOT, RUNS, dev_instances
+from sl5_ec_falsify.rev.facts import Facts
+from sl5_ec_falsify.rev.misc import build_misc
+from sl5_ec_falsify.rev.omission import category_rounds, register_omission, run_omission_simulation
+
+SUMMARY = ROOT / "results" / "summary"
+FIG_DIR = ROOT / "results" / "paper" / "figures"
+TABLE_DIRS = [ROOT / "paper" / "tables", ROOT / "results" / "paper" / "tables"]
+SCRIPT = "scripts/run_revision_analyses.py"
+REJUDGE = RUNS / "rejudge_v3"
+
+
+def judging_sources() -> tuple[tuple[dev.JudgeSource, ...], str]:
+    """Single-pipeline re-scored judge outputs when present, otherwise the legacy judges."""
+    if (REJUDGE / "sprint_main" / "mappings.json").exists():
+        runs = [p.name for p in sorted(REJUDGE.iterdir()) if (p / "mappings.json").exists()]
+        return tuple(dev.JudgeSource(r, judge_dir=REJUDGE / r, slot="primary") for r in runs), "v3"
+    return dev.LEGACY_JUDGING, "legacy"
+
+
+def _write(name: str, payload: dict) -> None:
+    payload["script"] = SCRIPT
+    (SUMMARY / name).write_text(json.dumps(payload, indent=1, default=float), encoding="utf-8")
+
+
+def run_dev(n_reps: int) -> None:
+    sources, label = judging_sources()
+    out, _ = build_dev(sources)
+    out["judging"] = label
+    _write("rev_dev.json", out)
+    methods = tuple(a for a in ("Repeat", "Probe", "Lenses", "Lenses_neutral") if a in out["arms"])
+    tabs = {
+        "rv_dev_arms": tables.table_arms(
+            out,
+            (
+                "Repeat",
+                "Repeat_hot",
+                "Repeat_VS",
+                "Repeat_tok",
+                "Probe",
+                "Lenses",
+                "Lenses_neutral",
+            ),
+        ),
+        "rv_dev_family": tables.table_family(out, methods),
+        "rv_dev_core": tables.table_core(out),
+        "rv_dev_zero_coverage": tables.table_zero_coverage(out["zero_coverage"], methods),
+        "rv_dev_hist": tables.table_hist(out["never_detected"]),
+        "rv_dev_chao_cells": tables.table_chao_cells(out["chao2_cells"]),
+        "rv_dev_thm2": tables.table_thm2(out["theorem2_range"]),
+    }
+    figures.fig_detection_and_chao2(
+        out["never_detected"], out["chao2_cells"], FIG_DIR, name="fig_dev_detection_chao2"
+    )
+    figures.fig_accumulation(out["accumulation"], FIG_DIR)
+
+    # Omission simulation on the Core-5 Repeat pools (30 rounds per model)
+    from sl5_ec_falsify.zero_call_analyses import _oracle_category_map
+
+    seeded = dev.load_cells(sources)
+    pools = {}
+    for inst in CORE5:
+        cats = _oracle_category_map(dev_instances()[inst])
+        for m in dev.MODELS:
+            cs = [
+                seeded[(inst, m, "Repeat", s)]
+                for s in (1, 2, 3)
+                if (inst, m, "Repeat", s) in seeded
+            ]
+            if cs:
+                pools[(inst, m)], _ = category_rounds(cs, cats)
+    sim = run_omission_simulation(pools, n_reps=n_reps)
+    sim["judging"] = label
+    facts = Facts("results/summary/rev_omission.json")
+    register_omission(facts, sim)
+    sim["facts"] = facts.rows
+    _write("rev_omission.json", sim)
+    tabs["rv_omission"] = tables.table_omission(sim)
+    figures.fig_omission(sim, FIG_DIR)
+    tables.write_tables(tabs, TABLE_DIRS)
+
+    misc, _ = build_misc()
+    _write("rev_misc.json", misc)
+    tables.write_tables({"rv_theory": tables.table_theory(misc["theory"])}, TABLE_DIRS)
+    print(f"dev: judging={label}, cells={out['n_cells']}, facts={len(out['facts'])}")
+
+
+def rebuild_registry() -> None:
+    from sl5_ec_falsify.registry import build_registry
+
+    reg = build_registry(
+        metrics_path=SUMMARY / "metrics_glm.json",
+        summary_dir=SUMMARY,
+        registry_out=ROOT / "results" / "registry.json",
+        numbers_tex_paths=[
+            ROOT / "paper" / "numbers.tex",
+            ROOT / "results" / "paper" / "tables" / "numbers.tex",
+        ],
+        flagship_table_paths=[
+            ROOT / "paper" / "tables" / "table1_flagship.tex",
+            ROOT / "results" / "paper" / "tables" / "table1_flagship.tex",
+        ],
+    )
+    print(f"registry: {reg['entry_count']} entries at {reg['git_commit']}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--omission-reps", type=int, default=1000)
+    parser.add_argument("--skip-registry", action="store_true")
+    args = parser.parse_args()
+    run_dev(args.omission_reps)
+    for extra in ("run_frontier", "run_confirmatory_summaries"):
+        fn = globals().get(extra)
+        if fn:
+            fn()
+    if not args.skip_registry:
+        rebuild_registry()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
