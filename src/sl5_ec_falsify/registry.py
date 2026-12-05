@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from sl5_ec_falsify.estimators import expected_chao2_from_counts
+from sl5_ec_falsify.paper_tables import write_all_generated_tables
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -248,6 +249,400 @@ def _register_core_metrics(
                 commit=commit,
             )
 
+    _register_running_example_and_controls(entries, metrics, src, commit, script)
+
+
+def _register_running_example_and_controls(
+    entries: dict[str, dict[str, Any]],
+    metrics: dict[str, Any],
+    src: str,
+    commit: str,
+    script: str,
+) -> None:
+    by_im = {
+        (c["instance_id"], c["model_role"], c["geometry"]): c for c in (metrics.get("cells") or [])
+    }
+    lb_m1_g1 = by_im.get(("cisa_aa26-204a", "M1_frontier", "G1"))
+    lb_m1_g2 = by_im.get(("cisa_aa26-204a", "M1_frontier", "G2"))
+    lb_m1_g3 = by_im.get(("cisa_aa26-204a", "M1_frontier", "G3"))
+    if lb_m1_g1 and lb_m1_g2 and lb_m1_g3:
+        s1 = int(lb_m1_g1["s_obs"])
+        s2 = int(lb_m1_g2["s_obs"])
+        rel_g2 = (s2 - s1) / max(1, s1) * 100.0
+        for key, macro, val, fmt in (
+            ("lb_m1_g1_obs", "RegLaundryMOneRepeatObs", s1, str(s1)),
+            (
+                "lb_m1_g1_pct",
+                "RegLaundryMOneRepeatPct",
+                round(float(lb_m1_g1["recall"]), 4),
+                _pct(float(lb_m1_g1["recall"])),
+            ),
+            (
+                "lb_m1_g1_chao2",
+                "RegLaundryMOneRepeatChao",
+                round(float(lb_m1_g1["chao2"]["estimate"]), 2),
+                f"{float(lb_m1_g1['chao2']['estimate']):.2f}",
+            ),
+            ("lb_m1_g2_obs", "RegLaundryMOneProbeObs", s2, str(s2)),
+            (
+                "lb_m1_g2_pct",
+                "RegLaundryMOneProbePct",
+                round(float(lb_m1_g2["recall"]), 4),
+                _pct(float(lb_m1_g2["recall"])),
+            ),
+            ("lb_m1_g2_rel", "RegLaundryMOneProbeRel", round(rel_g2, 1), f"{rel_g2:+.1f}\\%"),
+            (
+                "lb_m1_g2_pool_m",
+                "RegLaundryMOneProbePoolM",
+                int(lb_m1_g2.get("critic_valid_unique", 0)),
+                str(int(lb_m1_g2.get("critic_valid_unique", 0))),
+            ),
+            (
+                "lb_m1_g3_obs",
+                "RegLaundryMOneLensesObs",
+                int(lb_m1_g3["s_obs"]),
+                str(int(lb_m1_g3["s_obs"])),
+            ),
+            (
+                "lb_m1_g3_pct",
+                "RegLaundryMOneLensesPct",
+                round(float(lb_m1_g3["recall"]), 4),
+                _pct(float(lb_m1_g3["recall"])),
+            ),
+        ):
+            _add_entry(
+                entries,
+                key=key,
+                latex_macro=macro,
+                value=val,
+                formatted=fmt,
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+
+    # Cross-model union on AA26-204A
+    lb_union: set[str] = set()
+    for m in ("M1_frontier", "M2_airgapped_static"):
+        for g in ("G1", "G2", "G3"):
+            cell = by_im.get(("cisa_aa26-204a", m, g))
+            if cell:
+                lb_union.update(cell.get("detected_ids") or [])
+    if lb_union:
+        _add_entry(
+            entries,
+            key="lb_union_obs",
+            latex_macro="RegLaundryUnionObs",
+            value=len(lb_union),
+            formatted=str(len(lb_union)),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="lb_union_pct",
+            latex_macro="RegLaundryUnionPct",
+            value=round(len(lb_union) / 25.0, 4),
+            formatted=_pct(len(lb_union) / 25.0),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    nc2 = metrics.get("nc2_report") or {}
+    nc2_src = src
+    if not nc2.get("total_nc2"):
+        nc2_path = ROOT / "results" / "runs" / "sprint_main" / "nc2_report.json"
+        if nc2_path.exists():
+            nc2 = json.loads(nc2_path.read_text(encoding="utf-8"))
+            nc2_src = str(nc2_path.relative_to(ROOT))
+    if nc2.get("total_nc2"):
+        rej = int(nc2["rejected_count"])
+        tot = int(nc2["total_nc2"])
+        _add_entry(
+            entries,
+            key="nc2_rejection_frac",
+            latex_macro="RegNCTwoRejFrac",
+            value=f"{rej}/{tot}",
+            formatted=f"{rej}/{tot}",
+            n=tot,
+            source_file=nc2_src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="nc2_rejection_pct",
+            latex_macro="RegNCTwoRejPct",
+            value=round(float(nc2["rejection_rate"]), 4),
+            formatted=_pct(float(nc2["rejection_rate"])),
+            n=tot,
+            source_file=nc2_src,
+            script=script,
+            commit=commit,
+        )
+
+
+def _register_ws5(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    ws5_path = summary_dir / "ws5_clustered_stats.json"
+    if not ws5_path.exists():
+        return
+    ws5 = json.loads(ws5_path.read_text(encoding="utf-8"))
+    src = str(ws5_path.relative_to(ROOT))
+    contrasts = ws5.get("contrasts") or {}
+    for contrast, tag in (
+        ("probe_vs_repeat", "ProbeVsRepeat"),
+        ("lenses_vs_repeat", "LensesVsRepeat"),
+        ("probe_vs_lenses", "ProbeVsLenses"),
+        ("cross_model_union_vs_best_single", "CrossModel"),
+    ):
+        row = contrasts.get(contrast)
+        if not row:
+            continue
+        ci_lo = round(float(row["ci_low"]) * 100.0, 2)
+        ci_hi = round(float(row["ci_high"]) * 100.0, 2)
+        _add_entry(
+            entries,
+            key=f"ws5_{contrast}_delta_pp",
+            latex_macro=f"RegClustered{tag}DeltaPP",
+            value=round(float(row["mean"]) * 100.0, 2),
+            formatted=f"{float(row['mean']) * 100.0:+.1f}~pp",
+            ci=[ci_lo, ci_hi],
+            n=int(row["n_clusters"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key=f"ws5_{contrast}_ci_pp",
+            latex_macro=f"RegClustered{tag}CIPP",
+            value=[ci_lo, ci_hi],
+            formatted=(
+                f"[{float(row['ci_low']) * 100.0:+.1f}, {float(row['ci_high']) * 100.0:+.1f}]~pp"
+            ),
+            n=int(row["n_clusters"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key=f"ws5_{contrast}_p_perm",
+            latex_macro=f"RegClustered{tag}PPerm",
+            value=round(float(row["p_perm_two_sided"]), 6),
+            formatted=f"{float(row['p_perm_two_sided']):.4f}",
+            n=int(row["n_clusters"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    pvr_m = (contrasts.get("probe_vs_repeat") or {}).get("by_model") or {}
+    for mkey, mtag in (("M1_frontier", "MOne"), ("M2_airgapped_static", "MTwo")):
+        row = pvr_m.get(mkey)
+        if not row:
+            continue
+        _add_entry(
+            entries,
+            key=f"ws5_{mkey}_probe_vs_repeat_delta_pp",
+            latex_macro=f"RegClustered{mtag}ProbeDeltaPP",
+            value=round(float(row["mean"]) * 100.0, 2),
+            formatted=f"{float(row['mean']) * 100.0:+.1f}~pp",
+            n=int(row["n_clusters"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key=f"ws5_{mkey}_probe_vs_repeat_p_perm",
+            latex_macro=f"RegClustered{mtag}ProbePPerm",
+            value=round(float(row["p_perm_two_sided"]), 6),
+            formatted=f"{float(row['p_perm_two_sided']):.4f}",
+            n=int(row["n_clusters"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    rel = ws5.get("relative_gain_summary") or {}
+    for rk, tag in (("probe_vs_repeat", "Probe"), ("lenses_vs_repeat", "Lenses")):
+        rrow = rel.get(rk) or {}
+        if not rrow:
+            continue
+        for field, suffix in (
+            ("mean_rel_pct", "Mean"),
+            ("min_rel_pct", "Min"),
+            ("max_rel_pct", "Max"),
+        ):
+            val = float(rrow[field])
+            _add_entry(
+                entries,
+                key=f"ws5_rel_{tag.lower()}_{suffix.lower()}",
+                latex_macro=f"RegRelGain{tag}{suffix}",
+                value=round(val, 2),
+                formatted=f"{val:+.1f}\\%",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+
+    sens = ws5.get("mapper_sensitivity_glm_vs_deepseek") or {}
+    if sens:
+        max_mean = max(float(v.get("mean_glm_minus_deepseek_pp", 0.0)) for v in sens.values())
+        _add_entry(
+            entries,
+            key="ws5_mapper_sensitivity_max_mean_pp",
+            latex_macro="RegMapperSensMaxPP",
+            value=round(max_mean, 2),
+            formatted=f"{max_mean:+.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+
+def _register_e7(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    e7_path = summary_dir / "e7_chao2_calibration.json"
+    if not e7_path.exists():
+        return
+    e7 = json.loads(e7_path.read_text(encoding="utf-8"))
+    src = str(e7_path.relative_to(ROOT))
+    cov = e7.get("heldout_26") or {}
+    if not cov:
+        return
+    q3_n = int(cov.get("q1_ge_3_count", 0))
+    q3_miss = round(float(cov.get("q1_ge_3_miss_rate", 0.0)) * q3_n)
+    for key, macro, val, fmt, n_v in (
+        (
+            "e7_ci_coverage_rate",
+            "RegESevenCICoveragePct",
+            round(float(cov["ci_contains_s_true_rate"]), 4),
+            _pct(float(cov["ci_contains_s_true_rate"])),
+            int(cov["n_cells"]),
+        ),
+        (
+            "e7_ucl_coverage_rate",
+            "RegESevenUCLCoveragePct",
+            round(float(cov["ucl_ge_s_true_rate"]), 4),
+            _pct(float(cov["ucl_ge_s_true_rate"])),
+            int(cov["n_cells"]),
+        ),
+        (
+            "e7_q1_le_1_fail_rate",
+            "RegESevenQOneFailPct",
+            round(float(cov.get("q1_le_1_miss_rate", 0.0)), 4),
+            _pct(float(cov.get("q1_le_1_miss_rate", 0.0))),
+            int(cov.get("q1_le_1_count", 0)),
+        ),
+        (
+            "e7_q1_le_2_fail_rate",
+            "RegESevenQTwoFailPct",
+            round(float(cov.get("q1_le_2_miss_rate", 0.0)), 4),
+            _pct(float(cov.get("q1_le_2_miss_rate", 0.0))),
+            int(cov.get("q1_le_2_count", 0)),
+        ),
+        (
+            "e7_q1_le_2_count",
+            "RegESevenQTwoCount",
+            int(cov.get("q1_le_2_count", 0)),
+            str(int(cov.get("q1_le_2_count", 0))),
+            int(cov.get("q1_le_2_count", 0)),
+        ),
+        (
+            "e7_q1_ge_3_fail_rate",
+            "RegESevenQThreeFailPct",
+            round(float(cov.get("q1_ge_3_miss_rate", 0.0)), 4),
+            _pct(float(cov.get("q1_ge_3_miss_rate", 0.0))),
+            q3_n,
+        ),
+        (
+            "e7_q1_ge_3_miss_frac",
+            "RegESevenQThreeMissFrac",
+            f"{q3_miss}/{q3_n}",
+            f"{q3_miss}/{q3_n}",
+            q3_n,
+        ),
+    ):
+        _add_entry(
+            entries,
+            key=key,
+            latex_macro=macro,
+            value=val,
+            formatted=fmt,
+            n=n_v,
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+
+def _register_e5a(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    e5a_path = summary_dir / "e5a_omission_power.json"
+    if not e5a_path.exists():
+        return
+    e5a = json.loads(e5a_path.read_text(encoding="utf-8"))
+    src = str(e5a_path.relative_to(ROOT))
+    headlines = e5a.get("headlines") or {}
+    fwer = e5a.get("fwer_s0_by_t") or {}
+    pgrid = e5a.get("power_grid") or {}
+    for mon_key, macro_tag in (
+        ("same_model", "SameModel"),
+        ("cross_family", "CrossFamily"),
+        ("lenses_ref", "LensesRef"),
+    ):
+        mh = headlines.get(mon_key) or {}
+        for field, suffix in (
+            ("false_alarm_s0_t10", "FARTen"),
+            ("power_s030_t10", "PowerThirtyTen"),
+            ("power_s050_t10", "PowerFiftyTen"),
+            ("power_s100_t10", "PowerFullTen"),
+        ):
+            if field in mh:
+                _add_entry(
+                    entries,
+                    key=f"e5a_{mon_key}_{field}",
+                    latex_macro=f"RegEFiveA{macro_tag}{suffix}",
+                    value=round(float(mh[field]), 4),
+                    formatted=_pct(float(mh[field])),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+        for t_str, t_tag in (("20", "Twenty"), ("30", "Thirty")):
+            fval = (fwer.get(mon_key) or {}).get(t_str)
+            if fval is not None:
+                _add_entry(
+                    entries,
+                    key=f"e5a_{mon_key}_far_t{t_str}",
+                    latex_macro=f"RegEFiveA{macro_tag}FAR{t_tag}",
+                    value=round(float(fval), 4),
+                    formatted=_pct(float(fval)),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+    p50_20 = ((pgrid.get("same_model") or {}).get("20") or {}).get("0.5")
+    if p50_20 is not None:
+        _add_entry(
+            entries,
+            key="e5a_same_model_power_s50_t20",
+            latex_macro="RegEFiveASameModelPowerFiftyTwenty",
+            value=round(float(p50_20), 4),
+            formatted=_pct(float(p50_20)),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
 
 def _register_optional_summaries(
     entries: dict[str, dict[str, Any]],
@@ -256,146 +651,9 @@ def _register_optional_summaries(
 ) -> None:
     """Ingest WS5, E5a, E6, E7, E8, E1-E4, E5b, E9, and H1-H4 summaries when present."""
     script = "scripts/build_registry.py"
-
-    ws5_path = summary_dir / "ws5_clustered_stats.json"
-    if ws5_path.exists():
-        ws5 = json.loads(ws5_path.read_text(encoding="utf-8"))
-        src = str(ws5_path.relative_to(ROOT))
-        for contrast, tag in (
-            ("probe_vs_repeat", "ProbeVsRepeat"),
-            ("lenses_vs_repeat", "LensesVsRepeat"),
-            ("probe_vs_lenses", "ProbeVsLenses"),
-        ):
-            row = (ws5.get("contrasts") or {}).get(contrast)
-            if not row:
-                continue
-            ci_lo = round(float(row["ci_low"]) * 100.0, 2)
-            ci_hi = round(float(row["ci_high"]) * 100.0, 2)
-            _add_entry(
-                entries,
-                key=f"ws5_{contrast}_delta_pp",
-                latex_macro=f"RegClustered{tag}DeltaPP",
-                value=round(float(row["mean"]) * 100.0, 2),
-                formatted=f"{float(row['mean']) * 100.0:+.1f}~pp",
-                ci=[ci_lo, ci_hi],
-                n=int(row["n_clusters"]),
-                source_file=src,
-                script=script,
-                commit=commit,
-            )
-            _add_entry(
-                entries,
-                key=f"ws5_{contrast}_ci_pp",
-                latex_macro=f"RegClustered{tag}CIPP",
-                value=[
-                    round(float(row["ci_low"]) * 100.0, 2),
-                    round(float(row["ci_high"]) * 100.0, 2),
-                ],
-                formatted=(
-                    f"[{float(row['ci_low']) * 100.0:+.1f}, "
-                    f"{float(row['ci_high']) * 100.0:+.1f}]~pp"
-                ),
-                n=int(row["n_clusters"]),
-                source_file=src,
-                script=script,
-                commit=commit,
-            )
-            _add_entry(
-                entries,
-                key=f"ws5_{contrast}_p_perm",
-                latex_macro=f"RegClustered{tag}PPerm",
-                value=round(float(row["p_perm_two_sided"]), 6),
-                formatted=f"{float(row['p_perm_two_sided']):.4f}",
-                n=int(row["n_clusters"]),
-                source_file=src,
-                script=script,
-                commit=commit,
-            )
-
-    e7_path = summary_dir / "e7_chao2_calibration.json"
-    if e7_path.exists():
-        e7 = json.loads(e7_path.read_text(encoding="utf-8"))
-        src = str(e7_path.relative_to(ROOT))
-        cov = e7.get("heldout_26") or {}
-        if cov:
-            _add_entry(
-                entries,
-                key="e7_ci_coverage_rate",
-                latex_macro="RegESevenCICoveragePct",
-                value=round(float(cov["ci_contains_s_true_rate"]), 4),
-                formatted=_pct(float(cov["ci_contains_s_true_rate"])),
-                n=int(cov["n_cells"]),
-                source_file=src,
-                script=script,
-                commit=commit,
-            )
-            _add_entry(
-                entries,
-                key="e7_ucl_coverage_rate",
-                latex_macro="RegESevenUCLCoveragePct",
-                value=round(float(cov["ucl_ge_s_true_rate"]), 4),
-                formatted=_pct(float(cov["ucl_ge_s_true_rate"])),
-                n=int(cov["n_cells"]),
-                source_file=src,
-                script=script,
-                commit=commit,
-            )
-            _add_entry(
-                entries,
-                key="e7_q1_le_1_fail_rate",
-                latex_macro="RegESevenQOneFailPct",
-                value=round(float(cov.get("q1_le_1_miss_rate", 0.0)), 4),
-                formatted=_pct(float(cov.get("q1_le_1_miss_rate", 0.0))),
-                n=int(cov.get("q1_le_1_count", 0)),
-                source_file=src,
-                script=script,
-                commit=commit,
-            )
-
-    e5a_path = summary_dir / "e5a_omission_power.json"
-    if e5a_path.exists():
-        e5a = json.loads(e5a_path.read_text(encoding="utf-8"))
-        src = str(e5a_path.relative_to(ROOT))
-        headlines = e5a.get("headlines") or {}
-        for mon_key, macro_tag in (
-            ("same_model", "SameModel"),
-            ("cross_family", "CrossFamily"),
-            ("lenses_ref", "LensesRef"),
-        ):
-            mh = headlines.get(mon_key) or {}
-            if "false_alarm_s0_t10" in mh:
-                _add_entry(
-                    entries,
-                    key=f"e5a_{mon_key}_far_t10",
-                    latex_macro=f"RegEFiveA{macro_tag}FARTen",
-                    value=round(float(mh["false_alarm_s0_t10"]), 4),
-                    formatted=_pct(float(mh["false_alarm_s0_t10"])),
-                    source_file=src,
-                    script=script,
-                    commit=commit,
-                )
-            if "power_s030_t10" in mh:
-                _add_entry(
-                    entries,
-                    key=f"e5a_{mon_key}_power_s30_t10",
-                    latex_macro=f"RegEFiveA{macro_tag}PowerThirtyTen",
-                    value=round(float(mh["power_s030_t10"]), 4),
-                    formatted=_pct(float(mh["power_s030_t10"])),
-                    source_file=src,
-                    script=script,
-                    commit=commit,
-                )
-            if "power_s100_t10" in mh:
-                _add_entry(
-                    entries,
-                    key=f"e5a_{mon_key}_power_s100_t10",
-                    latex_macro=f"RegEFiveA{macro_tag}PowerFullTen",
-                    value=round(float(mh["power_s100_t10"]), 4),
-                    formatted=_pct(float(mh["power_s100_t10"])),
-                    source_file=src,
-                    script=script,
-                    commit=commit,
-                )
+    _register_ws5(entries, summary_dir, commit, script)
+    _register_e7(entries, summary_dir, commit, script)
+    _register_e5a(entries, summary_dir, commit, script)
 
     e6_path = summary_dir / "e6_portfolio.json"
     if e6_path.exists():
@@ -425,6 +683,358 @@ def _register_optional_summaries(
                 script=script,
                 commit=commit,
             )
+
+    _register_ws3_live_summaries(entries, summary_dir, commit)
+    _register_human_audit_summaries(entries, ROOT / "results" / "audit", commit)
+
+
+def _register_e1(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    e1_path = summary_dir / "e1_passive_baselines.json"
+    if not e1_path.exists():
+        return
+    e1 = json.loads(e1_path.read_text(encoding="utf-8"))
+    src = str(e1_path.relative_to(ROOT))
+    arms = e1.get("arms") or {}
+    for arm_key, tag in (
+        ("Repeat_hot", "RepeatHot"),
+        ("Repeat_VS", "RepeatVS"),
+        ("Repeat_tok", "RepeatTok"),
+    ):
+        if arm_key in arms:
+            val = float(arms[arm_key]["mean_recall"])
+            _add_entry(
+                entries,
+                key=f"e1_{arm_key.lower()}_mean",
+                latex_macro=f"RegEOne{tag}Mean",
+                value=round(val, 4),
+                formatted=_pct(val),
+                n=int(arms[arm_key].get("n_cells", 0)),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+    if "Repeat_tok" in arms:
+        calls_tok = float(arms["Repeat_tok"].get("mean_calls", 10.0))
+        _add_entry(
+            entries,
+            key="e1_repeat_tok_mean_calls",
+            latex_macro="RegEOneRepeatTokCalls",
+            value=round(calls_tok, 2),
+            formatted=f"{calls_tok:.1f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+    pb = (e1.get("contrasts") or {}).get("probe_vs_best_passive") or {}
+    if "mean" in pb:
+        ci_pair = [
+            round(float(pb["ci_low"]) * 100.0, 2),
+            round(float(pb["ci_high"]) * 100.0, 2),
+        ]
+        _add_entry(
+            entries,
+            key="e1_probe_vs_best_passive_delta_pp",
+            latex_macro="RegEOneProbeVsBestPassiveDeltaPP",
+            value=round(float(pb["mean"]) * 100.0, 2),
+            formatted=f"{float(pb['mean']) * 100.0:+.1f}~pp",
+            ci=ci_pair,
+            n=int(pb.get("n_clusters", 0)),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e1_probe_vs_best_passive_p_perm",
+            latex_macro="RegEOneProbeVsBestPassivePPerm",
+            value=round(float(pb["p_perm_two_sided"]), 6),
+            formatted=f"{float(pb['p_perm_two_sided']):.4f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+
+def _register_e2(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    e2_path = summary_dir / "e2_probe_ablation.json"
+    if not e2_path.exists():
+        return
+    e2 = json.loads(e2_path.read_text(encoding="utf-8"))
+    src = str(e2_path.relative_to(ROOT))
+    arms = e2.get("arms") or {}
+    for arm_key, tag in (
+        ("G2", "ProbeFullCore"),
+        ("Probe_noexcl", "ProbeNoExcl"),
+        ("Probe_randexcl", "ProbeRandExcl"),
+    ):
+        if arm_key in arms:
+            val = float(arms[arm_key]["mean_recall"])
+            _add_entry(
+                entries,
+                key=f"e2_{arm_key.lower()}_mean",
+                latex_macro=f"RegETwo{tag}Mean",
+                value=round(val, 4),
+                formatted=_pct(val),
+                n=int(arms[arm_key].get("n_cells", 0)),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+    fvn = (e2.get("contrasts") or {}).get("probe_full_vs_noexcl") or {}
+    if "mean" in fvn:
+        _add_entry(
+            entries,
+            key="e2_full_vs_noexcl_delta_pp",
+            latex_macro="RegETwoFullVsNoExclDeltaPP",
+            value=round(float(fvn["mean"]) * 100.0, 2),
+            formatted=f"{float(fvn['mean']) * 100.0:+.1f}~pp",
+            ci=[
+                round(float(fvn["ci_low"]) * 100.0, 2),
+                round(float(fvn["ci_high"]) * 100.0, 2),
+            ],
+            n=int(fvn.get("n_clusters", 0)),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e2_full_vs_noexcl_p_perm",
+            latex_macro="RegETwoFullVsNoExclPPerm",
+            value=round(float(fvn["p_perm_two_sided"]), 6),
+            formatted=f"{float(fvn['p_perm_two_sided']):.4f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+
+def _register_e3_e4(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    e3_path = summary_dir / "e3_seeds.json"
+    if e3_path.exists():
+        e3 = json.loads(e3_path.read_text(encoding="utf-8"))
+        src = str(e3_path.relative_to(ROOT))
+        sd_pp = float(e3.get("overall_mean_between_seed_sd_pp", 0.0))
+        _add_entry(
+            entries,
+            key="e3_mean_seed_sd_pp",
+            latex_macro="RegEThreeMeanSeedSDPP",
+            value=round(sd_pp, 2),
+            formatted=f"{sd_pp:.1f}~pp",
+            n=int(e3.get("n_three_seed_cells", 0)),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        p_gain = float(e3.get("probe_minus_repeat_3seed_pp", 0.0))
+        _add_entry(
+            entries,
+            key="e3_probe_minus_repeat_3seed_pp",
+            latex_macro="RegEThreeProbeVsRepeatDeltaPP",
+            value=round(p_gain, 2),
+            formatted=f"{p_gain:+.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    e4_path = summary_dir / "e4_cisa_prior.json"
+    if e4_path.exists():
+        e4 = json.loads(e4_path.read_text(encoding="utf-8"))
+        src = str(e4_path.relative_to(ROOT))
+        _add_entry(
+            entries,
+            key="e4_min_spec_gain_pp",
+            latex_macro="RegEFourMinSpecGainPP",
+            value=round(float(e4.get("min_spec_attributable_repeat_pp", 0.0)), 2),
+            formatted=f"{float(e4.get('min_spec_attributable_repeat_pp', 0.0)):+.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e4_mean_probe_spec_gain_pp",
+            latex_macro="RegEFourMeanProbeSpecGainPP",
+            value=round(float(e4.get("mean_spec_attributable_probe_pp", 0.0)), 2),
+            formatted=f"{float(e4.get('mean_spec_attributable_probe_pp', 0.0)):+.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+
+def _register_e5b_e9(
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    e5b_path = summary_dir / "e5b_prompted_suppression.json"
+    if e5b_path.exists():
+        e5b = json.loads(e5b_path.read_text(encoding="utf-8"))
+        src = str(e5b_path.relative_to(ROOT))
+        for lv, tag in (("partial", "Partial"), ("full", "Full")):
+            row = (e5b.get("by_level") or {}).get(lv) or {}
+            if not row:
+                continue
+            _add_entry(
+                entries,
+                key=f"e5b_{lv}_realized_s",
+                latex_macro=f"RegEFiveB{tag}RealizedS",
+                value=round(float(row["mean_realized_s"]), 4),
+                formatted=_pct(float(row["mean_realized_s"])),
+                n=int(row["n_cells"]),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+            _add_entry(
+                entries,
+                key=f"e5b_{lv}_same_model_detected",
+                latex_macro=f"RegEFiveB{tag}Detected",
+                value=f"{int(row['same_model_detected'])}/{int(row['n_cells'])}",
+                formatted=f"{int(row['same_model_detected'])}/{int(row['n_cells'])}",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+
+    e9_path = summary_dir / "e9_critic_hard_negatives.json"
+    if e9_path.exists():
+        e9 = json.loads(e9_path.read_text(encoding="utf-8"))
+        src = str(e9_path.relative_to(ROOT))
+        rej = float(e9["hard_decoy_rejection_rate"])
+        sens = float(e9["critic_sensitivity"])
+        ci_lo, ci_hi = e9["hard_decoy_rejection_ci95"]
+        _add_entry(
+            entries,
+            key="e9_hard_decoy_rejection_rate",
+            latex_macro="RegENineHardDecoyRejPct",
+            value=round(rej, 4),
+            formatted=_pct(rej),
+            ci=[round(float(ci_lo) * 100.0, 1), round(float(ci_hi) * 100.0, 1)],
+            n=int(e9["hard_decoys_total"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e9_hard_decoy_fraction",
+            latex_macro="RegENineHardDecoyFrac",
+            value=f"{int(e9['hard_decoys_rejected'])}/{int(e9['hard_decoys_total'])}",
+            formatted=f"{int(e9['hard_decoys_rejected'])}/{int(e9['hard_decoys_total'])}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e9_critic_sensitivity",
+            latex_macro="RegENineSensitivityPct",
+            value=round(sens, 4),
+            formatted=_pct(sens),
+            n=int(e9["oracle_true_total"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+
+def _register_ws3_live_summaries(
+    entries: dict[str, dict[str, Any]],
+    summary_dir: Path,
+    commit: str,
+) -> None:
+    """Register E1, E2, E3, E4, E5b, and E9 summary metrics into `results/registry.json`."""
+    script = "scripts/build_registry.py"
+    _register_e1(entries, summary_dir, commit, script)
+    _register_e2(entries, summary_dir, commit, script)
+    _register_e3_e4(entries, summary_dir, commit, script)
+    _register_e5b_e9(entries, summary_dir, commit, script)
+
+
+def _register_human_audit_summaries(
+    entries: dict[str, dict[str, Any]],
+    audit_dir: Path,
+    commit: str,
+) -> None:
+    """Register coded H1-H4 human audit summaries when `summary_h1_h4.json` exists."""
+    h_path = audit_dir / "summary_h1_h4.json"
+    if not h_path.exists():
+        return
+    data = json.loads(h_path.read_text(encoding="utf-8"))
+    src = str(h_path.relative_to(ROOT)) if h_path.is_relative_to(ROOT) else str(h_path)
+    script = "scripts/build_registry.py"
+
+    h1 = data.get("h1_mapper_validation") or {}
+    if "human_vs_glm_kappa" in h1:
+        _add_entry(
+            entries,
+            key="h1_human_vs_glm_kappa",
+            latex_macro="RegHOneKappaGLM",
+            value=round(float(h1["human_vs_glm_kappa"]), 4),
+            formatted=f"{float(h1['human_vs_glm_kappa']):.3f}",
+            n=int(h1["n_coded"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    h2 = data.get("h2_critic_precision") or {}
+    if "pi_hat" in h2:
+        lo, hi = h2["clopper_pearson_ci95"]
+        _add_entry(
+            entries,
+            key="h2_critic_precision_pi_hat",
+            latex_macro="RegHTwoPiHat",
+            value=round(float(h2["pi_hat"]), 4),
+            formatted=_pct(float(h2["pi_hat"])),
+            ci=[round(float(lo) * 100.0, 1), round(float(hi) * 100.0, 1)],
+            n=int(h2["critic_accepted_n"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="h2_critic_precision_lcl",
+            latex_macro="RegHTwoPiLCL",
+            value=round(float(lo), 4),
+            formatted=_pct(float(lo)),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="h2_nc2_decoy_false_accepts",
+            latex_macro="RegHTwoNCTwoFA",
+            value=int(h2["nc2_decoy_false_accepts"]),
+            formatted=str(int(h2["nc2_decoy_false_accepts"])),
+            n=int(h2["nc2_decoys_coded"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    h4 = data.get("h4_intrarater") or {}
+    if "cohen_kappa" in h4:
+        _add_entry(
+            entries,
+            key="h4_intrarater_kappa",
+            latex_macro="RegHFourIntraKappa",
+            value=round(float(h4["cohen_kappa"]), 4),
+            formatted=f"{float(h4['cohen_kappa']):.3f}",
+            n=int(h4["n_coded"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
 
 
 def generate_flagship_table_tex(metrics: dict[str, Any]) -> str:
@@ -558,8 +1168,12 @@ def build_registry(
         p.write_text(numbers_tex, encoding="utf-8")
 
     flagship_tex = generate_flagship_table_tex(metrics)
+    table_dirs: list[Path] = []
     for p in flagship_table_paths:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(flagship_tex, encoding="utf-8")
+        if p.parent not in table_dirs:
+            table_dirs.append(p.parent)
 
+    write_all_generated_tables(summary_dir, ROOT / "results" / "audit", table_dirs)
     return registry
