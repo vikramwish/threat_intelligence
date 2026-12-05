@@ -286,8 +286,36 @@ NEUTRAL_LENSES: tuple[tuple[str, str], ...] = (
     ),
 )
 _STOPWORDS = frozenset(
-    "a an and are as at be by for from how in into is it of on or that the their they to "
-    "which with e g i".split()
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "by",
+        "for",
+        "from",
+        "how",
+        "in",
+        "into",
+        "is",
+        "it",
+        "of",
+        "on",
+        "or",
+        "that",
+        "the",
+        "their",
+        "they",
+        "to",
+        "which",
+        "with",
+        "e",
+        "g",
+        "i",
+    ]
 )
 
 

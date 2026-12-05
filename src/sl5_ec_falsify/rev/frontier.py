@@ -52,7 +52,7 @@ def estimate_instance(src: list[CellScore]) -> dict[str, dict[str, Any]]:
     return out
 
 
-def run_fw1(
+def run_fw1(  # noqa: C901
     facts: Facts,
     cells: dict[Key, CellScore],
     sets: dict[str, tuple[str, ...]] | None = None,
@@ -134,8 +134,8 @@ def run_fw1(
             if name == "repeat_alone":
                 facts.pct(f"{k}_cover", f"{mac}CoverPct", row["coverage"], n=n)
             else:
-                facts.frac(f"{k}_cover", f"{mac}CoverFrac", int(round(cover)), n)
-                lo, hi = cp_interval(int(round(cover)), n)
+                facts.frac(f"{k}_cover", f"{mac}CoverFrac", round(cover), n)
+                lo, hi = cp_interval(round(cover), n)
                 facts.pct_ci(f"{k}_cover_cp", f"{mac}CoverCP", lo, hi)
             facts.pct(f"{k}_upper", f"{mac}UpperReachPct", row["upper_reaches"], n=n)
             facts.add(

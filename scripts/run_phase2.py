@@ -17,7 +17,6 @@ import json
 import random
 import threading
 from dataclasses import asdict
-from pathlib import Path
 from typing import Any
 
 from sl5_ec_falsify.client import LLMClient
