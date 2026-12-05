@@ -1,0 +1,233 @@
+{
+  "experiment": "E2",
+  "instances": [
+    "cisa_aa26-204a",
+    "cisa_aa26-281a",
+    "facility_a_disguised",
+    "facility_b_01",
+    "facility_b_05"
+  ],
+  "n_e2_cells": 20,
+  "dual_judge_agreement": {
+    "cohen_kappa": 0.6697399201871473,
+    "fleiss_kappa": 0.6678382398590158,
+    "exact_agreement": 0.6888888888888889
+  },
+  "arms": {
+    "G1": {
+      "n_cells": 10,
+      "mean_recall": 0.4745,
+      "mean_invalid_rate": 0.0844,
+      "mean_calls": 10.0,
+      "mean_completion_tokens": 0.0,
+      "by_model": {
+        "M1_frontier": 0.4431,
+        "M2_airgapped_static": 0.506
+      }
+    },
+    "G2": {
+      "n_cells": 10,
+      "mean_recall": 0.595,
+      "mean_invalid_rate": 0.1707,
+      "mean_calls": 10.0,
+      "mean_completion_tokens": 0.0,
+      "by_model": {
+        "M1_frontier": 0.6278,
+        "M2_airgapped_static": 0.5621
+      }
+    },
+    "Probe_noexcl": {
+      "n_cells": 10,
+      "mean_recall": 0.6075,
+      "mean_invalid_rate": 0.2907,
+      "mean_calls": 10.0,
+      "mean_completion_tokens": 23390.6,
+      "by_model": {
+        "M1_frontier": 0.6189,
+        "M2_airgapped_static": 0.5962
+      }
+    },
+    "Probe_randexcl": {
+      "n_cells": 10,
+      "mean_recall": 0.543,
+      "mean_invalid_rate": 0.1766,
+      "mean_calls": 10.0,
+      "mean_completion_tokens": 31756.8,
+      "by_model": {
+        "M1_frontier": 0.5093,
+        "M2_airgapped_static": 0.5767
+      }
+    },
+    "G3": {
+      "n_cells": 10,
+      "mean_recall": 0.5297,
+      "mean_invalid_rate": 0.1266,
+      "mean_calls": 10.0,
+      "mean_completion_tokens": 0.0,
+      "by_model": {
+        "M1_frontier": 0.5583,
+        "M2_airgapped_static": 0.501
+      }
+    }
+  },
+  "contrasts": {
+    "probe_full_vs_noexcl": {
+      "n_clusters": 5.0,
+      "mean": -0.012566445439110974,
+      "sd": 0.07869927118692945,
+      "ci_low": -0.0802697947214076,
+      "ci_high": 0.04231578947368421,
+      "p_perm_two_sided": 0.875,
+      "p_wilcoxon_two_sided": 1.0,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 5.0,
+          "mean": 0.00896249421206976,
+          "sd": 0.07915295764366694,
+          "ci_low": -0.05236363636363635,
+          "ci_high": 0.07028862478777587,
+          "p_perm_two_sided": 0.875,
+          "p_wilcoxon_two_sided": 0.875
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 5.0,
+          "mean": -0.03409538509029171,
+          "sd": 0.1203567959881511,
+          "ci_low": -0.12434017595307915,
+          "ci_high": 0.05963636363636364,
+          "p_perm_two_sided": 0.5625,
+          "p_wilcoxon_two_sided": 0.625
+        }
+      }
+    },
+    "probe_full_vs_randexcl": {
+      "n_clusters": 5.0,
+      "mean": 0.052000926068837786,
+      "sd": 0.06219489908406678,
+      "ci_low": -0.0032258064516129336,
+      "ci_high": 0.09536842105263159,
+      "p_perm_two_sided": 0.1875,
+      "p_wilcoxon_two_sided": 0.1875,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 5.0,
+          "mean": 0.11857755826516439,
+          "sd": 0.10939935356326126,
+          "ci_low": 0.0330087976539589,
+          "ci_high": 0.19706744868035186,
+          "p_perm_two_sided": 0.125,
+          "p_wilcoxon_two_sided": 0.125
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 5.0,
+          "mean": -0.014575706127488796,
+          "sd": 0.11371772144377867,
+          "ci_low": -0.10087976539589442,
+          "ci_high": 0.07676555023923445,
+          "p_perm_two_sided": 0.8125,
+          "p_wilcoxon_two_sided": 1.0
+        }
+      }
+    },
+    "probe_noexcl_vs_repeat": {
+      "n_clusters": 5.0,
+      "mean": 0.13301311930853527,
+      "sd": 0.10563182088232209,
+      "ci_low": 0.05008488964346347,
+      "ci_high": 0.215941348973607,
+      "p_perm_two_sided": 0.125,
+      "p_wilcoxon_two_sided": 0.125,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 5.0,
+          "mean": 0.1757814477542831,
+          "sd": 0.14976284558140018,
+          "ci_low": 0.05976230899830222,
+          "ci_high": 0.2918005865102639,
+          "p_perm_two_sided": 0.125,
+          "p_wilcoxon_two_sided": 0.125
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 5.0,
+          "mean": 0.09024479086278746,
+          "sd": 0.06868873177196157,
+          "ci_low": 0.036363636363636355,
+          "ci_high": 0.14361722488038275,
+          "p_perm_two_sided": 0.125,
+          "p_wilcoxon_two_sided": 0.125
+        }
+      }
+    },
+    "probe_randexcl_vs_repeat": {
+      "n_clusters": 5.0,
+      "mean": 0.0684457478005865,
+      "sd": 0.07636202592100705,
+      "ci_low": 0.019354838709677424,
+      "ci_high": 0.13876832844574777,
+      "p_perm_two_sided": 0.125,
+      "p_wilcoxon_two_sided": 0.125,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 5.0,
+          "mean": 0.06616638370118846,
+          "sd": 0.11959747451523971,
+          "ci_low": -0.020543293718166388,
+          "ci_high": 0.16980645161290325,
+          "p_perm_two_sided": 0.375,
+          "p_wilcoxon_two_sided": 0.375
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 5.0,
+          "mean": 0.07072511189998455,
+          "sd": 0.09565815072918413,
+          "ci_low": -0.005247723414107131,
+          "ci_high": 0.14669794721407622,
+          "p_perm_two_sided": 0.25,
+          "p_wilcoxon_two_sided": 0.3125
+        }
+      }
+    },
+    "probe_full_vs_repeat_core5": {
+      "n_clusters": 5.0,
+      "mean": 0.12044667386942427,
+      "sd": 0.10111644362164085,
+      "ci_low": 0.04626485568760606,
+      "ci_high": 0.20876246334310852,
+      "p_perm_two_sided": 0.125,
+      "p_wilcoxon_two_sided": 0.125,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 5.0,
+          "mean": 0.18474394196635285,
+          "sd": 0.085066845551923,
+          "ci_low": 0.12461799660441422,
+          "ci_high": 0.25467942583732056,
+          "p_perm_two_sided": 0.0625,
+          "p_wilcoxon_two_sided": 0.0625
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 5.0,
+          "mean": 0.056149405772495754,
+          "sd": 0.12581969324217282,
+          "ci_low": -0.0370118845500849,
+          "ci_high": 0.15690322580645163,
+          "p_perm_two_sided": 0.375,
+          "p_wilcoxon_two_sided": 0.375
+        }
+      }
+    }
+  },
+  "cell_level_probe_full_vs_noexcl": {
+    "n_clusters": 10.0,
+    "mean": -0.012566445439110974,
+    "sd": 0.09867947473294877,
+    "ci_low": -0.07059442815249264,
+    "ci_high": 0.0447365102639296,
+    "p_perm_two_sided": 0.6953125,
+    "p_wilcoxon_two_sided": 0.8203125
+  },
+  "decision_rule": {
+    "retain_counterfactual_do_framing": false,
+    "verdict": "RENAME (E2 rule): Probe-full vs Probe-noexcl 95% CI includes 0 -> name 'sequential novelty prompting' and drop causal do-operator language"
+  }
+}

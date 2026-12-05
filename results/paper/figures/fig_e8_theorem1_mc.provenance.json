@@ -1,0 +1,21 @@
+{
+  "figure": "fig_e8",
+  "raw_data": "results/summary/e8_theorem1_mc.json",
+  "transformations": [
+    "Monte Carlo (2000 trials/cell) of passive head+tail samplers"
+  ],
+  "palette": "okabe_ito_on_white",
+  "alt_text": "Four-panel log-scale plot comparing simulated optimal passive test and Chao2 Q1 test power against Theorem 1 minimax upper bound across T=5..40.",
+  "dimensions_inches": [
+    7.4,
+    2.35
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

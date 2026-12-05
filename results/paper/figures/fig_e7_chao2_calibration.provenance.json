@@ -1,0 +1,22 @@
+{
+  "figure": "fig_e7",
+  "raw_data": "results/summary/e7_chao2_calibration.json",
+  "transformations": [
+    "Subsampled Repeat runs T=2..10 over 50 random permutations per cell",
+    "Empirical Chao2 95% UCL miss rate stratified by Q1 singleton count"
+  ],
+  "palette": "okabe_ito_on_white",
+  "alt_text": "Two-panel figure showing passive Repeat rarefaction curves from T=2 to 10 relative to S_true (Panel A) and empirical Chao2 95% UCL undercoverage rates stratified by Q1 count (Panel B).",
+  "dimensions_inches": [
+    7.2,
+    2.75
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

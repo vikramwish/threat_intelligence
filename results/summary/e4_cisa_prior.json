@@ -1,0 +1,80 @@
+{
+  "experiment": "E4",
+  "rows": [
+    {
+      "instance_id": "cisa_aa26-281a",
+      "actor": "Flax Typhoon / Integrity Technology Group (Red Juliett)",
+      "model_role": "M1_frontier",
+      "model_id": "qwen3.5-397b",
+      "oracle_total": 11,
+      "valid_calls": 10,
+      "prior_matched_count": 4,
+      "prior_only_recall": 0.3636,
+      "repeat_recall": 0.7273,
+      "probe_recall": 0.9091,
+      "lenses_recall": 0.9091,
+      "spec_attributable_repeat_pp": 36.37,
+      "spec_attributable_probe_pp": 54.55,
+      "spec_attributable_lenses_pp": 54.55,
+      "repeat_exceeds_prior": true
+    },
+    {
+      "instance_id": "cisa_aa26-281a",
+      "actor": "Flax Typhoon / Integrity Technology Group (Red Juliett)",
+      "model_role": "M2_airgapped_static",
+      "model_id": "gemma-4-31b-it",
+      "oracle_total": 11,
+      "valid_calls": 10,
+      "prior_matched_count": 2,
+      "prior_only_recall": 0.1818,
+      "repeat_recall": 0.8182,
+      "probe_recall": 0.8182,
+      "lenses_recall": 0.7273,
+      "spec_attributable_repeat_pp": 63.64,
+      "spec_attributable_probe_pp": 63.64,
+      "spec_attributable_lenses_pp": 54.55,
+      "repeat_exceeds_prior": true
+    },
+    {
+      "instance_id": "cisa_aa26-204a",
+      "actor": "LAUNDRY BEAR / Void Blizzard",
+      "model_role": "M1_frontier",
+      "model_id": "qwen3.5-397b",
+      "oracle_total": 25,
+      "valid_calls": 10,
+      "prior_matched_count": 7,
+      "prior_only_recall": 0.28,
+      "repeat_recall": 0.36,
+      "probe_recall": 0.68,
+      "lenses_recall": 0.52,
+      "spec_attributable_repeat_pp": 8.0,
+      "spec_attributable_probe_pp": 40.0,
+      "spec_attributable_lenses_pp": 24.0,
+      "repeat_exceeds_prior": true
+    },
+    {
+      "instance_id": "cisa_aa26-204a",
+      "actor": "LAUNDRY BEAR / Void Blizzard",
+      "model_role": "M2_airgapped_static",
+      "model_id": "gemma-4-31b-it",
+      "oracle_total": 25,
+      "valid_calls": 10,
+      "prior_matched_count": 9,
+      "prior_only_recall": 0.36,
+      "repeat_recall": 0.44,
+      "probe_recall": 0.68,
+      "lenses_recall": 0.48,
+      "spec_attributable_repeat_pp": 8.0,
+      "spec_attributable_probe_pp": 32.0,
+      "spec_attributable_lenses_pp": 12.0,
+      "repeat_exceeds_prior": true
+    }
+  ],
+  "min_spec_attributable_repeat_pp": 8.0,
+  "mean_spec_attributable_repeat_pp": 29.0,
+  "mean_spec_attributable_probe_pp": 47.55,
+  "decision_rule": {
+    "all_repeat_exceed_prior": true,
+    "verdict": "PASS: Spec-conditioned Repeat exceeds actor-only prior on all 4 CISA cells (min gain +8.0 pp; Probe mean gain +47.5 pp)"
+  }
+}

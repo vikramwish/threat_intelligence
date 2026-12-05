@@ -1,0 +1,21 @@
+{
+  "figure": "fig_e5a",
+  "raw_data": "results/summary/e5a_omission_power.json",
+  "transformations": [
+    "Simulated covert omission (1000 reps/cell), Fisher-Holm alpha=0.05"
+  ],
+  "palette": "viridis_perceptually_uniform",
+  "alt_text": "Three-panel heatmap of covert-omission detection power across suppression rate s (0% to 100%) and call budget T (5 to 30) for same-model, cross-family, and Lenses reference monitors.",
+  "dimensions_inches": [
+    7.4,
+    2.75
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

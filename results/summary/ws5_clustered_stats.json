@@ -1,0 +1,149 @@
+{
+  "n_instances": 13,
+  "instances": [
+    "cisa_aa26-204a",
+    "cisa_aa26-281a",
+    "facility_a_disguised",
+    "facility_b_01",
+    "facility_b_02",
+    "facility_b_03",
+    "facility_b_04",
+    "facility_b_05",
+    "facility_b_06",
+    "facility_b_07",
+    "facility_b_08",
+    "facility_b_09",
+    "facility_b_10"
+  ],
+  "models": [
+    "M1_frontier",
+    "M2_airgapped_static"
+  ],
+  "primary_mapper_slot": "secondary",
+  "contrasts": {
+    "probe_vs_repeat": {
+      "n_clusters": 13.0,
+      "mean": 0.06741745521032447,
+      "sd": 0.10818845249758238,
+      "ci_low": 0.011612903225806475,
+      "ci_high": 0.12414228216605123,
+      "p_perm_two_sided": 0.0458984375,
+      "p_wilcoxon_two_sided": 0.044921875,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 13.0,
+          "mean": 0.1057948163890439,
+          "sd": 0.11924739598528633,
+          "ci_low": 0.04376268892397926,
+          "ci_high": 0.16712851579659724,
+          "p_perm_two_sided": 0.009765625,
+          "p_wilcoxon_two_sided": 0.0107421875
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 13.0,
+          "mean": 0.029040094031605068,
+          "sd": 0.11942242872183087,
+          "ci_low": -0.03473945409429279,
+          "ci_high": 0.08968525532192763,
+          "p_perm_two_sided": 0.404296875,
+          "p_wilcoxon_two_sided": 0.32666015625
+        }
+      }
+    },
+    "lenses_vs_repeat": {
+      "n_clusters": 13.0,
+      "mean": 0.05347038360620703,
+      "sd": 0.06520896772922664,
+      "ci_low": 0.019692660904460563,
+      "ci_high": 0.08662361831716668,
+      "p_perm_two_sided": 0.013671875,
+      "p_wilcoxon_two_sided": 0.01220703125,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 13.0,
+          "mean": 0.05176059933275553,
+          "sd": 0.09521488060177437,
+          "ci_low": 0.0015790660951951262,
+          "ci_high": 0.10038681182993575,
+          "p_perm_two_sided": 0.08203125,
+          "p_wilcoxon_two_sided": 0.0703125
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 13.0,
+          "mean": 0.05518016787965854,
+          "sd": 0.10982988240461998,
+          "ci_low": 0.00012325026416707465,
+          "ci_high": 0.11487788951286403,
+          "p_perm_two_sided": 0.10498046875,
+          "p_wilcoxon_two_sided": 0.18115234375
+        }
+      }
+    },
+    "probe_vs_lenses": {
+      "n_clusters": 13.0,
+      "mean": 0.013947071604117452,
+      "sd": 0.07893555561672713,
+      "ci_low": -0.024024362734040128,
+      "ci_high": 0.05744199603452576,
+      "p_perm_two_sided": 0.54052734375,
+      "p_wilcoxon_two_sided": 0.90869140625,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 13.0,
+          "mean": 0.05403421705628838,
+          "sd": 0.0594746210420145,
+          "ci_low": 0.02435679770144966,
+          "ci_high": 0.08629626485568759,
+          "p_perm_two_sided": 0.0078125,
+          "p_wilcoxon_two_sided": 0.005859375
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 13.0,
+          "mean": -0.026140073848053468,
+          "sd": 0.11699025443799921,
+          "ci_low": -0.08432325738777349,
+          "ci_high": 0.036935276099113096,
+          "p_perm_two_sided": 0.4423828125,
+          "p_wilcoxon_two_sided": 0.529296875
+        }
+      }
+    },
+    "cross_model_union_vs_best_single": {
+      "n_clusters": 13.0,
+      "mean": 0.0659030952070001,
+      "sd": 0.04419903200298229,
+      "ci_low": 0.042575421183231016,
+      "ci_high": 0.08862739976492097,
+      "p_perm_two_sided": 0.0009765625,
+      "p_wilcoxon_two_sided": 0.0009765625
+    }
+  },
+  "relative_gain_summary": {
+    "probe_vs_repeat": {
+      "mean_rel_pct": 18.94,
+      "min_rel_pct": -31.58,
+      "max_rel_pct": 88.89,
+      "n_cells": 26
+    },
+    "lenses_vs_repeat": {
+      "mean_rel_pct": 15.21,
+      "min_rel_pct": -17.65,
+      "max_rel_pct": 63.64,
+      "n_cells": 26
+    }
+  },
+  "mapper_sensitivity_glm_vs_deepseek": {
+    "repeat": {
+      "mean_glm_minus_deepseek_pp": 2.21,
+      "max_abs_diff_pp": 16.13
+    },
+    "probe": {
+      "mean_glm_minus_deepseek_pp": 2.44,
+      "max_abs_diff_pp": 10.53
+    },
+    "lenses": {
+      "mean_glm_minus_deepseek_pp": 1.22,
+      "max_abs_diff_pp": 12.9
+    }
+  }
+}

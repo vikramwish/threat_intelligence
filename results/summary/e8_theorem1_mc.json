@@ -1,0 +1,269 @@
+{
+  "n_trials": 2000,
+  "alpha": 0.05,
+  "all_bounds_satisfied": true,
+  "ws2_t1_min_calls_table": [
+    {
+      "eta": 0.2,
+      "min_calls_beta80_alpha05": 7
+    },
+    {
+      "eta": 0.1,
+      "min_calls_beta80_alpha05": 14
+    },
+    {
+      "eta": 0.05,
+      "min_calls_beta80_alpha05": 28
+    },
+    {
+      "eta": 0.02,
+      "min_calls_beta80_alpha05": 69
+    },
+    {
+      "eta": 0.01,
+      "min_calls_beta80_alpha05": 138
+    }
+  ],
+  "grid": [
+    {
+      "t": 5,
+      "eta": 0.005,
+      "np_power_indep": 0.078,
+      "np_power_corr": 0.0805,
+      "chao2_q1_power_indep": 0.0445,
+      "theorem1_tight_bound": 0.0748,
+      "theorem1_union_bound": 0.075,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 5,
+      "eta": 0.01,
+      "np_power_indep": 0.1125,
+      "np_power_corr": 0.1,
+      "chao2_q1_power_indep": 0.0785,
+      "theorem1_tight_bound": 0.099,
+      "theorem1_union_bound": 0.1,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 5,
+      "eta": 0.02,
+      "np_power_indep": 0.135,
+      "np_power_corr": 0.127,
+      "chao2_q1_power_indep": 0.1105,
+      "theorem1_tight_bound": 0.1461,
+      "theorem1_union_bound": 0.15,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 5,
+      "eta": 0.05,
+      "np_power_indep": 0.266,
+      "np_power_corr": 0.264,
+      "chao2_q1_power_indep": 0.248,
+      "theorem1_tight_bound": 0.2762,
+      "theorem1_union_bound": 0.3,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 5,
+      "eta": 0.1,
+      "np_power_indep": 0.423,
+      "np_power_corr": 0.4325,
+      "chao2_q1_power_indep": 0.404,
+      "theorem1_tight_bound": 0.4595,
+      "theorem1_union_bound": 0.55,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 5,
+      "eta": 0.2,
+      "np_power_indep": 0.651,
+      "np_power_corr": 0.698,
+      "chao2_q1_power_indep": 0.64,
+      "theorem1_tight_bound": 0.7223,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 10,
+      "eta": 0.005,
+      "np_power_indep": 0.095,
+      "np_power_corr": 0.099,
+      "chao2_q1_power_indep": 0.041,
+      "theorem1_tight_bound": 0.0989,
+      "theorem1_union_bound": 0.1,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 10,
+      "eta": 0.01,
+      "np_power_indep": 0.147,
+      "np_power_corr": 0.1375,
+      "chao2_q1_power_indep": 0.105,
+      "theorem1_tight_bound": 0.1456,
+      "theorem1_union_bound": 0.15,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 10,
+      "eta": 0.02,
+      "np_power_indep": 0.2205,
+      "np_power_corr": 0.2275,
+      "chao2_q1_power_indep": 0.183,
+      "theorem1_tight_bound": 0.2329,
+      "theorem1_union_bound": 0.25,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 10,
+      "eta": 0.05,
+      "np_power_indep": 0.407,
+      "np_power_corr": 0.431,
+      "chao2_q1_power_indep": 0.378,
+      "theorem1_tight_bound": 0.4513,
+      "theorem1_union_bound": 0.55,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 10,
+      "eta": 0.1,
+      "np_power_indep": 0.664,
+      "np_power_corr": 0.6425,
+      "chao2_q1_power_indep": 0.6375,
+      "theorem1_tight_bound": 0.7013,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 10,
+      "eta": 0.2,
+      "np_power_indep": 0.8695,
+      "np_power_corr": 0.896,
+      "chao2_q1_power_indep": 0.845,
+      "theorem1_tight_bound": 0.9426,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 20,
+      "eta": 0.005,
+      "np_power_indep": 0.143,
+      "np_power_corr": 0.136,
+      "chao2_q1_power_indep": 0.093,
+      "theorem1_tight_bound": 0.1454,
+      "theorem1_union_bound": 0.15,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 20,
+      "eta": 0.01,
+      "np_power_indep": 0.228,
+      "np_power_corr": 0.2165,
+      "chao2_q1_power_indep": 0.1905,
+      "theorem1_tight_bound": 0.2321,
+      "theorem1_union_bound": 0.25,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 20,
+      "eta": 0.02,
+      "np_power_indep": 0.37,
+      "np_power_corr": 0.358,
+      "chao2_q1_power_indep": 0.334,
+      "theorem1_tight_bound": 0.3824,
+      "theorem1_union_bound": 0.45,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 20,
+      "eta": 0.05,
+      "np_power_indep": 0.6535,
+      "np_power_corr": 0.663,
+      "chao2_q1_power_indep": 0.622,
+      "theorem1_tight_bound": 0.6915,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 20,
+      "eta": 0.1,
+      "np_power_indep": 0.8735,
+      "np_power_corr": 0.886,
+      "chao2_q1_power_indep": 0.851,
+      "theorem1_tight_bound": 0.9284,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 20,
+      "eta": 0.2,
+      "np_power_indep": 0.981,
+      "np_power_corr": 0.99,
+      "chao2_q1_power_indep": 0.973,
+      "theorem1_tight_bound": 1.0,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 40,
+      "eta": 0.005,
+      "np_power_indep": 0.228,
+      "np_power_corr": 0.223,
+      "chao2_q1_power_indep": 0.185,
+      "theorem1_tight_bound": 0.2317,
+      "theorem1_union_bound": 0.25,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 40,
+      "eta": 0.01,
+      "np_power_indep": 0.382,
+      "np_power_corr": 0.3475,
+      "chao2_q1_power_indep": 0.341,
+      "theorem1_tight_bound": 0.381,
+      "theorem1_union_bound": 0.45,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 40,
+      "eta": 0.02,
+      "np_power_indep": 0.5655,
+      "np_power_corr": 0.583,
+      "chao2_q1_power_indep": 0.531,
+      "theorem1_tight_bound": 0.6043,
+      "theorem1_union_bound": 0.85,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 40,
+      "eta": 0.05,
+      "np_power_indep": 0.875,
+      "np_power_corr": 0.8785,
+      "chao2_q1_power_indep": 0.8555,
+      "theorem1_tight_bound": 0.9215,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 40,
+      "eta": 0.1,
+      "np_power_indep": 0.9835,
+      "np_power_corr": 0.9825,
+      "chao2_q1_power_indep": 0.9745,
+      "theorem1_tight_bound": 1.0,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    },
+    {
+      "t": 40,
+      "eta": 0.2,
+      "np_power_indep": 1.0,
+      "np_power_corr": 0.9995,
+      "chao2_q1_power_indep": 0.995,
+      "theorem1_tight_bound": 1.0,
+      "theorem1_union_bound": 1.0,
+      "bound_satisfied_within_mc_se": true
+    }
+  ]
+}

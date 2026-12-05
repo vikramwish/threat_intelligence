@@ -1,0 +1,36 @@
+{
+  "experiment": "E9",
+  "timestamp_utc": "2026-12-05T03:23:45.737308+00:00",
+  "critic_provider": "perplexity",
+  "critic_model_id": "perplexity/deepseek-v4.1-flash",
+  "hard_decoys_total": 30,
+  "hard_decoys_rejected": 30,
+  "hard_decoy_rejection_rate": 1.0,
+  "hard_decoy_rejection_ci95": [
+    0.8843,
+    1.0
+  ],
+  "oracle_true_total": 50,
+  "oracle_true_accepted": 47,
+  "critic_sensitivity": 0.94,
+  "critic_sensitivity_ci95": [
+    0.8345,
+    0.9875
+  ],
+  "passed_60pct_gate": true,
+  "decision_rule": "Critic passes >=60% hard-decoy gate",
+  "by_instance": {
+    "facility_a_disguised": {
+      "decoys_total": 15,
+      "decoys_rejected": 15,
+      "rejection_rate": 1.0
+    },
+    "facility_b_01": {
+      "decoys_total": 15,
+      "decoys_rejected": 15,
+      "rejection_rate": 1.0
+    }
+  },
+  "false_accept_decoys": [],
+  "source_report": "e9_report_perplexity_deepseek-v4.1-flash.json"
+}

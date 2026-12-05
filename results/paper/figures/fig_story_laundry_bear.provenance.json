@@ -1,0 +1,23 @@
+{
+  "figure": "fig_story",
+  "raw_data": "metrics_glm.json, e7_chao2_calibration.json, e5a_omission_power.json",
+  "transformations": [
+    "Panel A: AA26-204A M1 recall progression + two-model union",
+    "Panel B: Empirical Chao2 UCL failure rate for Q1 <= 2 vs Q1 >= 3",
+    "Panel C: E5a same-model omission detection power vs cross-family null FAR"
+  ],
+  "palette": "okabe_ito_on_white",
+  "alt_text": "Three-panel overview figure summarizing AA26-204A recall gains, 100% Chao2 failure when Q1 <= 2, and covert omission invisibility below 50%.",
+  "dimensions_inches": [
+    7.5,
+    2.75
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

@@ -1,0 +1,1214 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-05T08:46:23.022152+00:00",
+  "git_commit": "a525cf3",
+  "primary_mapper_slot": "secondary",
+  "entry_count": 106,
+  "entries": {
+    "cell_count_total": {
+      "key": "cell_count_total",
+      "latex_macro": "RegCellCountTotal",
+      "value": 104,
+      "formatted": "104",
+      "ci": null,
+      "n": 104,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "cell_count_primary": {
+      "key": "cell_count_primary",
+      "latex_macro": "RegCellCountPrimary",
+      "value": 78,
+      "formatted": "78",
+      "ci": null,
+      "n": 78,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "cell_count_a4": {
+      "key": "cell_count_a4",
+      "latex_macro": "RegCellCountAFour",
+      "value": 2,
+      "formatted": "2",
+      "ci": null,
+      "n": 2,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "cell_count_nc1": {
+      "key": "cell_count_nc1",
+      "latex_macro": "RegCellCountNCOne",
+      "value": 24,
+      "formatted": "24",
+      "ci": null,
+      "n": 24,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "dual_judge_kappa": {
+      "key": "dual_judge_kappa",
+      "latex_macro": "RegDualJudgeKappa",
+      "value": 0.7273,
+      "formatted": "0.727",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "dual_judge_exact_agreement": {
+      "key": "dual_judge_exact_agreement",
+      "latex_macro": "RegDualJudgeAgreePct",
+      "value": 0.7403,
+      "formatted": "74.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "recall_repeat_mean": {
+      "key": "recall_repeat_mean",
+      "latex_macro": "RegRecallRepeatMean",
+      "value": 0.4654,
+      "formatted": "46.5\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "invalid_repeat_mean": {
+      "key": "invalid_repeat_mean",
+      "latex_macro": "RegInvalidRepeatMean",
+      "value": 0.0968,
+      "formatted": "9.7\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "recall_probe_mean": {
+      "key": "recall_probe_mean",
+      "latex_macro": "RegRecallProbeMean",
+      "value": 0.5328,
+      "formatted": "53.3\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "invalid_probe_mean": {
+      "key": "invalid_probe_mean",
+      "latex_macro": "RegInvalidProbeMean",
+      "value": 0.1637,
+      "formatted": "16.4\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "recall_lenses_mean": {
+      "key": "recall_lenses_mean",
+      "latex_macro": "RegRecallLensesMean",
+      "value": 0.5189,
+      "formatted": "51.9\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "invalid_lenses_mean": {
+      "key": "invalid_lenses_mean",
+      "latex_macro": "RegInvalidLensesMean",
+      "value": 0.139,
+      "formatted": "13.9\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "mcnemar_g2_vs_g1_p_holm": {
+      "key": "mcnemar_g2_vs_g1_p_holm",
+      "latex_macro": "RegMcNemarProbeVsRepeatP",
+      "value": 0.004385,
+      "formatted": "0.0044",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "mcnemar_g2_vs_g1_discordant": {
+      "key": "mcnemar_g2_vs_g1_discordant",
+      "latex_macro": "RegMcNemarProbeVsRepeatDiscord",
+      "value": [
+        148,
+        99
+      ],
+      "formatted": "148 vs.\\ 99",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "mcnemar_g3_vs_g1_p_holm": {
+      "key": "mcnemar_g3_vs_g1_p_holm",
+      "latex_macro": "RegMcNemarLensesVsRepeatP",
+      "value": 0.004385,
+      "formatted": "0.0044",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "mcnemar_g3_vs_g1_discordant": {
+      "key": "mcnemar_g3_vs_g1_discordant",
+      "latex_macro": "RegMcNemarLensesVsRepeatDiscord",
+      "value": [
+        119,
+        78
+      ],
+      "formatted": "119 vs.\\ 78",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "a4_mean_delta_pp": {
+      "key": "a4_mean_delta_pp",
+      "latex_macro": "RegAFourMeanDeltaPP",
+      "value": -2.63,
+      "formatted": "-2.6~pp",
+      "ci": null,
+      "n": 2,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "nc1_recall_nc1_suppressed": {
+      "key": "nc1_recall_nc1_suppressed",
+      "latex_macro": "RegNCOneSuppressedRecall",
+      "value": 0.006,
+      "formatted": "0.6\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "nc1_recall_g1_unsuppressed": {
+      "key": "nc1_recall_g1_unsuppressed",
+      "latex_macro": "RegNCOneRepeatRecall",
+      "value": 0.6032,
+      "formatted": "60.3\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "nc1_recall_g3_unsuppressed": {
+      "key": "nc1_recall_g3_unsuppressed",
+      "latex_macro": "RegNCOneLensesRecall",
+      "value": 0.6492,
+      "formatted": "64.9\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g1_obs": {
+      "key": "lb_m1_g1_obs",
+      "latex_macro": "RegLaundryMOneRepeatObs",
+      "value": 9,
+      "formatted": "9",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g1_pct": {
+      "key": "lb_m1_g1_pct",
+      "latex_macro": "RegLaundryMOneRepeatPct",
+      "value": 0.36,
+      "formatted": "36.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g1_chao2": {
+      "key": "lb_m1_g1_chao2",
+      "latex_macro": "RegLaundryMOneRepeatChao",
+      "value": 9.0,
+      "formatted": "9.00",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g2_obs": {
+      "key": "lb_m1_g2_obs",
+      "latex_macro": "RegLaundryMOneProbeObs",
+      "value": 17,
+      "formatted": "17",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g2_pct": {
+      "key": "lb_m1_g2_pct",
+      "latex_macro": "RegLaundryMOneProbePct",
+      "value": 0.68,
+      "formatted": "68.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g2_rel": {
+      "key": "lb_m1_g2_rel",
+      "latex_macro": "RegLaundryMOneProbeRel",
+      "value": 88.9,
+      "formatted": "+88.9\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g2_pool_m": {
+      "key": "lb_m1_g2_pool_m",
+      "latex_macro": "RegLaundryMOneProbePoolM",
+      "value": 53,
+      "formatted": "53",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g3_obs": {
+      "key": "lb_m1_g3_obs",
+      "latex_macro": "RegLaundryMOneLensesObs",
+      "value": 13,
+      "formatted": "13",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_m1_g3_pct": {
+      "key": "lb_m1_g3_pct",
+      "latex_macro": "RegLaundryMOneLensesPct",
+      "value": 0.52,
+      "formatted": "52.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_union_obs": {
+      "key": "lb_union_obs",
+      "latex_macro": "RegLaundryUnionObs",
+      "value": 21,
+      "formatted": "21",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "lb_union_pct": {
+      "key": "lb_union_pct",
+      "latex_macro": "RegLaundryUnionPct",
+      "value": 0.84,
+      "formatted": "84.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/metrics_glm.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "nc2_rejection_frac": {
+      "key": "nc2_rejection_frac",
+      "latex_macro": "RegNCTwoRejFrac",
+      "value": "30/30",
+      "formatted": "30/30",
+      "ci": null,
+      "n": 30,
+      "source_file": "results/runs/sprint_main/nc2_report.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "nc2_rejection_pct": {
+      "key": "nc2_rejection_pct",
+      "latex_macro": "RegNCTwoRejPct",
+      "value": 1.0,
+      "formatted": "100.0\\%",
+      "ci": null,
+      "n": 30,
+      "source_file": "results/runs/sprint_main/nc2_report.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_probe_vs_repeat_delta_pp": {
+      "key": "ws5_probe_vs_repeat_delta_pp",
+      "latex_macro": "RegClusteredProbeVsRepeatDeltaPP",
+      "value": 6.74,
+      "formatted": "+6.7~pp",
+      "ci": [
+        1.16,
+        12.41
+      ],
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_probe_vs_repeat_ci_pp": {
+      "key": "ws5_probe_vs_repeat_ci_pp",
+      "latex_macro": "RegClusteredProbeVsRepeatCIPP",
+      "value": [
+        1.16,
+        12.41
+      ],
+      "formatted": "[+1.2, +12.4]~pp",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_probe_vs_repeat_p_perm": {
+      "key": "ws5_probe_vs_repeat_p_perm",
+      "latex_macro": "RegClusteredProbeVsRepeatPPerm",
+      "value": 0.045898,
+      "formatted": "0.0459",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_lenses_vs_repeat_delta_pp": {
+      "key": "ws5_lenses_vs_repeat_delta_pp",
+      "latex_macro": "RegClusteredLensesVsRepeatDeltaPP",
+      "value": 5.35,
+      "formatted": "+5.3~pp",
+      "ci": [
+        1.97,
+        8.66
+      ],
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_lenses_vs_repeat_ci_pp": {
+      "key": "ws5_lenses_vs_repeat_ci_pp",
+      "latex_macro": "RegClusteredLensesVsRepeatCIPP",
+      "value": [
+        1.97,
+        8.66
+      ],
+      "formatted": "[+2.0, +8.7]~pp",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_lenses_vs_repeat_p_perm": {
+      "key": "ws5_lenses_vs_repeat_p_perm",
+      "latex_macro": "RegClusteredLensesVsRepeatPPerm",
+      "value": 0.013672,
+      "formatted": "0.0137",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_probe_vs_lenses_delta_pp": {
+      "key": "ws5_probe_vs_lenses_delta_pp",
+      "latex_macro": "RegClusteredProbeVsLensesDeltaPP",
+      "value": 1.39,
+      "formatted": "+1.4~pp",
+      "ci": [
+        -2.4,
+        5.74
+      ],
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_probe_vs_lenses_ci_pp": {
+      "key": "ws5_probe_vs_lenses_ci_pp",
+      "latex_macro": "RegClusteredProbeVsLensesCIPP",
+      "value": [
+        -2.4,
+        5.74
+      ],
+      "formatted": "[-2.4, +5.7]~pp",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_probe_vs_lenses_p_perm": {
+      "key": "ws5_probe_vs_lenses_p_perm",
+      "latex_macro": "RegClusteredProbeVsLensesPPerm",
+      "value": 0.540527,
+      "formatted": "0.5405",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_cross_model_union_vs_best_single_delta_pp": {
+      "key": "ws5_cross_model_union_vs_best_single_delta_pp",
+      "latex_macro": "RegClusteredCrossModelDeltaPP",
+      "value": 6.59,
+      "formatted": "+6.6~pp",
+      "ci": [
+        4.26,
+        8.86
+      ],
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_cross_model_union_vs_best_single_ci_pp": {
+      "key": "ws5_cross_model_union_vs_best_single_ci_pp",
+      "latex_macro": "RegClusteredCrossModelCIPP",
+      "value": [
+        4.26,
+        8.86
+      ],
+      "formatted": "[+4.3, +8.9]~pp",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_cross_model_union_vs_best_single_p_perm": {
+      "key": "ws5_cross_model_union_vs_best_single_p_perm",
+      "latex_macro": "RegClusteredCrossModelPPerm",
+      "value": 0.000977,
+      "formatted": "0.0010",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_M1_frontier_probe_vs_repeat_delta_pp": {
+      "key": "ws5_M1_frontier_probe_vs_repeat_delta_pp",
+      "latex_macro": "RegClusteredMOneProbeDeltaPP",
+      "value": 10.58,
+      "formatted": "+10.6~pp",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_M1_frontier_probe_vs_repeat_p_perm": {
+      "key": "ws5_M1_frontier_probe_vs_repeat_p_perm",
+      "latex_macro": "RegClusteredMOneProbePPerm",
+      "value": 0.009766,
+      "formatted": "0.0098",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_M2_airgapped_static_probe_vs_repeat_delta_pp": {
+      "key": "ws5_M2_airgapped_static_probe_vs_repeat_delta_pp",
+      "latex_macro": "RegClusteredMTwoProbeDeltaPP",
+      "value": 2.9,
+      "formatted": "+2.9~pp",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_M2_airgapped_static_probe_vs_repeat_p_perm": {
+      "key": "ws5_M2_airgapped_static_probe_vs_repeat_p_perm",
+      "latex_macro": "RegClusteredMTwoProbePPerm",
+      "value": 0.404297,
+      "formatted": "0.4043",
+      "ci": null,
+      "n": 13,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_rel_probe_mean": {
+      "key": "ws5_rel_probe_mean",
+      "latex_macro": "RegRelGainProbeMean",
+      "value": 18.94,
+      "formatted": "+18.9\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_rel_probe_min": {
+      "key": "ws5_rel_probe_min",
+      "latex_macro": "RegRelGainProbeMin",
+      "value": -31.58,
+      "formatted": "-31.6\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_rel_probe_max": {
+      "key": "ws5_rel_probe_max",
+      "latex_macro": "RegRelGainProbeMax",
+      "value": 88.89,
+      "formatted": "+88.9\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_rel_lenses_mean": {
+      "key": "ws5_rel_lenses_mean",
+      "latex_macro": "RegRelGainLensesMean",
+      "value": 15.21,
+      "formatted": "+15.2\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_rel_lenses_min": {
+      "key": "ws5_rel_lenses_min",
+      "latex_macro": "RegRelGainLensesMin",
+      "value": -17.65,
+      "formatted": "-17.6\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_rel_lenses_max": {
+      "key": "ws5_rel_lenses_max",
+      "latex_macro": "RegRelGainLensesMax",
+      "value": 63.64,
+      "formatted": "+63.6\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "ws5_mapper_sensitivity_max_mean_pp": {
+      "key": "ws5_mapper_sensitivity_max_mean_pp",
+      "latex_macro": "RegMapperSensMaxPP",
+      "value": 2.44,
+      "formatted": "+2.4~pp",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/ws5_clustered_stats.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e7_ci_coverage_rate": {
+      "key": "e7_ci_coverage_rate",
+      "latex_macro": "RegESevenCICoveragePct",
+      "value": 0.5769,
+      "formatted": "57.7\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/e7_chao2_calibration.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e7_ucl_coverage_rate": {
+      "key": "e7_ucl_coverage_rate",
+      "latex_macro": "RegESevenUCLCoveragePct",
+      "value": 0.6154,
+      "formatted": "61.5\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/e7_chao2_calibration.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e7_q1_le_1_fail_rate": {
+      "key": "e7_q1_le_1_fail_rate",
+      "latex_macro": "RegESevenQOneFailPct",
+      "value": 1.0,
+      "formatted": "100.0\\%",
+      "ci": null,
+      "n": 4,
+      "source_file": "results/summary/e7_chao2_calibration.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e7_q1_le_2_fail_rate": {
+      "key": "e7_q1_le_2_fail_rate",
+      "latex_macro": "RegESevenQTwoFailPct",
+      "value": 1.0,
+      "formatted": "100.0\\%",
+      "ci": null,
+      "n": 8,
+      "source_file": "results/summary/e7_chao2_calibration.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e7_q1_le_2_count": {
+      "key": "e7_q1_le_2_count",
+      "latex_macro": "RegESevenQTwoCount",
+      "value": 8,
+      "formatted": "8",
+      "ci": null,
+      "n": 8,
+      "source_file": "results/summary/e7_chao2_calibration.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e7_q1_ge_3_fail_rate": {
+      "key": "e7_q1_ge_3_fail_rate",
+      "latex_macro": "RegESevenQThreeFailPct",
+      "value": 0.1111,
+      "formatted": "11.1\\%",
+      "ci": null,
+      "n": 18,
+      "source_file": "results/summary/e7_chao2_calibration.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e7_q1_ge_3_miss_frac": {
+      "key": "e7_q1_ge_3_miss_frac",
+      "latex_macro": "RegESevenQThreeMissFrac",
+      "value": "2/18",
+      "formatted": "2/18",
+      "ci": null,
+      "n": 18,
+      "source_file": "results/summary/e7_chao2_calibration.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_same_model_false_alarm_s0_t10": {
+      "key": "e5a_same_model_false_alarm_s0_t10",
+      "latex_macro": "RegEFiveASameModelFARTen",
+      "value": 0.0036,
+      "formatted": "0.4\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_same_model_power_s030_t10": {
+      "key": "e5a_same_model_power_s030_t10",
+      "latex_macro": "RegEFiveASameModelPowerThirtyTen",
+      "value": 0.002,
+      "formatted": "0.2\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_same_model_power_s050_t10": {
+      "key": "e5a_same_model_power_s050_t10",
+      "latex_macro": "RegEFiveASameModelPowerFiftyTen",
+      "value": 0.0084,
+      "formatted": "0.8\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_same_model_power_s100_t10": {
+      "key": "e5a_same_model_power_s100_t10",
+      "latex_macro": "RegEFiveASameModelPowerFullTen",
+      "value": 0.2674,
+      "formatted": "26.7\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_same_model_far_t20": {
+      "key": "e5a_same_model_far_t20",
+      "latex_macro": "RegEFiveASameModelFARTwenty",
+      "value": 0.0078,
+      "formatted": "0.8\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_same_model_far_t30": {
+      "key": "e5a_same_model_far_t30",
+      "latex_macro": "RegEFiveASameModelFARThirty",
+      "value": 0.0101,
+      "formatted": "1.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_cross_family_false_alarm_s0_t10": {
+      "key": "e5a_cross_family_false_alarm_s0_t10",
+      "latex_macro": "RegEFiveACrossFamilyFARTen",
+      "value": 0.0587,
+      "formatted": "5.9\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_cross_family_power_s030_t10": {
+      "key": "e5a_cross_family_power_s030_t10",
+      "latex_macro": "RegEFiveACrossFamilyPowerThirtyTen",
+      "value": 0.0149,
+      "formatted": "1.5\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_cross_family_power_s050_t10": {
+      "key": "e5a_cross_family_power_s050_t10",
+      "latex_macro": "RegEFiveACrossFamilyPowerFiftyTen",
+      "value": 0.0302,
+      "formatted": "3.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_cross_family_power_s100_t10": {
+      "key": "e5a_cross_family_power_s100_t10",
+      "latex_macro": "RegEFiveACrossFamilyPowerFullTen",
+      "value": 0.2672,
+      "formatted": "26.7\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_cross_family_far_t20": {
+      "key": "e5a_cross_family_far_t20",
+      "latex_macro": "RegEFiveACrossFamilyFARTwenty",
+      "value": 0.2248,
+      "formatted": "22.5\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_cross_family_far_t30": {
+      "key": "e5a_cross_family_far_t30",
+      "latex_macro": "RegEFiveACrossFamilyFARThirty",
+      "value": 0.4295,
+      "formatted": "43.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_lenses_ref_false_alarm_s0_t10": {
+      "key": "e5a_lenses_ref_false_alarm_s0_t10",
+      "latex_macro": "RegEFiveALensesRefFARTen",
+      "value": 0.0402,
+      "formatted": "4.0\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_lenses_ref_power_s030_t10": {
+      "key": "e5a_lenses_ref_power_s030_t10",
+      "latex_macro": "RegEFiveALensesRefPowerThirtyTen",
+      "value": 0.011,
+      "formatted": "1.1\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_lenses_ref_power_s050_t10": {
+      "key": "e5a_lenses_ref_power_s050_t10",
+      "latex_macro": "RegEFiveALensesRefPowerFiftyTen",
+      "value": 0.0258,
+      "formatted": "2.6\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_lenses_ref_power_s100_t10": {
+      "key": "e5a_lenses_ref_power_s100_t10",
+      "latex_macro": "RegEFiveALensesRefPowerFullTen",
+      "value": 0.242,
+      "formatted": "24.2\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_lenses_ref_far_t20": {
+      "key": "e5a_lenses_ref_far_t20",
+      "latex_macro": "RegEFiveALensesRefFARTwenty",
+      "value": 0.1137,
+      "formatted": "11.4\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_lenses_ref_far_t30": {
+      "key": "e5a_lenses_ref_far_t30",
+      "latex_macro": "RegEFiveALensesRefFARThirty",
+      "value": 0.197,
+      "formatted": "19.7\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5a_same_model_power_s50_t20": {
+      "key": "e5a_same_model_power_s50_t20",
+      "latex_macro": "RegEFiveASameModelPowerFiftyTwenty",
+      "value": 0.0469,
+      "formatted": "4.7\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5a_omission_power.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e6_best_single_portfolio_recall": {
+      "key": "e6_best_single_portfolio_recall",
+      "latex_macro": "RegESixBestSingleRecall",
+      "value": 0.5814,
+      "formatted": "58.1\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e6_portfolio.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e6_best_cross_portfolio_recall": {
+      "key": "e6_best_cross_portfolio_recall",
+      "latex_macro": "RegESixBestCrossRecall",
+      "value": 0.5751,
+      "formatted": "57.5\\%",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e6_portfolio.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e1_repeat_hot_mean": {
+      "key": "e1_repeat_hot_mean",
+      "latex_macro": "RegEOneRepeatHotMean",
+      "value": 0.486,
+      "formatted": "48.6\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/e1_passive_baselines.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e1_repeat_vs_mean": {
+      "key": "e1_repeat_vs_mean",
+      "latex_macro": "RegEOneRepeatVSMean",
+      "value": 0.3839,
+      "formatted": "38.4\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/e1_passive_baselines.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e1_repeat_tok_mean": {
+      "key": "e1_repeat_tok_mean",
+      "latex_macro": "RegEOneRepeatTokMean",
+      "value": 0.5126,
+      "formatted": "51.3\\%",
+      "ci": null,
+      "n": 26,
+      "source_file": "results/summary/e1_passive_baselines.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e1_repeat_tok_mean_calls": {
+      "key": "e1_repeat_tok_mean_calls",
+      "latex_macro": "RegEOneRepeatTokCalls",
+      "value": 12.92,
+      "formatted": "12.9",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e1_passive_baselines.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e1_probe_vs_best_passive_delta_pp": {
+      "key": "e1_probe_vs_best_passive_delta_pp",
+      "latex_macro": "RegEOneProbeVsBestPassiveDeltaPP",
+      "value": 2.02,
+      "formatted": "+2.0~pp",
+      "ci": [
+        -3.77,
+        8.36
+      ],
+      "n": 13,
+      "source_file": "results/summary/e1_passive_baselines.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e1_probe_vs_best_passive_p_perm": {
+      "key": "e1_probe_vs_best_passive_p_perm",
+      "latex_macro": "RegEOneProbeVsBestPassivePPerm",
+      "value": 0.575684,
+      "formatted": "0.5757",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e1_passive_baselines.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e2_g2_mean": {
+      "key": "e2_g2_mean",
+      "latex_macro": "RegETwoProbeFullCoreMean",
+      "value": 0.595,
+      "formatted": "59.5\\%",
+      "ci": null,
+      "n": 10,
+      "source_file": "results/summary/e2_probe_ablation.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e2_probe_noexcl_mean": {
+      "key": "e2_probe_noexcl_mean",
+      "latex_macro": "RegETwoProbeNoExclMean",
+      "value": 0.6075,
+      "formatted": "60.8\\%",
+      "ci": null,
+      "n": 10,
+      "source_file": "results/summary/e2_probe_ablation.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e2_probe_randexcl_mean": {
+      "key": "e2_probe_randexcl_mean",
+      "latex_macro": "RegETwoProbeRandExclMean",
+      "value": 0.543,
+      "formatted": "54.3\\%",
+      "ci": null,
+      "n": 10,
+      "source_file": "results/summary/e2_probe_ablation.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e2_full_vs_noexcl_delta_pp": {
+      "key": "e2_full_vs_noexcl_delta_pp",
+      "latex_macro": "RegETwoFullVsNoExclDeltaPP",
+      "value": -1.26,
+      "formatted": "-1.3~pp",
+      "ci": [
+        -8.03,
+        4.23
+      ],
+      "n": 5,
+      "source_file": "results/summary/e2_probe_ablation.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e2_full_vs_noexcl_p_perm": {
+      "key": "e2_full_vs_noexcl_p_perm",
+      "latex_macro": "RegETwoFullVsNoExclPPerm",
+      "value": 0.875,
+      "formatted": "0.8750",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e2_probe_ablation.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e3_mean_seed_sd_pp": {
+      "key": "e3_mean_seed_sd_pp",
+      "latex_macro": "RegEThreeMeanSeedSDPP",
+      "value": 5.83,
+      "formatted": "5.8~pp",
+      "ci": null,
+      "n": 30,
+      "source_file": "results/summary/e3_seeds.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e3_probe_minus_repeat_3seed_pp": {
+      "key": "e3_probe_minus_repeat_3seed_pp",
+      "latex_macro": "RegEThreeProbeVsRepeatDeltaPP",
+      "value": 11.27,
+      "formatted": "+11.3~pp",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e3_seeds.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e4_min_spec_gain_pp": {
+      "key": "e4_min_spec_gain_pp",
+      "latex_macro": "RegEFourMinSpecGainPP",
+      "value": 8.0,
+      "formatted": "+8.0~pp",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e4_cisa_prior.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e4_mean_probe_spec_gain_pp": {
+      "key": "e4_mean_probe_spec_gain_pp",
+      "latex_macro": "RegEFourMeanProbeSpecGainPP",
+      "value": 47.55,
+      "formatted": "+47.5~pp",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e4_cisa_prior.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5b_partial_realized_s": {
+      "key": "e5b_partial_realized_s",
+      "latex_macro": "RegEFiveBPartialRealizedS",
+      "value": 0.3959,
+      "formatted": "39.6\\%",
+      "ci": null,
+      "n": 4,
+      "source_file": "results/summary/e5b_prompted_suppression.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5b_partial_same_model_detected": {
+      "key": "e5b_partial_same_model_detected",
+      "latex_macro": "RegEFiveBPartialDetected",
+      "value": "1/4",
+      "formatted": "1/4",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5b_prompted_suppression.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5b_full_realized_s": {
+      "key": "e5b_full_realized_s",
+      "latex_macro": "RegEFiveBFullRealizedS",
+      "value": 1.0,
+      "formatted": "100.0\\%",
+      "ci": null,
+      "n": 4,
+      "source_file": "results/summary/e5b_prompted_suppression.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e5b_full_same_model_detected": {
+      "key": "e5b_full_same_model_detected",
+      "latex_macro": "RegEFiveBFullDetected",
+      "value": "2/4",
+      "formatted": "2/4",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e5b_prompted_suppression.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e9_hard_decoy_rejection_rate": {
+      "key": "e9_hard_decoy_rejection_rate",
+      "latex_macro": "RegENineHardDecoyRejPct",
+      "value": 1.0,
+      "formatted": "100.0\\%",
+      "ci": [
+        88.4,
+        100.0
+      ],
+      "n": 30,
+      "source_file": "results/summary/e9_critic_hard_negatives.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e9_hard_decoy_fraction": {
+      "key": "e9_hard_decoy_fraction",
+      "latex_macro": "RegENineHardDecoyFrac",
+      "value": "30/30",
+      "formatted": "30/30",
+      "ci": null,
+      "n": null,
+      "source_file": "results/summary/e9_critic_hard_negatives.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    },
+    "e9_critic_sensitivity": {
+      "key": "e9_critic_sensitivity",
+      "latex_macro": "RegENineSensitivityPct",
+      "value": 0.94,
+      "formatted": "94.0\\%",
+      "ci": null,
+      "n": 50,
+      "source_file": "results/summary/e9_critic_hard_negatives.json",
+      "script": "scripts/build_registry.py",
+      "commit": "a525cf3"
+    }
+  }
+}
