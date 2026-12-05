@@ -244,6 +244,35 @@
           "p_wilcoxon_two_sided": 1.0
         }
       }
+    },
+    "lenses_vs_probe_core5": {
+      "n_clusters": 5.0,
+      "mean": -0.06529464423522148,
+      "sd": 0.06756581441488531,
+      "ci_low": -0.12676832844574784,
+      "ci_high": -0.02020373514431234,
+      "p_perm_two_sided": 0.125,
+      "p_wilcoxon_two_sided": 0.125,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 5.0,
+          "mean": -0.06952122241086586,
+          "sd": 0.06255816171844714,
+          "ci_low": -0.12061799660441427,
+          "ci_high": -0.023429541595925273,
+          "p_perm_two_sided": 0.125,
+          "p_wilcoxon_two_sided": 0.125
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 5.0,
+          "mean": -0.06106806605957711,
+          "sd": 0.10001617023580413,
+          "ci_low": -0.13578947368421054,
+          "ci_high": 0.012903225806451613,
+          "p_perm_two_sided": 0.25,
+          "p_wilcoxon_two_sided": 0.25
+        }
+      }
     }
   },
   "cell_level_probe_full_vs_noexcl": {

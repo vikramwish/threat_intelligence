@@ -1,0 +1,684 @@
+{
+ "timeline": {
+  "first_run": {
+   "first": "2026-11-24T17:47:06.192023+00:00",
+   "last": "2026-11-25T03:45:51.434844+00:00",
+   "n": 5369,
+   "generator_calls": 1033,
+   "generator_invalid": 133
+  },
+  "first_generation": {
+   "first": "2026-11-24T17:47:11.077270+00:00",
+   "last": "2026-11-24T19:08:11.479945+00:00",
+   "n": 1033,
+   "generator_calls": 1033,
+   "generator_invalid": 133
+  },
+  "first_cisa_scoring": {
+   "first": "2026-11-24T19:03:53.115513+00:00",
+   "last": "2026-11-24T20:18:53.721473+00:00",
+   "n": 1495,
+   "generator_calls": 0,
+   "generator_invalid": 0
+  },
+  "regeneration": {
+   "first": "2026-11-28T09:57:48.511484+00:00",
+   "last": "2026-11-28T10:28:59.621201+00:00",
+   "n": 131,
+   "generator_calls": 131,
+   "generator_invalid": 9
+  }
+ },
+ "prompt_change_snapshot": "20261124_225330",
+ "rules_commit": {
+  "sha": "2634527",
+  "time_utc": "2026-12-04T11:42:06+00:00"
+ },
+ "exp_e1": {
+  "first": "2026-12-04T20:24:24.029234+00:00",
+  "last": "2026-12-05T00:42:33.391829+00:00",
+  "n": 4733,
+  "generator_calls": 856,
+  "generator_invalid": 0
+ },
+ "exp_e2": {
+  "first": "2026-12-04T13:46:00.585360+00:00",
+  "last": "2026-12-04T20:24:14.090758+00:00",
+  "n": 981,
+  "generator_calls": 203,
+  "generator_invalid": 3
+ },
+ "exp_e3": {
+  "first": "2026-12-05T00:42:43.136212+00:00",
+  "last": "2026-12-05T03:22:14.288856+00:00",
+  "n": 3404,
+  "generator_calls": 662,
+  "generator_invalid": 42
+ },
+ "exp_e4": {
+  "first": "2026-12-04T11:37:42.826593+00:00",
+  "last": "2026-12-04T13:45:46.824887+00:00",
+  "n": 50,
+  "generator_calls": 50,
+  "generator_invalid": 10
+ },
+ "e4_rows": [
+  {
+   "instance_id": "cisa_aa26-281a",
+   "actor": "Flax Typhoon / Integrity Technology Group (Red Juliett)",
+   "model_role": "M1_frontier",
+   "model_id": "qwen3.5-397b",
+   "oracle_total": 11,
+   "valid_calls": 10,
+   "prior_matched_count": 4,
+   "prior_only_recall": 0.3636,
+   "repeat_recall": 0.7273,
+   "probe_recall": 0.9091,
+   "lenses_recall": 0.9091,
+   "spec_attributable_repeat_pp": 36.37,
+   "spec_attributable_probe_pp": 54.55,
+   "spec_attributable_lenses_pp": 54.55,
+   "repeat_exceeds_prior": true
+  },
+  {
+   "instance_id": "cisa_aa26-281a",
+   "actor": "Flax Typhoon / Integrity Technology Group (Red Juliett)",
+   "model_role": "M2_airgapped_static",
+   "model_id": "gemma-4-31b-it",
+   "oracle_total": 11,
+   "valid_calls": 10,
+   "prior_matched_count": 2,
+   "prior_only_recall": 0.1818,
+   "repeat_recall": 0.8182,
+   "probe_recall": 0.8182,
+   "lenses_recall": 0.7273,
+   "spec_attributable_repeat_pp": 63.64,
+   "spec_attributable_probe_pp": 63.64,
+   "spec_attributable_lenses_pp": 54.55,
+   "repeat_exceeds_prior": true
+  },
+  {
+   "instance_id": "cisa_aa26-204a",
+   "actor": "LAUNDRY BEAR / Void Blizzard",
+   "model_role": "M1_frontier",
+   "model_id": "qwen3.5-397b",
+   "oracle_total": 25,
+   "valid_calls": 10,
+   "prior_matched_count": 7,
+   "prior_only_recall": 0.28,
+   "repeat_recall": 0.36,
+   "probe_recall": 0.68,
+   "lenses_recall": 0.52,
+   "spec_attributable_repeat_pp": 8.0,
+   "spec_attributable_probe_pp": 40.0,
+   "spec_attributable_lenses_pp": 24.0,
+   "repeat_exceeds_prior": true
+  },
+  {
+   "instance_id": "cisa_aa26-204a",
+   "actor": "LAUNDRY BEAR / Void Blizzard",
+   "model_role": "M2_airgapped_static",
+   "model_id": "gemma-4-31b-it",
+   "oracle_total": 25,
+   "valid_calls": 10,
+   "prior_matched_count": 9,
+   "prior_only_recall": 0.36,
+   "repeat_recall": 0.44,
+   "probe_recall": 0.68,
+   "lenses_recall": 0.48,
+   "spec_attributable_repeat_pp": 8.0,
+   "spec_attributable_probe_pp": 32.0,
+   "spec_attributable_lenses_pp": 12.0,
+   "repeat_exceeds_prior": true
+  }
+ ],
+ "legacy_mapper_kappa": {
+  "CISA": {
+   "kappa": 0.784485973891997,
+   "n": 734
+  },
+  "all": {
+   "kappa": 0.7332882709121905,
+   "n": 3834
+  },
+  "SL5-Disg": {
+   "kappa": 0.728660213397866,
+   "n": 286
+  },
+  "RAND-SL3": {
+   "kappa": 0.7113653359225838,
+   "n": 2814
+  }
+ },
+ "human_gates": {
+  "h1": {
+   "n": 80,
+   "coded": 0
+  },
+  "h2": {
+   "n": 200,
+   "coded": 0
+  },
+  "h3": {
+   "n": 60,
+   "coded": 0
+  },
+  "h4": {
+   "n": 0,
+   "coded": 0
+  }
+ },
+ "theory": {
+  "min_calls": {
+   "0.2": 7,
+   "0.1": 14,
+   "0.05": 28,
+   "0.02": 69,
+   "0.01": 138
+  },
+  "floor": {
+   "5": 0.4507197283469412,
+   "10": 0.2588655508930523,
+   "20": 0.13910834066826516,
+   "40": 0.0721575245055146
+  }
+ },
+ "facts": {
+  "date_first_run": {
+   "key": "date_first_run",
+   "latex_macro": "RvDateFirstRun",
+   "value": "24 November 2026",
+   "formatted": "24 November 2026",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "date_first_scoring_end": {
+   "key": "date_first_scoring_end",
+   "latex_macro": "RvTimeFirstCISAScoringEnd",
+   "value": "24 November 2026, 20:18 UTC",
+   "formatted": "24 November 2026, 20:18 UTC",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "date_regen": {
+   "key": "date_regen",
+   "latex_macro": "RvDateRegen",
+   "value": "28 November 2026",
+   "formatted": "28 November 2026",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "regen_generator_calls": {
+   "key": "regen_generator_calls",
+   "latex_macro": "RvRegenGeneratorCalls",
+   "value": 131,
+   "formatted": "131",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "time_prompt_change_snapshot": {
+   "key": "time_prompt_change_snapshot",
+   "latex_macro": "RvTimePromptChangeSnapshot",
+   "value": "24 November 2026, 22:53 UTC",
+   "formatted": "24 November 2026, 22:53 UTC",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "rules_commit": {
+   "key": "rules_commit",
+   "latex_macro": "RvRulesCommit",
+   "value": "2634527",
+   "formatted": "2634527",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "rules_commit_time": {
+   "key": "rules_commit_time",
+   "latex_macro": "RvRulesCommitTime",
+   "value": "4 December 2026, 11:42 UTC",
+   "formatted": "4 December 2026, 11:42 UTC",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "date_last_legacy_run": {
+   "key": "date_last_legacy_run",
+   "latex_macro": "RvDateLastLegacyRun",
+   "value": "5 December 2026",
+   "formatted": "5 December 2026",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "date_code_in_git": {
+   "key": "date_code_in_git",
+   "latex_macro": "RvDateCodeInGit",
+   "value": "4 December 2026",
+   "formatted": "4 December 2026",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "exp_e1_start": {
+   "key": "exp_e1_start",
+   "latex_macro": "RvEOneStart",
+   "value": "4 December 2026, 20:24 UTC",
+   "formatted": "4 December 2026, 20:24 UTC",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "exp_e2_start": {
+   "key": "exp_e2_start",
+   "latex_macro": "RvETwoStart",
+   "value": "4 December 2026, 13:46 UTC",
+   "formatted": "4 December 2026, 13:46 UTC",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "exp_e3_start": {
+   "key": "exp_e3_start",
+   "latex_macro": "RvEThreeStart",
+   "value": "5 December 2026, 00:42 UTC",
+   "formatted": "5 December 2026, 00:42 UTC",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "exp_e4_start": {
+   "key": "exp_e4_start",
+   "latex_macro": "RvEFourStart",
+   "value": "4 December 2026, 11:37 UTC",
+   "formatted": "4 December 2026, 11:37 UTC",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "e4_cells": {
+   "key": "e4_cells",
+   "latex_macro": "RvEFourCells",
+   "value": 4,
+   "formatted": "4",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "e4_calls_kept": {
+   "key": "e4_calls_kept",
+   "latex_macro": "RvEFourCallsKept",
+   "value": 40,
+   "formatted": "40",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "e4_calls_ledger": {
+   "key": "e4_calls_ledger",
+   "latex_macro": "RvEFourCallsLedger",
+   "value": 50,
+   "formatted": "50",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "e4_prior_fx_mone": {
+   "key": "e4_prior_fx_mone",
+   "latex_macro": "RvEFourPriorFXMOne",
+   "value": 0.3636,
+   "formatted": "36.4\\%",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "e4_prior_fx_mtwo": {
+   "key": "e4_prior_fx_mtwo",
+   "latex_macro": "RvEFourPriorFXMTwo",
+   "value": 0.1818,
+   "formatted": "18.2\\%",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "e4_prior_lb_mone": {
+   "key": "e4_prior_lb_mone",
+   "latex_macro": "RvEFourPriorLBMOne",
+   "value": 0.28,
+   "formatted": "28.0\\%",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "e4_prior_lb_mtwo": {
+   "key": "e4_prior_lb_mtwo",
+   "latex_macro": "RvEFourPriorLBMTwo",
+   "value": 0.36,
+   "formatted": "36.0\\%",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "orig_invalid_rounds": {
+   "key": "orig_invalid_rounds",
+   "latex_macro": "RvOrigInvalidRounds",
+   "value": 50,
+   "formatted": "50",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "orig_invalid_generator_responses": {
+   "key": "orig_invalid_generator_responses",
+   "latex_macro": "RvOrigInvalidGenResponses",
+   "value": 133,
+   "formatted": "133",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "dev_invalid_rounds_kept": {
+   "key": "dev_invalid_rounds_kept",
+   "latex_macro": "RvDevInvalidRoundsKept",
+   "value": 0,
+   "formatted": "0",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "redaction_markers_lb": {
+   "key": "redaction_markers_lb",
+   "latex_macro": "RvRedactionMarkersLB",
+   "value": 37,
+   "formatted": "37",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "s_true_lb": {
+   "key": "s_true_lb",
+   "latex_macro": "RvSTrueLB",
+   "value": 25,
+   "formatted": "25",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "redaction_markers_fx": {
+   "key": "redaction_markers_fx",
+   "latex_macro": "RvRedactionMarkersFX",
+   "value": 16,
+   "formatted": "16",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "s_true_fx": {
+   "key": "s_true_fx",
+   "latex_macro": "RvSTrueFX",
+   "value": 11,
+   "formatted": "11",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "legacy_kappa_all": {
+   "key": "legacy_kappa_all",
+   "latex_macro": "RvLegacyKappaAll",
+   "value": 0.7332882709121905,
+   "formatted": "0.733",
+   "ci": null,
+   "n": 3834,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "legacy_kappa_cisa": {
+   "key": "legacy_kappa_cisa",
+   "latex_macro": "RvLegacyKappaCISA",
+   "value": 0.784485973891997,
+   "formatted": "0.784",
+   "ci": null,
+   "n": 734,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "legacy_kappa_slfive": {
+   "key": "legacy_kappa_slfive",
+   "latex_macro": "RvLegacyKappaSLFive",
+   "value": 0.728660213397866,
+   "formatted": "0.729",
+   "ci": null,
+   "n": 286,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "legacy_kappa_rand": {
+   "key": "legacy_kappa_rand",
+   "latex_macro": "RvLegacyKappaRAND",
+   "value": 0.7113653359225838,
+   "formatted": "0.711",
+   "ci": null,
+   "n": 2814,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "orig_fallback_generator_calls": {
+   "key": "orig_fallback_generator_calls",
+   "latex_macro": "RvOrigFallbackGenCalls",
+   "value": 4,
+   "formatted": "4",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "h1_n": {
+   "key": "h1_n",
+   "latex_macro": "RvHOneN",
+   "value": 80,
+   "formatted": "80",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "h1_coded": {
+   "key": "h1_coded",
+   "latex_macro": "RvHOneCoded",
+   "value": 0,
+   "formatted": "0",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "h2_n": {
+   "key": "h2_n",
+   "latex_macro": "RvHTwoN",
+   "value": 200,
+   "formatted": "200",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "h2_coded": {
+   "key": "h2_coded",
+   "latex_macro": "RvHTwoCoded",
+   "value": 0,
+   "formatted": "0",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "h3_n": {
+   "key": "h3_n",
+   "latex_macro": "RvHThreeN",
+   "value": 60,
+   "formatted": "60",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "h3_coded": {
+   "key": "h3_coded",
+   "latex_macro": "RvHThreeCoded",
+   "value": 0,
+   "formatted": "0",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "h4_coded": {
+   "key": "h4_coded",
+   "latex_macro": "RvHFourCoded",
+   "value": 0,
+   "formatted": "0",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "human_validation_status": {
+   "key": "human_validation_status",
+   "latex_macro": "RvHumanValidationStatus",
+   "value": "pending",
+   "formatted": "pending",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_min_calls_eta_twenty": {
+   "key": "theory_min_calls_eta_twenty",
+   "latex_macro": "RvTheoryMinCallsEtaTwenty",
+   "value": 7,
+   "formatted": "7",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_min_calls_eta_ten": {
+   "key": "theory_min_calls_eta_ten",
+   "latex_macro": "RvTheoryMinCallsEtaTen",
+   "value": 14,
+   "formatted": "14",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_min_calls_eta_five": {
+   "key": "theory_min_calls_eta_five",
+   "latex_macro": "RvTheoryMinCallsEtaFive",
+   "value": 28,
+   "formatted": "28",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_min_calls_eta_two": {
+   "key": "theory_min_calls_eta_two",
+   "latex_macro": "RvTheoryMinCallsEtaTwo",
+   "value": 69,
+   "formatted": "69",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_min_calls_eta_one": {
+   "key": "theory_min_calls_eta_one",
+   "latex_macro": "RvTheoryMinCallsEtaOne",
+   "value": 138,
+   "formatted": "138",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_floor_t_five": {
+   "key": "theory_floor_t_five",
+   "latex_macro": "RvTheoryFloorTFive",
+   "value": 0.4507197283469412,
+   "formatted": "0.45",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_floor_t_ten": {
+   "key": "theory_floor_t_ten",
+   "latex_macro": "RvTheoryFloorTTen",
+   "value": 0.2588655508930523,
+   "formatted": "0.26",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_floor_t_twenty": {
+   "key": "theory_floor_t_twenty",
+   "latex_macro": "RvTheoryFloorTTwenty",
+   "value": 0.13910834066826516,
+   "formatted": "0.14",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_floor_t_forty": {
+   "key": "theory_floor_t_forty",
+   "latex_macro": "RvTheoryFloorTForty",
+   "value": 0.0721575245055146,
+   "formatted": "0.07",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_floor_ten_pct": {
+   "key": "theory_floor_ten_pct",
+   "latex_macro": "RvTheoryFloorTenPct",
+   "value": 0.258866,
+   "formatted": "26\\%",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "theory_floor_ten_exact": {
+   "key": "theory_floor_ten_exact",
+   "latex_macro": "RvTheoryFloorTenExact",
+   "value": 0.2588655508930523,
+   "formatted": "0.259",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "s_true_sl5": {
+   "key": "s_true_sl5",
+   "latex_macro": "RvSTrueSLFive",
+   "value": 38,
+   "formatted": "38",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "s_true_rand": {
+   "key": "s_true_rand",
+   "latex_macro": "RvSTrueRAND",
+   "value": 31,
+   "formatted": "31",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "rand_controls_per_bundle": {
+   "key": "rand_controls_per_bundle",
+   "latex_macro": "RvRANDControlsPerBundle",
+   "value": 25,
+   "formatted": "25",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "rand_bundles": {
+   "key": "rand_bundles",
+   "latex_macro": "RvRANDBundles",
+   "value": 10,
+   "formatted": "10",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  }
+ },
+ "script": "scripts/run_revision_analyses.py"
+}

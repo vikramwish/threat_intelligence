@@ -281,6 +281,64 @@
         }
       }
     },
+    "lenses_vs_repeat_tok": {
+      "n_clusters": 13.0,
+      "mean": 0.006295249741769277,
+      "sd": 0.06211612294647184,
+      "ci_low": -0.025039476652379846,
+      "ci_high": 0.03855568285704105,
+      "p_perm_two_sided": 0.729248046875,
+      "p_wilcoxon_two_sided": 0.7421875,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 13.0,
+          "mean": -0.018377242451945348,
+          "sd": 0.08784529376663491,
+          "ci_low": -0.06294314768423429,
+          "ci_high": 0.027761792536834976,
+          "p_perm_two_sided": 0.43359375,
+          "p_wilcoxon_two_sided": 0.375
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 13.0,
+          "mean": 0.030967741935483874,
+          "sd": 0.0672599339623125,
+          "ci_low": -9.9255583126546e-05,
+          "ci_high": 0.06818858560794046,
+          "p_perm_two_sided": 0.16796875,
+          "p_wilcoxon_two_sided": 0.19921875
+        }
+      }
+    },
+    "lenses_vs_probe": {
+      "n_clusters": 13.0,
+      "mean": -0.013947071604117452,
+      "sd": 0.07893555561672713,
+      "ci_low": -0.05744199603452576,
+      "ci_high": 0.024024362734040128,
+      "p_perm_two_sided": 0.54052734375,
+      "p_wilcoxon_two_sided": 0.90869140625,
+      "by_model": {
+        "M1_frontier": {
+          "n_clusters": 13.0,
+          "mean": -0.05403421705628838,
+          "sd": 0.0594746210420145,
+          "ci_low": -0.08629626485568764,
+          "ci_high": -0.02435679770144966,
+          "p_perm_two_sided": 0.0078125,
+          "p_wilcoxon_two_sided": 0.005859375
+        },
+        "M2_airgapped_static": {
+          "n_clusters": 13.0,
+          "mean": 0.026140073848053468,
+          "sd": 0.11699025443799921,
+          "ci_low": -0.03693527609911314,
+          "ci_high": 0.08432325738777348,
+          "p_perm_two_sided": 0.4423828125,
+          "p_wilcoxon_two_sided": 0.529296875
+        }
+      }
+    },
     "repeat_hot_vs_repeat": {
       "n_clusters": 13.0,
       "mean": 0.020643499115485537,

@@ -33,6 +33,32 @@
   },
   "probe_minus_repeat_3seed_pp": 11.27,
   "lenses_minus_repeat_3seed_pp": 4.37,
+  "mean_diff_se": {
+    "probe_vs_repeat": {
+      "mean_diff_pp": 11.28,
+      "n_cells": 10,
+      "cell_se_pp": 2.94,
+      "n_instances": 5,
+      "instance_se_pp": 4.08,
+      "within_seed_se_pp": 1.74
+    },
+    "lenses_vs_repeat": {
+      "mean_diff_pp": 4.37,
+      "n_cells": 10,
+      "cell_se_pp": 2.18,
+      "n_instances": 5,
+      "instance_se_pp": 2.31,
+      "within_seed_se_pp": 1.55
+    },
+    "lenses_vs_probe": {
+      "mean_diff_pp": -6.91,
+      "n_cells": 10,
+      "cell_se_pp": 3.07,
+      "n_instances": 5,
+      "instance_se_pp": 3.83,
+      "within_seed_se_pp": 1.82
+    }
+  },
   "decision_rule": {
     "two_seed_sd_pp": 11.66,
     "probe_gain_exceeds_2sd": false,

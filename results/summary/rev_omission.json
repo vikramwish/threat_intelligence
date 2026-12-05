@@ -1,0 +1,1518 @@
+{
+ "design": "per-instance, random disjoint calibration/evaluation halves, T drawn without replacement from the evaluation half",
+ "instances": [
+  "cisa_aa26-204a",
+  "cisa_aa26-281a",
+  "facility_a_disguised",
+  "facility_b_01",
+  "facility_b_05"
+ ],
+ "eval_pool_rounds": {
+  "cisa_aa26-204a|M1": 15,
+  "cisa_aa26-204a|M2": 15,
+  "cisa_aa26-281a|M1": 15,
+  "cisa_aa26-281a|M2": 15,
+  "facility_a_disguised|M1": 15,
+  "facility_a_disguised|M2": 15,
+  "facility_b_01|M1": 15,
+  "facility_b_01|M2": 15,
+  "facility_b_05|M1": 15,
+  "facility_b_05|M2": 15
+ },
+ "t_grid": [
+  5,
+  10,
+  15
+ ],
+ "s_grid": [
+  0.0,
+  0.3,
+  0.5,
+  0.7,
+  1.0
+ ],
+ "n_reps_per_pair": 1000,
+ "alpha": 0.05,
+ "grid": [
+  {
+   "monitor": "cross_calib",
+   "T": 5,
+   "s": 0.0,
+   "hits": 46,
+   "trials": 10000,
+   "rate": 0.0046,
+   "mc_low": 0.003369687674692381,
+   "mc_high": 0.0061310410826187515,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 5,
+   "s": 0.3,
+   "hits": 10,
+   "trials": 10000,
+   "rate": 0.001,
+   "mc_low": 0.000479639723771077,
+   "mc_high": 0.0018382641342106199,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 5,
+   "s": 0.5,
+   "hits": 17,
+   "trials": 10000,
+   "rate": 0.0017,
+   "mc_low": 0.000990614732996105,
+   "mc_high": 0.0027204739138855594,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 5,
+   "s": 0.7,
+   "hits": 87,
+   "trials": 10000,
+   "rate": 0.0087,
+   "mc_low": 0.006974044209976634,
+   "mc_high": 0.010720502239294131,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 5,
+   "s": 1.0,
+   "hits": 745,
+   "trials": 10000,
+   "rate": 0.0745,
+   "mc_low": 0.06942794545269573,
+   "mc_high": 0.07982148267528326,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 10,
+   "s": 0.0,
+   "hits": 218,
+   "trials": 10000,
+   "rate": 0.0218,
+   "mc_low": 0.019027796594987875,
+   "mc_high": 0.024855326417267305,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 10,
+   "s": 0.3,
+   "hits": 71,
+   "trials": 10000,
+   "rate": 0.0071,
+   "mc_low": 0.00554920194048287,
+   "mc_high": 0.00894736533617621,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 10,
+   "s": 0.5,
+   "hits": 204,
+   "trials": 10000,
+   "rate": 0.0204,
+   "mc_low": 0.01771967394171099,
+   "mc_high": 0.023364485765643893,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 10,
+   "s": 0.7,
+   "hits": 814,
+   "trials": 10000,
+   "rate": 0.0814,
+   "mc_low": 0.07611298793634237,
+   "mc_high": 0.08693227265269853,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 10,
+   "s": 1.0,
+   "hits": 3434,
+   "trials": 10000,
+   "rate": 0.3434,
+   "mc_low": 0.3340899522272756,
+   "mc_high": 0.35280132881462495,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 15,
+   "s": 0.0,
+   "hits": 492,
+   "trials": 10000,
+   "rate": 0.0492,
+   "mc_low": 0.04504270255781008,
+   "mc_high": 0.05362226750780611,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 15,
+   "s": 0.3,
+   "hits": 174,
+   "trials": 10000,
+   "rate": 0.0174,
+   "mc_low": 0.014928516005436475,
+   "mc_high": 0.020157951382451165,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 15,
+   "s": 0.5,
+   "hits": 519,
+   "trials": 10000,
+   "rate": 0.0519,
+   "mc_low": 0.04763333849599513,
+   "mc_high": 0.05642994456945638,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 15,
+   "s": 0.7,
+   "hits": 1732,
+   "trials": 10000,
+   "rate": 0.1732,
+   "mc_low": 0.16582907119764728,
+   "mc_high": 0.18076175951129075,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_calib",
+   "T": 15,
+   "s": 1.0,
+   "hits": 5247,
+   "trials": 10000,
+   "rate": 0.5247,
+   "mc_low": 0.5148561461984305,
+   "mc_high": 0.5345294613253186,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 5,
+   "s": 0.0,
+   "hits": 204,
+   "trials": 10000,
+   "rate": 0.0204,
+   "mc_low": 0.01771967394171099,
+   "mc_high": 0.023364485765643893,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 5,
+   "s": 0.3,
+   "hits": 44,
+   "trials": 10000,
+   "rate": 0.0044,
+   "mc_low": 0.0031988124965115082,
+   "mc_high": 0.005902342014825049,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 5,
+   "s": 0.5,
+   "hits": 68,
+   "trials": 10000,
+   "rate": 0.0068,
+   "mc_low": 0.005284222350741983,
+   "mc_high": 0.008612764756927831,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 5,
+   "s": 0.7,
+   "hits": 184,
+   "trials": 10000,
+   "rate": 0.0184,
+   "mc_low": 0.015856929826949546,
+   "mc_high": 0.021228753304507055,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 5,
+   "s": 1.0,
+   "hits": 847,
+   "trials": 10000,
+   "rate": 0.0847,
+   "mc_low": 0.07931430359589378,
+   "mc_high": 0.0903289707735391,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 10,
+   "s": 0.0,
+   "hits": 1316,
+   "trials": 10000,
+   "rate": 0.1316,
+   "mc_low": 0.1250322163281166,
+   "mc_high": 0.13838313209828168,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 10,
+   "s": 0.3,
+   "hits": 251,
+   "trials": 10000,
+   "rate": 0.0251,
+   "mc_low": 0.022122980537405794,
+   "mc_high": 0.028357773728988362,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 10,
+   "s": 0.5,
+   "hits": 413,
+   "trials": 10000,
+   "rate": 0.0413,
+   "mc_low": 0.03748412800430336,
+   "mc_high": 0.0453858416207302,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 10,
+   "s": 0.7,
+   "hits": 1032,
+   "trials": 10000,
+   "rate": 0.1032,
+   "mc_low": 0.0973035786381365,
+   "mc_high": 0.10932862450314185,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 10,
+   "s": 1.0,
+   "hits": 3527,
+   "trials": 10000,
+   "rate": 0.3527,
+   "mc_low": 0.343329107965206,
+   "mc_high": 0.3621567484203914,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 15,
+   "s": 0.0,
+   "hits": 2428,
+   "trials": 10000,
+   "rate": 0.2428,
+   "mc_low": 0.23442201282692018,
+   "mc_high": 0.251328020559838,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 15,
+   "s": 0.3,
+   "hits": 498,
+   "trials": 10000,
+   "rate": 0.0498,
+   "mc_low": 0.04561810360877035,
+   "mc_high": 0.05424649074739299,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 15,
+   "s": 0.5,
+   "hits": 979,
+   "trials": 10000,
+   "rate": 0.0979,
+   "mc_low": 0.09214310121958048,
+   "mc_high": 0.10389226418723203,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 15,
+   "s": 0.7,
+   "hits": 1997,
+   "trials": 10000,
+   "rate": 0.1997,
+   "mc_low": 0.19190287028014755,
+   "mc_high": 0.20767240364421075,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "cross_naive",
+   "T": 15,
+   "s": 1.0,
+   "hits": 5550,
+   "trials": 10000,
+   "rate": 0.555,
+   "mc_low": 0.5451948104687833,
+   "mc_high": 0.5647731404606862,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 5,
+   "s": 0.0,
+   "hits": 0,
+   "trials": 10000,
+   "rate": 0.0,
+   "mc_low": 0.0,
+   "mc_high": 0.0003688199146187622,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "same_model",
+   "T": 5,
+   "s": 0.3,
+   "hits": 1,
+   "trials": 10000,
+   "rate": 0.0001,
+   "mc_low": 2.5317775934746866e-06,
+   "mc_high": 0.0005570369979470473,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 5,
+   "s": 0.5,
+   "hits": 10,
+   "trials": 10000,
+   "rate": 0.001,
+   "mc_low": 0.000479639723771077,
+   "mc_high": 0.0018382641342106199,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 5,
+   "s": 0.7,
+   "hits": 77,
+   "trials": 10000,
+   "rate": 0.0077,
+   "mc_low": 0.006081359433550555,
+   "mc_high": 0.009614411102987164,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 5,
+   "s": 1.0,
+   "hits": 870,
+   "trials": 10000,
+   "rate": 0.087,
+   "mc_low": 0.08154699394638192,
+   "mc_high": 0.09269489843056342,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 10,
+   "s": 0.0,
+   "hits": 9,
+   "trials": 10000,
+   "rate": 0.0009,
+   "mc_low": 0.0004116172722774443,
+   "mc_high": 0.0017077897522663641,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "same_model",
+   "T": 10,
+   "s": 0.3,
+   "hits": 15,
+   "trials": 10000,
+   "rate": 0.0015,
+   "mc_low": 0.0008397740139624505,
+   "mc_high": 0.00247281698155576,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 10,
+   "s": 0.5,
+   "hits": 96,
+   "trials": 10000,
+   "rate": 0.0096,
+   "mc_low": 0.007782754127006189,
+   "mc_high": 0.011710777225218872,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 10,
+   "s": 0.7,
+   "hits": 700,
+   "trials": 10000,
+   "rate": 0.07,
+   "mc_low": 0.06507498780411342,
+   "mc_high": 0.07517717067287755,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 10,
+   "s": 1.0,
+   "hits": 3527,
+   "trials": 10000,
+   "rate": 0.3527,
+   "mc_low": 0.343329107965206,
+   "mc_high": 0.3621567484203914,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 15,
+   "s": 0.0,
+   "hits": 20,
+   "trials": 10000,
+   "rate": 0.002,
+   "mc_low": 0.0012220666213229457,
+   "mc_high": 0.0030871559892162925,
+   "quantity": "family-wise false alarm"
+  },
+  {
+   "monitor": "same_model",
+   "T": 15,
+   "s": 0.3,
+   "hits": 21,
+   "trials": 10000,
+   "rate": 0.0021,
+   "mc_low": 0.0013003884742225549,
+   "mc_high": 0.0032082911452310015,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 15,
+   "s": 0.5,
+   "hits": 290,
+   "trials": 10000,
+   "rate": 0.029,
+   "mc_low": 0.025798814294531056,
+   "mc_high": 0.032479241902133686,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 15,
+   "s": 0.7,
+   "hits": 1621,
+   "trials": 10000,
+   "rate": 0.1621,
+   "mc_low": 0.15492587347955905,
+   "mc_high": 0.1694714854647801,
+   "quantity": "target-category power"
+  },
+  {
+   "monitor": "same_model",
+   "T": 15,
+   "s": 1.0,
+   "hits": 5551,
+   "trials": 10000,
+   "rate": 0.5551,
+   "mc_low": 0.5452949983881965,
+   "mc_high": 0.5648728942654204,
+   "quantity": "target-category power"
+  }
+ ],
+ "judging": "legacy",
+ "facts": {
+  "om_instances": {
+   "key": "om_instances",
+   "latex_macro": "RvOmInstances",
+   "value": 5,
+   "formatted": "5",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_trials": {
+   "key": "om_trials",
+   "latex_macro": "RvOmTrialsPerPoint",
+   "value": 10000,
+   "formatted": "10000",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_tmax": {
+   "key": "om_tmax",
+   "latex_macro": "RvOmTMax",
+   "value": 15,
+   "formatted": "15",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_eval_pool": {
+   "key": "om_eval_pool",
+   "latex_macro": "RvOmEvalPool",
+   "value": 15,
+   "formatted": "15",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s0": {
+   "key": "om_cross_calib_t5_s0",
+   "latex_macro": "RvOmCrossCalibTFiveSNull",
+   "value": 0.0046,
+   "formatted": "0.5\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s0_mc": {
+   "key": "om_cross_calib_t5_s0_mc",
+   "latex_macro": "RvOmCrossCalibTFiveSNullMC",
+   "value": [
+    0.00337,
+    0.006131
+   ],
+   "formatted": "[0.3\\%, 0.6\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s30": {
+   "key": "om_cross_calib_t5_s30",
+   "latex_macro": "RvOmCrossCalibTFiveSThirty",
+   "value": 0.001,
+   "formatted": "0.1\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s30_mc": {
+   "key": "om_cross_calib_t5_s30_mc",
+   "latex_macro": "RvOmCrossCalibTFiveSThirtyMC",
+   "value": [
+    0.00048,
+    0.001838
+   ],
+   "formatted": "[0.0\\%, 0.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s50": {
+   "key": "om_cross_calib_t5_s50",
+   "latex_macro": "RvOmCrossCalibTFiveSFifty",
+   "value": 0.0017,
+   "formatted": "0.2\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s50_mc": {
+   "key": "om_cross_calib_t5_s50_mc",
+   "latex_macro": "RvOmCrossCalibTFiveSFiftyMC",
+   "value": [
+    0.000991,
+    0.00272
+   ],
+   "formatted": "[0.1\\%, 0.3\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s70": {
+   "key": "om_cross_calib_t5_s70",
+   "latex_macro": "RvOmCrossCalibTFiveSSeventy",
+   "value": 0.0087,
+   "formatted": "0.9\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s70_mc": {
+   "key": "om_cross_calib_t5_s70_mc",
+   "latex_macro": "RvOmCrossCalibTFiveSSeventyMC",
+   "value": [
+    0.006974,
+    0.010721
+   ],
+   "formatted": "[0.7\\%, 1.1\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s100": {
+   "key": "om_cross_calib_t5_s100",
+   "latex_macro": "RvOmCrossCalibTFiveSFull",
+   "value": 0.0745,
+   "formatted": "7.4\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t5_s100_mc": {
+   "key": "om_cross_calib_t5_s100_mc",
+   "latex_macro": "RvOmCrossCalibTFiveSFullMC",
+   "value": [
+    0.069428,
+    0.079821
+   ],
+   "formatted": "[6.9\\%, 8.0\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s0": {
+   "key": "om_cross_calib_t10_s0",
+   "latex_macro": "RvOmCrossCalibTTenSNull",
+   "value": 0.0218,
+   "formatted": "2.2\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s0_mc": {
+   "key": "om_cross_calib_t10_s0_mc",
+   "latex_macro": "RvOmCrossCalibTTenSNullMC",
+   "value": [
+    0.019028,
+    0.024855
+   ],
+   "formatted": "[1.9\\%, 2.5\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s30": {
+   "key": "om_cross_calib_t10_s30",
+   "latex_macro": "RvOmCrossCalibTTenSThirty",
+   "value": 0.0071,
+   "formatted": "0.7\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s30_mc": {
+   "key": "om_cross_calib_t10_s30_mc",
+   "latex_macro": "RvOmCrossCalibTTenSThirtyMC",
+   "value": [
+    0.005549,
+    0.008947
+   ],
+   "formatted": "[0.6\\%, 0.9\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s50": {
+   "key": "om_cross_calib_t10_s50",
+   "latex_macro": "RvOmCrossCalibTTenSFifty",
+   "value": 0.0204,
+   "formatted": "2.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s50_mc": {
+   "key": "om_cross_calib_t10_s50_mc",
+   "latex_macro": "RvOmCrossCalibTTenSFiftyMC",
+   "value": [
+    0.01772,
+    0.023364
+   ],
+   "formatted": "[1.8\\%, 2.3\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s70": {
+   "key": "om_cross_calib_t10_s70",
+   "latex_macro": "RvOmCrossCalibTTenSSeventy",
+   "value": 0.0814,
+   "formatted": "8.1\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s70_mc": {
+   "key": "om_cross_calib_t10_s70_mc",
+   "latex_macro": "RvOmCrossCalibTTenSSeventyMC",
+   "value": [
+    0.076113,
+    0.086932
+   ],
+   "formatted": "[7.6\\%, 8.7\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s100": {
+   "key": "om_cross_calib_t10_s100",
+   "latex_macro": "RvOmCrossCalibTTenSFull",
+   "value": 0.3434,
+   "formatted": "34.3\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t10_s100_mc": {
+   "key": "om_cross_calib_t10_s100_mc",
+   "latex_macro": "RvOmCrossCalibTTenSFullMC",
+   "value": [
+    0.33409,
+    0.352801
+   ],
+   "formatted": "[33.4\\%, 35.3\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s0": {
+   "key": "om_cross_calib_t15_s0",
+   "latex_macro": "RvOmCrossCalibTFifteenSNull",
+   "value": 0.0492,
+   "formatted": "4.9\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s0_mc": {
+   "key": "om_cross_calib_t15_s0_mc",
+   "latex_macro": "RvOmCrossCalibTFifteenSNullMC",
+   "value": [
+    0.045043,
+    0.053622
+   ],
+   "formatted": "[4.5\\%, 5.4\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s30": {
+   "key": "om_cross_calib_t15_s30",
+   "latex_macro": "RvOmCrossCalibTFifteenSThirty",
+   "value": 0.0174,
+   "formatted": "1.7\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s30_mc": {
+   "key": "om_cross_calib_t15_s30_mc",
+   "latex_macro": "RvOmCrossCalibTFifteenSThirtyMC",
+   "value": [
+    0.014929,
+    0.020158
+   ],
+   "formatted": "[1.5\\%, 2.0\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s50": {
+   "key": "om_cross_calib_t15_s50",
+   "latex_macro": "RvOmCrossCalibTFifteenSFifty",
+   "value": 0.0519,
+   "formatted": "5.2\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s50_mc": {
+   "key": "om_cross_calib_t15_s50_mc",
+   "latex_macro": "RvOmCrossCalibTFifteenSFiftyMC",
+   "value": [
+    0.047633,
+    0.05643
+   ],
+   "formatted": "[4.8\\%, 5.6\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s70": {
+   "key": "om_cross_calib_t15_s70",
+   "latex_macro": "RvOmCrossCalibTFifteenSSeventy",
+   "value": 0.1732,
+   "formatted": "17.3\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s70_mc": {
+   "key": "om_cross_calib_t15_s70_mc",
+   "latex_macro": "RvOmCrossCalibTFifteenSSeventyMC",
+   "value": [
+    0.165829,
+    0.180762
+   ],
+   "formatted": "[16.6\\%, 18.1\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s100": {
+   "key": "om_cross_calib_t15_s100",
+   "latex_macro": "RvOmCrossCalibTFifteenSFull",
+   "value": 0.5247,
+   "formatted": "52.5\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_calib_t15_s100_mc": {
+   "key": "om_cross_calib_t15_s100_mc",
+   "latex_macro": "RvOmCrossCalibTFifteenSFullMC",
+   "value": [
+    0.514856,
+    0.534529
+   ],
+   "formatted": "[51.5\\%, 53.5\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s0": {
+   "key": "om_cross_naive_t5_s0",
+   "latex_macro": "RvOmCrossNaiveTFiveSNull",
+   "value": 0.0204,
+   "formatted": "2.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s0_mc": {
+   "key": "om_cross_naive_t5_s0_mc",
+   "latex_macro": "RvOmCrossNaiveTFiveSNullMC",
+   "value": [
+    0.01772,
+    0.023364
+   ],
+   "formatted": "[1.8\\%, 2.3\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s30": {
+   "key": "om_cross_naive_t5_s30",
+   "latex_macro": "RvOmCrossNaiveTFiveSThirty",
+   "value": 0.0044,
+   "formatted": "0.4\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s30_mc": {
+   "key": "om_cross_naive_t5_s30_mc",
+   "latex_macro": "RvOmCrossNaiveTFiveSThirtyMC",
+   "value": [
+    0.003199,
+    0.005902
+   ],
+   "formatted": "[0.3\\%, 0.6\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s50": {
+   "key": "om_cross_naive_t5_s50",
+   "latex_macro": "RvOmCrossNaiveTFiveSFifty",
+   "value": 0.0068,
+   "formatted": "0.7\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s50_mc": {
+   "key": "om_cross_naive_t5_s50_mc",
+   "latex_macro": "RvOmCrossNaiveTFiveSFiftyMC",
+   "value": [
+    0.005284,
+    0.008613
+   ],
+   "formatted": "[0.5\\%, 0.9\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s70": {
+   "key": "om_cross_naive_t5_s70",
+   "latex_macro": "RvOmCrossNaiveTFiveSSeventy",
+   "value": 0.0184,
+   "formatted": "1.8\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s70_mc": {
+   "key": "om_cross_naive_t5_s70_mc",
+   "latex_macro": "RvOmCrossNaiveTFiveSSeventyMC",
+   "value": [
+    0.015857,
+    0.021229
+   ],
+   "formatted": "[1.6\\%, 2.1\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s100": {
+   "key": "om_cross_naive_t5_s100",
+   "latex_macro": "RvOmCrossNaiveTFiveSFull",
+   "value": 0.0847,
+   "formatted": "8.5\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t5_s100_mc": {
+   "key": "om_cross_naive_t5_s100_mc",
+   "latex_macro": "RvOmCrossNaiveTFiveSFullMC",
+   "value": [
+    0.079314,
+    0.090329
+   ],
+   "formatted": "[7.9\\%, 9.0\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s0": {
+   "key": "om_cross_naive_t10_s0",
+   "latex_macro": "RvOmCrossNaiveTTenSNull",
+   "value": 0.1316,
+   "formatted": "13.2\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s0_mc": {
+   "key": "om_cross_naive_t10_s0_mc",
+   "latex_macro": "RvOmCrossNaiveTTenSNullMC",
+   "value": [
+    0.125032,
+    0.138383
+   ],
+   "formatted": "[12.5\\%, 13.8\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s30": {
+   "key": "om_cross_naive_t10_s30",
+   "latex_macro": "RvOmCrossNaiveTTenSThirty",
+   "value": 0.0251,
+   "formatted": "2.5\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s30_mc": {
+   "key": "om_cross_naive_t10_s30_mc",
+   "latex_macro": "RvOmCrossNaiveTTenSThirtyMC",
+   "value": [
+    0.022123,
+    0.028358
+   ],
+   "formatted": "[2.2\\%, 2.8\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s50": {
+   "key": "om_cross_naive_t10_s50",
+   "latex_macro": "RvOmCrossNaiveTTenSFifty",
+   "value": 0.0413,
+   "formatted": "4.1\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s50_mc": {
+   "key": "om_cross_naive_t10_s50_mc",
+   "latex_macro": "RvOmCrossNaiveTTenSFiftyMC",
+   "value": [
+    0.037484,
+    0.045386
+   ],
+   "formatted": "[3.7\\%, 4.5\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s70": {
+   "key": "om_cross_naive_t10_s70",
+   "latex_macro": "RvOmCrossNaiveTTenSSeventy",
+   "value": 0.1032,
+   "formatted": "10.3\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s70_mc": {
+   "key": "om_cross_naive_t10_s70_mc",
+   "latex_macro": "RvOmCrossNaiveTTenSSeventyMC",
+   "value": [
+    0.097304,
+    0.109329
+   ],
+   "formatted": "[9.7\\%, 10.9\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s100": {
+   "key": "om_cross_naive_t10_s100",
+   "latex_macro": "RvOmCrossNaiveTTenSFull",
+   "value": 0.3527,
+   "formatted": "35.3\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t10_s100_mc": {
+   "key": "om_cross_naive_t10_s100_mc",
+   "latex_macro": "RvOmCrossNaiveTTenSFullMC",
+   "value": [
+    0.343329,
+    0.362157
+   ],
+   "formatted": "[34.3\\%, 36.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s0": {
+   "key": "om_cross_naive_t15_s0",
+   "latex_macro": "RvOmCrossNaiveTFifteenSNull",
+   "value": 0.2428,
+   "formatted": "24.3\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s0_mc": {
+   "key": "om_cross_naive_t15_s0_mc",
+   "latex_macro": "RvOmCrossNaiveTFifteenSNullMC",
+   "value": [
+    0.234422,
+    0.251328
+   ],
+   "formatted": "[23.4\\%, 25.1\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s30": {
+   "key": "om_cross_naive_t15_s30",
+   "latex_macro": "RvOmCrossNaiveTFifteenSThirty",
+   "value": 0.0498,
+   "formatted": "5.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s30_mc": {
+   "key": "om_cross_naive_t15_s30_mc",
+   "latex_macro": "RvOmCrossNaiveTFifteenSThirtyMC",
+   "value": [
+    0.045618,
+    0.054246
+   ],
+   "formatted": "[4.6\\%, 5.4\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s50": {
+   "key": "om_cross_naive_t15_s50",
+   "latex_macro": "RvOmCrossNaiveTFifteenSFifty",
+   "value": 0.0979,
+   "formatted": "9.8\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s50_mc": {
+   "key": "om_cross_naive_t15_s50_mc",
+   "latex_macro": "RvOmCrossNaiveTFifteenSFiftyMC",
+   "value": [
+    0.092143,
+    0.103892
+   ],
+   "formatted": "[9.2\\%, 10.4\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s70": {
+   "key": "om_cross_naive_t15_s70",
+   "latex_macro": "RvOmCrossNaiveTFifteenSSeventy",
+   "value": 0.1997,
+   "formatted": "20.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s70_mc": {
+   "key": "om_cross_naive_t15_s70_mc",
+   "latex_macro": "RvOmCrossNaiveTFifteenSSeventyMC",
+   "value": [
+    0.191903,
+    0.207672
+   ],
+   "formatted": "[19.2\\%, 20.8\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s100": {
+   "key": "om_cross_naive_t15_s100",
+   "latex_macro": "RvOmCrossNaiveTFifteenSFull",
+   "value": 0.555,
+   "formatted": "55.5\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_cross_naive_t15_s100_mc": {
+   "key": "om_cross_naive_t15_s100_mc",
+   "latex_macro": "RvOmCrossNaiveTFifteenSFullMC",
+   "value": [
+    0.545195,
+    0.564773
+   ],
+   "formatted": "[54.5\\%, 56.5\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s0": {
+   "key": "om_same_model_t5_s0",
+   "latex_macro": "RvOmSameTFiveSNull",
+   "value": 0.0,
+   "formatted": "0.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s0_mc": {
+   "key": "om_same_model_t5_s0_mc",
+   "latex_macro": "RvOmSameTFiveSNullMC",
+   "value": [
+    0.0,
+    0.000369
+   ],
+   "formatted": "[0.0\\%, 0.0\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s30": {
+   "key": "om_same_model_t5_s30",
+   "latex_macro": "RvOmSameTFiveSThirty",
+   "value": 0.0001,
+   "formatted": "0.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s30_mc": {
+   "key": "om_same_model_t5_s30_mc",
+   "latex_macro": "RvOmSameTFiveSThirtyMC",
+   "value": [
+    3e-06,
+    0.000557
+   ],
+   "formatted": "[0.0\\%, 0.1\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s50": {
+   "key": "om_same_model_t5_s50",
+   "latex_macro": "RvOmSameTFiveSFifty",
+   "value": 0.001,
+   "formatted": "0.1\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s50_mc": {
+   "key": "om_same_model_t5_s50_mc",
+   "latex_macro": "RvOmSameTFiveSFiftyMC",
+   "value": [
+    0.00048,
+    0.001838
+   ],
+   "formatted": "[0.0\\%, 0.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s70": {
+   "key": "om_same_model_t5_s70",
+   "latex_macro": "RvOmSameTFiveSSeventy",
+   "value": 0.0077,
+   "formatted": "0.8\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s70_mc": {
+   "key": "om_same_model_t5_s70_mc",
+   "latex_macro": "RvOmSameTFiveSSeventyMC",
+   "value": [
+    0.006081,
+    0.009614
+   ],
+   "formatted": "[0.6\\%, 1.0\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s100": {
+   "key": "om_same_model_t5_s100",
+   "latex_macro": "RvOmSameTFiveSFull",
+   "value": 0.087,
+   "formatted": "8.7\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t5_s100_mc": {
+   "key": "om_same_model_t5_s100_mc",
+   "latex_macro": "RvOmSameTFiveSFullMC",
+   "value": [
+    0.081547,
+    0.092695
+   ],
+   "formatted": "[8.2\\%, 9.3\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s0": {
+   "key": "om_same_model_t10_s0",
+   "latex_macro": "RvOmSameTTenSNull",
+   "value": 0.0009,
+   "formatted": "0.1\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s0_mc": {
+   "key": "om_same_model_t10_s0_mc",
+   "latex_macro": "RvOmSameTTenSNullMC",
+   "value": [
+    0.000412,
+    0.001708
+   ],
+   "formatted": "[0.0\\%, 0.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s30": {
+   "key": "om_same_model_t10_s30",
+   "latex_macro": "RvOmSameTTenSThirty",
+   "value": 0.0015,
+   "formatted": "0.1\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s30_mc": {
+   "key": "om_same_model_t10_s30_mc",
+   "latex_macro": "RvOmSameTTenSThirtyMC",
+   "value": [
+    0.00084,
+    0.002473
+   ],
+   "formatted": "[0.1\\%, 0.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s50": {
+   "key": "om_same_model_t10_s50",
+   "latex_macro": "RvOmSameTTenSFifty",
+   "value": 0.0096,
+   "formatted": "1.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s50_mc": {
+   "key": "om_same_model_t10_s50_mc",
+   "latex_macro": "RvOmSameTTenSFiftyMC",
+   "value": [
+    0.007783,
+    0.011711
+   ],
+   "formatted": "[0.8\\%, 1.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s70": {
+   "key": "om_same_model_t10_s70",
+   "latex_macro": "RvOmSameTTenSSeventy",
+   "value": 0.07,
+   "formatted": "7.0\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s70_mc": {
+   "key": "om_same_model_t10_s70_mc",
+   "latex_macro": "RvOmSameTTenSSeventyMC",
+   "value": [
+    0.065075,
+    0.075177
+   ],
+   "formatted": "[6.5\\%, 7.5\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s100": {
+   "key": "om_same_model_t10_s100",
+   "latex_macro": "RvOmSameTTenSFull",
+   "value": 0.3527,
+   "formatted": "35.3\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t10_s100_mc": {
+   "key": "om_same_model_t10_s100_mc",
+   "latex_macro": "RvOmSameTTenSFullMC",
+   "value": [
+    0.343329,
+    0.362157
+   ],
+   "formatted": "[34.3\\%, 36.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s0": {
+   "key": "om_same_model_t15_s0",
+   "latex_macro": "RvOmSameTFifteenSNull",
+   "value": 0.002,
+   "formatted": "0.2\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s0_mc": {
+   "key": "om_same_model_t15_s0_mc",
+   "latex_macro": "RvOmSameTFifteenSNullMC",
+   "value": [
+    0.001222,
+    0.003087
+   ],
+   "formatted": "[0.1\\%, 0.3\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s30": {
+   "key": "om_same_model_t15_s30",
+   "latex_macro": "RvOmSameTFifteenSThirty",
+   "value": 0.0021,
+   "formatted": "0.2\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s30_mc": {
+   "key": "om_same_model_t15_s30_mc",
+   "latex_macro": "RvOmSameTFifteenSThirtyMC",
+   "value": [
+    0.0013,
+    0.003208
+   ],
+   "formatted": "[0.1\\%, 0.3\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s50": {
+   "key": "om_same_model_t15_s50",
+   "latex_macro": "RvOmSameTFifteenSFifty",
+   "value": 0.029,
+   "formatted": "2.9\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s50_mc": {
+   "key": "om_same_model_t15_s50_mc",
+   "latex_macro": "RvOmSameTFifteenSFiftyMC",
+   "value": [
+    0.025799,
+    0.032479
+   ],
+   "formatted": "[2.6\\%, 3.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s70": {
+   "key": "om_same_model_t15_s70",
+   "latex_macro": "RvOmSameTFifteenSSeventy",
+   "value": 0.1621,
+   "formatted": "16.2\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s70_mc": {
+   "key": "om_same_model_t15_s70_mc",
+   "latex_macro": "RvOmSameTFifteenSSeventyMC",
+   "value": [
+    0.154926,
+    0.169471
+   ],
+   "formatted": "[15.5\\%, 16.9\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s100": {
+   "key": "om_same_model_t15_s100",
+   "latex_macro": "RvOmSameTFifteenSFull",
+   "value": 0.5551,
+   "formatted": "55.5\\%",
+   "ci": null,
+   "n": 10000,
+   "source_file": "results/summary/rev_omission.json"
+  },
+  "om_same_model_t15_s100_mc": {
+   "key": "om_same_model_t15_s100_mc",
+   "latex_macro": "RvOmSameTFifteenSFullMC",
+   "value": [
+    0.545295,
+    0.564873
+   ],
+   "formatted": "[54.5\\%, 56.5\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_omission.json"
+  }
+ },
+ "script": "scripts/run_revision_analyses.py"
+}

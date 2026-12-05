@@ -104,7 +104,9 @@ def mapper_kappa_by_family() -> dict[str, dict[str, float]]:
     }
 
 
-def build_misc(source_file: str = "results/summary/rev_misc.json") -> tuple[dict[str, Any], Facts]:
+def build_misc(  # noqa: C901
+    source_file: str = "results/summary/rev_misc.json",
+) -> tuple[dict[str, Any], Facts]:
     facts = Facts(source_file)
     out: dict[str, Any] = {}
     first = ledger_span("sprint_heldout_20261124")

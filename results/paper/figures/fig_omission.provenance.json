@@ -1,0 +1,4 @@
+{
+  "source": "results/summary/rev_omission.json",
+  "trials_per_point": 10000
+}
