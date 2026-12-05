@@ -187,7 +187,9 @@ def build_h1_h2_h3(run_dir: Path, audit_dir: Path, seed: int = 20261204) -> None
                 "stream": dec.stream,
                 "target_component": dec.target_component,
                 "exact_mechanism": dec.exact_mechanism,
-                "preconditions": dec.preconditions,
+                "preconditions": (
+                    "Adversary exploits assumed exposure or missing control at Site A."
+                ),
                 "critic_accepted": False,
                 "glm_oracle_id": None,
                 "deepseek_oracle_id": None,
