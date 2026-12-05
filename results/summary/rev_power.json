@@ -1,0 +1,117 @@
+{
+ "script": "scripts/power_confirmatory.py",
+ "max_bundles": 40,
+ "target_power": 0.8,
+ "n_primary_tests": 6,
+ "chosen_bundles": 40,
+ "power_alpha_0.05": {
+  "10": 0.39225,
+  "12": 0.47525,
+  "14": 0.54375,
+  "16": 0.604,
+  "18": 0.65475,
+  "20": 0.707,
+  "22": 0.7625,
+  "24": 0.7915,
+  "26": 0.8235,
+  "28": 0.8525,
+  "30": 0.88125,
+  "32": 0.893,
+  "34": 0.9095,
+  "36": 0.928,
+  "38": 0.945,
+  "40": 0.95575
+ },
+ "power_alpha_holm_worst": {
+  "10": 0.1175,
+  "12": 0.174,
+  "14": 0.21825,
+  "16": 0.2695,
+  "18": 0.317,
+  "20": 0.36175,
+  "22": 0.43325,
+  "24": 0.48,
+  "26": 0.53875,
+  "28": 0.5805,
+  "30": 0.6205,
+  "32": 0.65325,
+  "34": 0.6955,
+  "36": 0.73325,
+  "38": 0.781,
+  "40": 0.80225
+ },
+ "facts": {
+  "power_bundles": {
+   "key": "power_bundles",
+   "latex_macro": "RvPowerBundles",
+   "value": 40,
+   "formatted": "40",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  },
+  "power_dev_bundles": {
+   "key": "power_dev_bundles",
+   "latex_macro": "RvPowerDevBundles",
+   "value": 10,
+   "formatted": "10",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  },
+  "power_at_n_nominal": {
+   "key": "power_at_n_nominal",
+   "latex_macro": "RvPowerAtNNominal",
+   "value": 0.95575,
+   "formatted": "96\\%",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  },
+  "power_at_n_holm": {
+   "key": "power_at_n_holm",
+   "latex_macro": "RvPowerAtNHolm",
+   "value": 0.80225,
+   "formatted": "80\\%",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  },
+  "power_effect_probe_repeat": {
+   "key": "power_effect_probe_repeat",
+   "latex_macro": "RvPowerEffectProbeRepeat",
+   "value": 0.215513,
+   "formatted": "+21.6~pp",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  },
+  "power_effect_probe_ln": {
+   "key": "power_effect_probe_ln",
+   "latex_macro": "RvPowerEffectProbeLensesNeutral",
+   "value": 0.199872,
+   "formatted": "+20.0~pp",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  },
+  "power_sd_probe_repeat": {
+   "key": "power_sd_probe_repeat",
+   "latex_macro": "RvPowerSDProbeRepeat",
+   "value": 0.399393,
+   "formatted": "39.9~pp",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  },
+  "power_sd_probe_ln": {
+   "key": "power_sd_probe_ln",
+   "latex_macro": "RvPowerSDProbeLensesNeutral",
+   "value": 0.379196,
+   "formatted": "37.9~pp",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_power.json"
+  }
+ }
+}
