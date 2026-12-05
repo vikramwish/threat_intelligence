@@ -146,6 +146,27 @@ def build_misc(source_file: str = "results/summary/rev_misc.json") -> tuple[dict
     if sha:
         facts.text("rules_commit", "RvRulesCommit", sha)
         facts.text("rules_commit_time", "RvRulesCommitTime", _utc(when))
+    last = max(
+        (
+            ledger_span(r).get("last", "")
+            for r in ("exp_e1", "exp_e2", "exp_e3", "exp_e5b", "exp_e5c", "exp_e9")
+        ),
+        default="",
+    )
+    if last:
+        facts.text("date_last_legacy_run", "RvDateLastLegacyRun", _date(last))
+    proc = subprocess.run(
+        ["git", "log", "--reverse", "--format=%cI", "--", "src/sl5_ec_falsify/geometries.py"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.stdout.strip():
+        from datetime import UTC, datetime
+
+        first_code = datetime.fromisoformat(proc.stdout.strip().splitlines()[0]).astimezone(UTC)
+        facts.text("date_code_in_git", "RvDateCodeInGit", _date(first_code.isoformat()))
     for run, tag in (
         ("exp_e1", "EOne"),
         ("exp_e2", "ETwo"),

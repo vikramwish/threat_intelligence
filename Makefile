@@ -98,10 +98,10 @@ fonts: ## Fetch OFL Old Standard TT + stage TeX Latin Modern Mono fonts for XeLa
 paper: fonts ## Render GLM-primary figures/tables, refresh registry, compile XeLaTeX PDF, and verify
 	uv run --no-sync python -m sl5_ec_falsify analyze --run-dir results/runs/$(or $(RUN_ID),sprint_main) --primary-mapper-slot secondary --out results/summary/metrics_glm.json
 	uv run --no-sync python -m sl5_ec_falsify render-outputs --metrics results/summary/metrics_glm.json --out-dir results/paper
-	uv run --no-sync python scripts/build_registry.py --metrics results/summary/metrics_glm.json
+	uv run --no-sync python scripts/run_revision_analyses.py
 	cd research/paper_scaffold && xelatex -interaction=nonstopmode main.tex && bibtex main && xelatex -interaction=nonstopmode main.tex && xelatex -interaction=nonstopmode main.tex
 	uv run --no-sync python scripts/verify_paper.py --audit-only
-	open research/paper_scaffold/main.pdf
+	$(if $(NO_OPEN),,open research/paper_scaffold/main.pdf)
 
 lint: ## Run Ruff lint and formatting checks
 	uv run ruff check .

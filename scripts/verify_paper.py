@@ -20,7 +20,7 @@ from typing import Any
 from sl5_ec_falsify.estimators import expected_chao2_from_counts
 
 ROOT = Path(__file__).resolve().parents[1]
-REG_MACRO_RE = re.compile(r"\\(Reg[A-Za-z]+)")
+REG_MACRO_RE = re.compile(r"\\((?:Reg|Rv)[A-Za-z]+)")
 NUMBER_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_\\])(?:\d+(?:\.\d+)?%?)")
 
 
