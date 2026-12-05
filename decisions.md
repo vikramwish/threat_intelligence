@@ -34,6 +34,14 @@ Tracks every architectural decision, bug discovery, reframe, pre-registration ru
 
 ---
 
+## Gate 1–2 — Overnight WS3 Completion & E3 Cache Recovery (2026-12-05)
+
+### D-007: `exp_e3` `seed2`/`seed3` Mapping Key Collision & Zero-Call Disk-Cache Recovery
+- **Observation:** All 6 live WS3 experiments (`E4`, `E2`, `E1`, `E3`, `E9`, `E5b`) completed overnight at `$0.00` spend (`0` malformed generation calls across `E1`/`E2`/`E3`/`E5b`). Inspection of `results/runs/exp_e3/` revealed that `_jobs_e3` saved `"geometry": "G1"|"G2"|"G3"` without appending `_seed2`/`_seed3`, causing `cli.cmd_map` to overwrite the 30 shared keys in `exp_e3/mappings.json` and `critic_verdicts.json` even though `exp_e3/ledger.jsonl` (3,404 calls) confirmed all 60 cells were evaluated and cached under distinct `(call_tag, user_prompt)` SHA-256 keys in `results/cache/`.
+- **Fix:** (1) Fixed `_jobs_e3` in `src/sl5_ec_falsify/experiments.py` to tag `geometry=f"{geom}_seed{k}"` on future runs. (2) Created `scripts/recover_e3_seeded_mappings.py` (`make recover-e3`) to replay `_map_single_cell` against the exact local disk cache into disambiguated `mappings_seeded.json` and `critic_verdicts_seeded.json` (0 API calls) without modifying original files. (3) Created `src/sl5_ec_falsify/ws3_scoring.py` + `scripts/score_ws3_results.py` (`make score-ws3`) and extended `registry.py` + `zero_call_analyses.py` to ingest all 6 WS3 experiments and feed all 30 multi-seed rounds into `E5a`.
+
+---
+
 ## Pre-Registered Decision Rules (Experiments E1–E5, E9)
 
 - **E1 (Strong passive baselines):** Claim Probe beats best passive baseline iff clustered 95% CI for `(Probe - best passive arm)` excludes 0; otherwise reframe around active diversity breaking i.i.d. plateaus, present Verbalized Sampling (`Repeat-VS`) as the cheap option, and lead with falsification + omission audit.
