@@ -1,0 +1,22 @@
+{
+  "figure": "fig_e5a_calibration",
+  "raw_data": "advanced_diagnostics.json (e5a_calibrated_cross_family)",
+  "transformations": [
+    "setup: per_instance_unpooled_core5_split_half_15_vs_15",
+    "Split-half (15 clean rounds) Laplace-smoothed odds ratio + exact noncentral Fisher-Holm"
+  ],
+  "palette": "neutral greys; hatch distinguishes uncalibrated",
+  "alt_text": "Left: family-wise false alarms with and without calibration at three call budgets. Right: detection power against suppression share.",
+  "dimensions_inches": [
+    7.04,
+    2.6
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

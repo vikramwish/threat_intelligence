@@ -1,0 +1,22 @@
+{
+  "figure": "fig_never_proposed_chao2",
+  "raw_data": "advanced_diagnostics.json (repeat_detection_histogram); results/summary/e7_chao2_calibration.json (per_cell)",
+  "transformations": [
+    "(a) histogram counts divided by ground-truth threats per source",
+    "(b) Chao2 estimate and 95% UCL divided by S_true per cell; no cap; log y"
+  ],
+  "palette": "source colours (Tol muted) with distinct markers",
+  "alt_text": "Top: per-source histograms of how many of ten Repeat runs find each ground-truth threat. Bottom: per-cell Chao2 estimate and upper confidence limit relative to the true count on a log axis.",
+  "dimensions_inches": [
+    7.04,
+    4.35
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

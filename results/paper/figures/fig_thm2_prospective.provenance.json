@@ -1,0 +1,21 @@
+{
+  "figure": "fig_thm2_prospective",
+  "raw_data": "results/summary/advanced_diagnostics.json (theorem2_tipping_points)",
+  "transformations": [
+    "Exact hypergeometric and betting thresholds; no human labels"
+  ],
+  "palette": "grey dashed (prospective, not an empirical result)",
+  "alt_text": "Grey dashed curve of the share of audited items that would need to be confirmed valid and distinct to reject the Repeat Chao2 limit, by audit size.",
+  "dimensions_inches": [
+    7.04,
+    2.6
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

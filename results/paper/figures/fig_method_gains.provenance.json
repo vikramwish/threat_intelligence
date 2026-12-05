@@ -1,0 +1,22 @@
+{
+  "figure": "fig_method_gains",
+  "raw_data": "results/summary/reviewer_revision.json (per_instance_gains); results/summary/ws5_clustered_stats.json (contrasts)",
+  "transformations": [
+    "Per instance: mean over the two single-run model cells of method minus Repeat",
+    "Pooled row: instance-clustered bootstrap 95% CI"
+  ],
+  "palette": "fixed method colours and markers",
+  "alt_text": "Dot plot of Probe and Lenses recall gains over Repeat for each of the held-out instances, grouped by source, with the pooled mean and interval.",
+  "dimensions_inches": [
+    7.04,
+    4.0
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

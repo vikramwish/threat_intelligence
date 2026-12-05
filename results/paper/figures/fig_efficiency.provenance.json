@@ -1,0 +1,22 @@
+{
+  "figure": "fig_efficiency",
+  "raw_data": "results/summary/reviewer_revision.json (e1_efficiency)",
+  "transformations": [
+    "(a) per-method mean over instances; instance-clustered bootstrap 95% CIs",
+    "(b) paired Lenses minus Repeat-tok; CI only where instances >= 8"
+  ],
+  "palette": "fixed method colours and markers",
+  "alt_text": "Left: mean recall against mean output tokens for six methods with confidence intervals. Right: Lenses minus token-matched Repeat recall by source.",
+  "dimensions_inches": [
+    7.04,
+    3.0
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

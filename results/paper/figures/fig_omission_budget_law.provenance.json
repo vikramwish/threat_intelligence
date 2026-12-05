@@ -1,0 +1,21 @@
+{
+  "figure": "fig_omission_budget_law",
+  "raw_data": "results/summary/advanced_diagnostics.json (e5a_min_budget_poisson_known_baseline)",
+  "transformations": [
+    "Analytic known-baseline Poisson calculation; not simulated"
+  ],
+  "palette": "grey (analytic, not an empirical result)",
+  "alt_text": "Minimum number of calls needed for eighty percent power to detect suppression of a category, against the category base rate, on a log axis.",
+  "dimensions_inches": [
+    7.04,
+    2.6
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}
