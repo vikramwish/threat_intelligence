@@ -20,7 +20,7 @@ import os
 import random
 import re
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -1212,7 +1212,9 @@ def _jobs_e3(
                 mspec = specs[mkey]
                 jobs.append(
                     (
-                        lambda c=salted, s=mspec, i=inst: run_g1_iid(c, s, i, calls=calls),
+                        lambda c=salted, s=mspec, i=inst, k=seed_idx: replace(
+                            run_g1_iid(c, s, i, calls=calls), geometry=f"G1_seed{k}"
+                        ),
                         _persist_cell_fn(
                             run_dir, f"{inst.instance_id}_{mkey}_G1_seed{seed_idx}.json", "E3"
                         ),
@@ -1220,7 +1222,9 @@ def _jobs_e3(
                 )
                 jobs.append(
                     (
-                        lambda c=salted, s=mspec, i=inst: run_g2_ec_probe(c, s, i, calls=calls),
+                        lambda c=salted, s=mspec, i=inst, k=seed_idx: replace(
+                            run_g2_ec_probe(c, s, i, calls=calls), geometry=f"G2_seed{k}"
+                        ),
                         _persist_cell_fn(
                             run_dir, f"{inst.instance_id}_{mkey}_G2_seed{seed_idx}.json", "E3"
                         ),
@@ -1228,8 +1232,9 @@ def _jobs_e3(
                 )
                 jobs.append(
                     (
-                        lambda c=salted, s=mspec, i=inst: run_g3_orthogonal_lenses(
-                            c, s, i, calls_per_lens=max(1, calls // 5)
+                        lambda c=salted, s=mspec, i=inst, k=seed_idx: replace(
+                            run_g3_orthogonal_lenses(c, s, i, calls_per_lens=max(1, calls // 5)),
+                            geometry=f"G3_seed{k}",
                         ),
                         _persist_cell_fn(
                             run_dir, f"{inst.instance_id}_{mkey}_G3_seed{seed_idx}.json", "E3"

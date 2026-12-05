@@ -8,6 +8,7 @@ frozen v1 `mappings.json`, `"primary"` on v2 runs) per Operating Rule #3 / WS1 #
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -98,6 +99,33 @@ ATTACK_PARENT_TACTIC: dict[str, str] = {
 }
 
 
+def _load_dir_maps(rdir: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    m_seeded = rdir / "mappings_seeded.json"
+    c_seeded = rdir / "critic_verdicts_seeded.json"
+    m_path = m_seeded if m_seeded.exists() else (rdir / "mappings.json")
+    c_path = c_seeded if c_seeded.exists() else (rdir / "critic_verdicts.json")
+    mappings = json.loads(m_path.read_text(encoding="utf-8")) if m_path.exists() else {}
+    critics = json.loads(c_path.read_text(encoding="utf-8")) if c_path.exists() else {}
+    return mappings, critics
+
+
+def _lookup_seeded_maps(
+    path: Path,
+    inst_id: str,
+    mrole: str,
+    raw_geom: str,
+    mappings: dict[str, Any],
+    critics: dict[str, Any],
+) -> tuple[str, Any, dict[str, Any]]:
+    base_geom = re.sub(r"_seed\d+$", "", raw_geom)
+    seed_m = re.search(r"_seed(\d+)$", path.stem)
+    seeded_key = f"{inst_id}:{mrole}:{base_geom}_seed{seed_m.group(1)}" if seed_m else ""
+    cell_key = f"{inst_id}:{mrole}:{raw_geom}"
+    raw_map = mappings.get(seeded_key) or mappings.get(cell_key) or mappings.get(path.stem) or {}
+    cmap = critics.get(seeded_key) or critics.get(cell_key) or {}
+    return base_geom, raw_map, cmap
+
+
 def _load_round_logs(
     run_dir: Path,
     *,
@@ -108,32 +136,33 @@ def _load_round_logs(
     instances = load_instance_lookup()
     dirs = [run_dir, *(extra_seed_dirs or [])]
     round_logs: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    skip_names = _NON_CELL_NAMES | {"mappings_seeded.json", "critic_verdicts_seeded.json"}
 
     for idx_dir, rdir in enumerate(dirs):
         if not rdir.exists():
             continue
-        m_path = rdir / "mappings.json"
-        c_path = rdir / "critic_verdicts.json"
-        mappings = json.loads(m_path.read_text(encoding="utf-8")) if m_path.exists() else {}
-        critics = json.loads(c_path.read_text(encoding="utf-8")) if c_path.exists() else {}
+        mappings, critics = _load_dir_maps(rdir)
         slot = primary_mapper_slot if idx_dir == 0 else "primary"
 
         for path in sorted(rdir.glob("*.json")):
-            if path.name in _NON_CELL_NAMES:
+            if path.name in skip_names:
                 continue
             payload = json.loads(path.read_text(encoding="utf-8"))
-            if not {"instance_id", "geometry", "rounds"}.issubset(payload):
+            if not isinstance(payload, dict) or not {"instance_id", "geometry", "rounds"}.issubset(
+                payload
+            ):
                 continue
             inst_id = str(payload["instance_id"])
             inst = instances.get(inst_id)
             if inst is None:
                 continue
-            geom = str(payload["geometry"])
             mrole = str(payload.get("model_role", "unknown"))
-            cell_key = f"{inst_id}:{mrole}:{geom}"
-            raw_map = mappings.get(cell_key) or mappings.get(path.stem) or {}
+            base_geom, raw_map, cmap = _lookup_seeded_maps(
+                path, inst_id, mrole, str(payload["geometry"]), mappings, critics
+            )
+            if not raw_map:
+                continue
             tmap, _ = _resolve_cell_mapping(raw_map, primary_slot=slot)
-            cmap = critics.get(cell_key) or {}
             oid_to_cat = _oracle_category_map(inst)
 
             for rnd in sorted(payload.get("rounds", []), key=lambda r: int(r.get("round_idx", 0))):
@@ -149,7 +178,7 @@ def _load_round_logs(
                     if oid and oid in oid_to_cat:
                         det_oids.add(oid)
                         cat_counts[oid_to_cat[oid]] += 1
-                round_logs[(inst_id, mrole, geom)].append(
+                round_logs[(inst_id, mrole, base_geom)].append(
                     {
                         "round_idx": int(rnd.get("round_idx", 0)),
                         "lens": str(rnd.get("lens", "generic")),
