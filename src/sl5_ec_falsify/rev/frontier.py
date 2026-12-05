@@ -244,3 +244,105 @@ def run_fw4(
             f"{prefix}_diverse_minus_passive_p".lower(), f"Rv{prefix}DiverseMinusPassiveP", res["p"]
         )
     return out
+
+
+def union_recall(cells: dict[Key, CellScore], inst: str, arm: str) -> float | None:
+    src = source_cells(cells, inst, (arm,))
+    if len(src) != len(MODELS):
+        return None
+    return len(set().union(*[c.detected for c in src])) / src[0].s_true
+
+
+def run_fw2(
+    facts: Facts,
+    cells: dict[Key, CellScore],
+    adaptive: dict[str, CellScore],
+    baselines: tuple[str, ...] = ("Repeat", "Probe", "Lenses_neutral", "Lenses"),
+    prefix: str = "Ad",
+) -> dict[str, Any]:
+    """Adaptive policy (calls split across both models) against two-model unions of each
+    baseline arm at the same total number of calls. Unit of inference: instance."""
+    from sl5_ec_falsify.rev.dev import ARM_TAG
+
+    insts = sorted(adaptive)
+    out: dict[str, Any] = {"n_instances": len(insts), "baselines": {}}
+    if not insts:
+        return out
+    ad_recall = {i: adaptive[i].recall for i in insts}
+    out["adaptive"] = {
+        "mean_recall": float(np.mean(list(ad_recall.values()))),
+        "mean_calls": float(np.mean([adaptive[i].calls for i in insts])),
+        "mean_tokens": {
+            m: float(np.mean([(adaptive[i].tokens_by_model or {}).get(m, 0) for i in insts]))
+            for m in MODELS
+        },
+        "mean_distinct_accepted": float(np.mean([adaptive[i].n_distinct_accepted for i in insts])),
+        "mean_m1_call_share": float(
+            np.mean([(adaptive[i].tokens_by_model or {}).get("M1", 0) > 0 for i in insts])
+        ),
+    }
+    facts.num(f"{prefix}_instances".lower(), f"Rv{prefix}Instances", len(insts))
+    facts.pct(
+        f"{prefix}_recall".lower(),
+        f"Rv{prefix}Recall",
+        out["adaptive"]["mean_recall"],
+        n=len(insts),
+    )
+    facts.num(f"{prefix}_calls".lower(), f"Rv{prefix}Calls", out["adaptive"]["mean_calls"], d=1)
+    facts.num(
+        f"{prefix}_distinct".lower(),
+        f"Rv{prefix}DistinctAccepted",
+        out["adaptive"]["mean_distinct_accepted"],
+        d=1,
+    )
+    for m in MODELS:
+        tok = out["adaptive"]["mean_tokens"][m]
+        facts.add(
+            f"{prefix}_tok_{m}".lower(),
+            f"Rv{prefix}TokK{'MOne' if m == 'M1' else 'MTwo'}",
+            round(tok),
+            f"{tok / 1000:.1f}k",
+        )
+    beats = []
+    for arm in baselines:
+        pairs = [(ad_recall[i], union_recall(cells, i, arm)) for i in insts]
+        pairs = [(a, b) for a, b in pairs if b is not None]
+        if len(pairs) < 2:
+            continue
+        res = cluster_contrast([a - b for a, b in pairs])
+        src = [c for i in insts for c in source_cells(cells, i, (arm,))]
+        toks = {
+            m: float(np.mean([c.completion_tokens for c in src if c.model == m])) for m in MODELS
+        }
+        base_mean = float(np.mean([b for _, b in pairs]))
+        out["baselines"][arm] = {
+            "union_recall": base_mean,
+            "contrast": res,
+            "tokens": toks,
+            "calls": 2 * float(np.mean([c.calls for c in src])),
+        }
+        tag = ARM_TAG[arm]
+        facts.pct(f"{prefix}_union_{arm}".lower(), f"Rv{prefix}Union{tag}", base_mean, n=len(pairs))
+        facts.pp(
+            f"{prefix}_vs_{arm}_delta".lower(), f"Rv{prefix}Vs{tag}Delta", res["mean"], n=res["n"]
+        )
+        facts.pp_ci(
+            f"{prefix}_vs_{arm}_ci".lower(), f"Rv{prefix}Vs{tag}CI", res["ci_low"], res["ci_high"]
+        )
+        facts.pval(f"{prefix}_vs_{arm}_p".lower(), f"Rv{prefix}Vs{tag}P", res["p"])
+        for m in MODELS:
+            facts.add(
+                f"{prefix}_union_{arm}_tok_{m}".lower(),
+                f"Rv{prefix}Union{tag}TokK{'MOne' if m == 'M1' else 'MTwo'}",
+                round(toks[m]),
+                f"{toks[m] / 1000:.1f}k",
+            )
+        if arm in ("Repeat", "Probe", "Lenses_neutral"):
+            beats.append(res["mean"] > 0)
+    out["beats_all_three_baselines"] = bool(beats) and all(beats)
+    facts.text(
+        f"{prefix}_adopted".lower(),
+        f"Rv{prefix}Adopted",
+        "yes" if out["beats_all_three_baselines"] else "no",
+    )
+    return out

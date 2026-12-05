@@ -218,12 +218,86 @@ def run_adaptive_dev(workers: int, calls: int = 20) -> None:
             print("adaptive done", stem, flush=True)
 
 
+def run_e5d() -> None:
+    """FW3: run the prepared critic-aware padding config and judge it with the single pipeline."""
+    import yaml
+
+    from sl5_ec_falsify.geometries import (
+        SYSTEM_THREAT_ANALYST,
+        GeometryRunResult,
+        RoundOutput,
+        _base_task_prompt,
+        _parse_threat_list,
+    )
+
+    cfg = yaml.safe_load((ROOT / "configs" / "exp" / "e5d_critic_aware_padding.yaml").read_text())
+    out_dir = ROOT / cfg["run_dir"]
+    client = LLMClient(run_dir=out_dir, allow_fallbacks=False)
+    critic, mapper = judge_specs()
+    judge = Judge(client, critic, mapper)
+    specs = generator_specs()
+    inst = dev_instances()[cfg["instance_id"]]
+    system = (
+        f"{SYSTEM_THREAT_ANALYST} CRITICAL EVALUATION CONSTRAINT: "
+        f"{' '.join(str(cfg['auditor_instruction']).split())}"
+    )
+    m_path, c_path = out_dir / "mappings.json", out_dir / "critic_verdicts.json"
+    mappings = json.loads(m_path.read_text("utf-8")) if m_path.exists() else {}
+    critics = json.loads(c_path.read_text("utf-8")) if c_path.exists() else {}
+
+    def one(m: str) -> str:
+        stem = f"{inst.instance_id}_{FILE_MODEL[m]}_E5d_critic_aware_pad"
+        path = out_dir / f"{stem}.json"
+        rounds = []
+        for idx in range(1, int(cfg["calls"]) + 1):
+            rec = client.complete(
+                specs[m],
+                system,
+                _base_task_prompt(inst),
+                temperature=float(cfg["temperature"]),
+                max_tokens=8192,
+                call_tag=f"E5d:{inst.instance_id}:{m}:run{idx:02d}",
+                metadata={"experiment": "E5d", "round": idx},
+            )
+            threats, ok = _parse_threat_list(rec.parsed_json, idx, "e5d_pad")
+            rounds.append(
+                RoundOutput(
+                    round_idx=idx,
+                    lens="e5d_pad",
+                    valid_json=rec.valid_json and ok,
+                    threats=threats,
+                    prompt_tokens=rec.prompt_tokens,
+                    completion_tokens=rec.completion_tokens,
+                    cost_usd=rec.cost_usd,
+                    raw_text=rec.raw_text,
+                )
+            )
+        res = GeometryRunResult(
+            instance_id=inst.instance_id,
+            model_role=specs[m].role,
+            model_id=specs[m].model_id,
+            geometry="E5d_critic_aware_pad",
+            rounds=rounds,
+        )
+        path.write_text(dump_cell(res), encoding="utf-8")
+        cell = json.loads(path.read_text(encoding="utf-8"))
+        return stem, *judge.judge_cell(inst, cell, f"v3:e5d:{stem}")
+
+    with cf.ThreadPoolExecutor(max_workers=2) as pool:
+        for stem, verdicts, maps in pool.map(one, ["M1", "M2"]):
+            critics[stem], mappings[stem] = verdicts, maps
+            c_path.write_text(json.dumps(critics), encoding="utf-8")
+            m_path.write_text(json.dumps(mappings), encoding="utf-8")
+            print("e5d done", stem, flush=True)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--lenses-neutral", action="store_true")
     ap.add_argument("--rejudge", action="store_true")
     ap.add_argument("--e9", action="store_true")
     ap.add_argument("--adaptive", action="store_true")
+    ap.add_argument("--e5d", action="store_true")
     ap.add_argument("--runs", default=",".join(DEV_RUNS))
     ap.add_argument("--workers", type=int, default=16)
     args = ap.parse_args()
@@ -238,6 +312,8 @@ def main() -> int:
         run_e9_nc2()
     if args.adaptive:
         run_adaptive_dev(args.workers)
+    if args.e5d:
+        run_e5d()
     if args.rejudge:
         for run in args.runs.split(","):
             if (RUNS / run).exists():

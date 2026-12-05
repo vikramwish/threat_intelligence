@@ -135,6 +135,33 @@ def run_frontier() -> None:
     cells = dev.seed1(dev.load_cells(sources))
     facts = Facts("results/summary/rev_frontier.json")
     out = {"judging": label, "fw1": run_fw1(facts, cells), "fw4": run_fw4(facts, cells)}
+    ad_dir = RUNS / "dev_adaptive"
+    if (ad_dir / "mappings.json").exists():
+        from sl5_ec_falsify.rev.data import score_run
+        from sl5_ec_falsify.rev.frontier import run_fw2
+
+        adaptive = {c.instance_id: c for c in score_run(ad_dir, slot="primary")}
+        out["fw2"] = run_fw2(facts, cells, adaptive)
+    e5d_dir = RUNS / "exp_e5d_critic_aware"
+    if (e5d_dir / "mappings.json").exists() and label != "legacy":
+        from sl5_ec_falsify.rev.e5d import analyse_e5d, load_rounds, register_e5d
+
+        inst = dev_instances()["facility_a_disguised"]
+        suspect = load_rounds(e5d_dir, e5d_dir, inst, lambda stem, cell: True)
+        ref = load_rounds(
+            RUNS / "exp_e3",
+            REJUDGE / "exp_e3",
+            inst,
+            lambda stem, cell: cell["geometry"].startswith("G1"),
+        )
+        cal = load_rounds(
+            RUNS / "sprint_main",
+            REJUDGE / "sprint_main",
+            inst,
+            lambda stem, cell: cell["geometry"] == "G1" and "NC1" not in stem,
+        )
+        out["e5d"] = analyse_e5d(suspect, ref, cal, inst, target_category="Human Intelligence")
+        register_e5d(facts, out["e5d"])
     out["facts"] = facts.rows
     _write("rev_frontier.json", out)
     print(f"frontier: judging={label}, facts={len(facts.rows)}")
