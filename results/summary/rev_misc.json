@@ -391,6 +391,24 @@
    "n": null,
    "source_file": "results/summary/rev_misc.json"
   },
+  "lenses_neutral_rounds": {
+   "key": "lenses_neutral_rounds",
+   "latex_macro": "RvLensesNeutralRounds",
+   "value": 260,
+   "formatted": "260",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
+  "lenses_neutral_invalid_rounds": {
+   "key": "lenses_neutral_invalid_rounds",
+   "latex_macro": "RvLensesNeutralInvalidRounds",
+   "value": 0,
+   "formatted": "0",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_misc.json"
+  },
   "redaction_markers_lb": {
    "key": "redaction_markers_lb",
    "latex_macro": "RvRedactionMarkersLB",

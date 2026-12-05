@@ -546,8 +546,9 @@ def theorem2_range(
         if probe is None:
             continue
         uniq: dict[str, str | None] = {}
-        for mech, oid in probe.accepted_mechanisms:
-            uniq.setdefault(mech, oid)
+        for mech, oid, *flags in probe.accepted_mechanisms:
+            if not (flags and flags[0]):  # skip items the critic flagged as duplicates
+                uniq.setdefault(mech, oid)
         pool = len(uniq)
         ids = {o for o in uniq.values() if o}
         unmapped = sum(1 for o in uniq.values() if not o)

@@ -1494,56 +1494,56 @@
    {
     "instance_id": "cisa_aa26-204a",
     "model": "M1",
-    "pool_m": 54,
+    "pool_m": 38,
     "ucl": 9.0,
     "n_audit": 20,
-    "min_hits": 7,
-    "distinct_share_proxy": 0.6111111111111112
+    "min_hits": 8,
+    "distinct_share_proxy": 0.7105263157894737
    },
    {
     "instance_id": "cisa_aa26-204a",
     "model": "M2",
-    "pool_m": 48,
+    "pool_m": 37,
     "ucl": 22.77154599841219,
     "n_audit": 20,
-    "min_hits": 13,
-    "distinct_share_proxy": 0.5625
+    "min_hits": 15,
+    "distinct_share_proxy": 0.6486486486486487
    },
    {
     "instance_id": "cisa_aa26-281a",
     "model": "M1",
-    "pool_m": 26,
+    "pool_m": 19,
     "ucl": 8.0,
+    "n_audit": 19,
+    "min_hits": 9,
+    "distinct_share_proxy": 0.5263157894736842
+   },
+   {
+    "instance_id": "cisa_aa26-281a",
+    "model": "M2",
+    "pool_m": 16,
+    "ucl": 9.0,
+    "n_audit": 16,
+    "min_hits": 10,
+    "distinct_share_proxy": 0.75
+   },
+   {
+    "instance_id": "facility_b_03",
+    "model": "M2",
+    "pool_m": 30,
+    "ucl": 9.0,
     "n_audit": 20,
     "min_hits": 9,
     "distinct_share_proxy": 0.5
    },
    {
-    "instance_id": "cisa_aa26-281a",
-    "model": "M2",
-    "pool_m": 26,
-    "ucl": 9.0,
-    "n_audit": 20,
-    "min_hits": 10,
-    "distinct_share_proxy": 0.5
-   },
-   {
-    "instance_id": "facility_b_03",
-    "model": "M2",
-    "pool_m": 39,
-    "ucl": 9.0,
-    "n_audit": 20,
-    "min_hits": 8,
-    "distinct_share_proxy": 0.46153846153846156
-   },
-   {
     "instance_id": "facility_b_05",
     "model": "M2",
-    "pool_m": 40,
+    "pool_m": 26,
     "ucl": 10.0,
     "n_audit": 20,
-    "min_hits": 8,
-    "distinct_share_proxy": 0.525
+    "min_hits": 10,
+    "distinct_share_proxy": 0.6538461538461539
    },
    {
     "instance_id": "facility_b_06",
@@ -1557,18 +1557,18 @@
    {
     "instance_id": "facility_b_09",
     "model": "M2",
-    "pool_m": 36,
+    "pool_m": 31,
     "ucl": 22.152984055791688,
     "n_audit": 20,
-    "min_hits": 16,
-    "distinct_share_proxy": 0.4722222222222222
+    "min_hits": 17,
+    "distinct_share_proxy": 0.5161290322580645
    }
   ],
-  "share_low": 0.46153846153846156,
-  "share_high": 0.6111111111111112,
+  "share_low": 0.5,
+  "share_high": 0.75,
   "clear_at_low": 4,
-  "clear_at_high": 5,
-  "clear_at_80": 8,
+  "clear_at_high": 7,
+  "clear_at_80": 7,
   "n_cells": 8,
   "clear_at_own": 5
  },
@@ -5397,8 +5397,8 @@
   "thm2_share_low": {
    "key": "thm2_share_low",
    "latex_macro": "RvThmTwoShareLow",
-   "value": 0.461538,
-   "formatted": "46\\%",
+   "value": 0.5,
+   "formatted": "50\\%",
    "ci": null,
    "n": null,
    "source_file": "results/summary/rev_dev.json"
@@ -5406,8 +5406,8 @@
   "thm2_share_high": {
    "key": "thm2_share_high",
    "latex_macro": "RvThmTwoShareHigh",
-   "value": 0.611111,
-   "formatted": "61\\%",
+   "value": 0.75,
+   "formatted": "75\\%",
    "ci": null,
    "n": null,
    "source_file": "results/summary/rev_dev.json"
@@ -5428,10 +5428,10 @@
    "key": "thm2_clear_high",
    "latex_macro": "RvThmTwoClearHighFrac",
    "value": [
-    5,
+    7,
     8
    ],
-   "formatted": "5/8",
+   "formatted": "7/8",
    "ci": null,
    "n": 8,
    "source_file": "results/summary/rev_dev.json"
@@ -5452,10 +5452,10 @@
    "key": "thm2_clear_eighty",
    "latex_macro": "RvThmTwoClearEightyFrac",
    "value": [
-    8,
+    7,
     8
    ],
-   "formatted": "8/8",
+   "formatted": "7/8",
    "ci": null,
    "n": 8,
    "source_file": "results/summary/rev_dev.json"
@@ -5463,8 +5463,8 @@
   "thm2_lb_pool": {
    "key": "thm2_lb_pool",
    "latex_macro": "RvThmTwoLBPool",
-   "value": 54,
-   "formatted": "54",
+   "value": 38,
+   "formatted": "38",
    "ci": null,
    "n": null,
    "source_file": "results/summary/rev_dev.json"
@@ -5473,10 +5473,10 @@
    "key": "thm2_lb_min_hits",
    "latex_macro": "RvThmTwoLBMinHitsFrac",
    "value": [
-    7,
+    8,
     20
    ],
-   "formatted": "7/20",
+   "formatted": "8/20",
    "ci": null,
    "n": 20,
    "source_file": "results/summary/rev_dev.json"
@@ -5484,8 +5484,8 @@
   "thm2_lb_share": {
    "key": "thm2_lb_share",
    "latex_macro": "RvThmTwoLBShare",
-   "value": 0.611111,
-   "formatted": "61\\%",
+   "value": 0.710526,
+   "formatted": "71\\%",
    "ci": null,
    "n": null,
    "source_file": "results/summary/rev_dev.json"

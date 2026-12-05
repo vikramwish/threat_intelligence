@@ -748,7 +748,10 @@ class LLMClient:
             except ValueError:
                 delay = 1.5
             if delay > 5.0:
-                print(f"    [PERPLEXITY 429] retry-after={retry_after_raw!r}; capped at 5s", flush=True)
+                print(
+                    f"    [PERPLEXITY 429] retry-after={retry_after_raw!r}; capped at 5s",
+                    flush=True,
+                )
                 delay = 5.0
             with self._lock:
                 self._pplx_pause_until = max(

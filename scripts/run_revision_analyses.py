@@ -140,6 +140,33 @@ def run_frontier() -> None:
     print(f"frontier: judging={label}, facts={len(facts.rows)}")
 
 
+def run_e9_summary() -> None:
+    """Critic checks re-run with neutral IDs and blank preconditions (audit F01)."""
+    from sl5_ec_falsify.rev.stats import cp_interval
+
+    path = RUNS / "rev_e9_nc2" / "report.json"
+    if not path.exists():
+        return
+    rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    facts = Facts("results/summary/rev_e9.json")
+    out: dict = {"source": "results/runs/rev_e9_nc2/report.json", "kinds": {}}
+    for kind, tag, want_reject in (
+        ("hard_decoy", "HardDecoy", True),
+        ("impossible", "Impossible", True),
+        ("oracle_true", "OracleTrue", False),
+    ):
+        sub = [r for r in rows if r["kind"] == kind]
+        k = sum((not r["accepted"]) if want_reject else bool(r["accepted"]) for r in sub)
+        lo, hi = cp_interval(k, len(sub))
+        out["kinds"][kind] = {"n": len(sub), "correct": k, "cp_low": lo, "cp_high": hi}
+        facts.frac(f"e9n_{kind}", f"RvENine{tag}Frac", k, len(sub))
+        facts.pct(f"e9n_{kind}_pct", f"RvENine{tag}Pct", k / len(sub), n=len(sub))
+        facts.pct_ci(f"e9n_{kind}_cp", f"RvENine{tag}CP", lo, hi)
+    out["facts"] = facts.rows
+    _write("rev_e9.json", out)
+    print("e9:", {k: (v["correct"], v["n"]) for k, v in out["kinds"].items()})
+
+
 def rebuild_registry() -> None:
     from sl5_ec_falsify.registry import build_registry
 
@@ -165,7 +192,7 @@ def main() -> int:
     parser.add_argument("--skip-registry", action="store_true")
     args = parser.parse_args()
     run_dev(args.omission_reps)
-    for extra in ("run_frontier", "run_confirmatory_summaries"):
+    for extra in ("run_frontier", "run_e9_summary", "run_confirmatory_summaries"):
         fn = globals().get(extra)
         if fn:
             fn()

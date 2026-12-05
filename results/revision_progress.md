@@ -7,7 +7,7 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 |---|---|---|
 | 0 Safety | done | `5551f19`, `f95fba6` |
 | 1 Make existing paper true | done | tag `checkpoint-1` |
-| 2 Pipeline fixes + re-score | pending | — |
+| 2 Pipeline fixes + re-score | done | tag `checkpoint-2` |
 | 3 Frontier work | pending | — |
 | 4 Freeze + pre-register | pending | — |
 | 5 Confirmatory run | pending | — |
@@ -95,3 +95,15 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 - G3 zero-coverage vectors: Repeat 34.3%, Probe 55.9%, Lenses-original 43.5%, Lenses-neutral 35.9%; Probe - Repeat +21.6 pp [-1.9, +45.5] p = 0.125; Probe - Lenses-neutral +20.0 pp [-3.0, +42.2] p = 0.156 (10 bundles). Use these (mean and SD of per-bundle differences in `rev_dev.json -> zero_coverage.contrasts`) for the Phase 4 power calculation.
 - FW1 (13 instances): interval covers S_true — log-linear AIC: passive lists 7/13, diverse 4/13, diverse-neutral 6/13, all eight lists 4/13; Chao2 on pooled calls: passive 9/13, diverse 10/13, all 11/13; Chao2 on lists: passive 9/13, diverse 8/13, diverse-neutral 11/13; Repeat alone 57.7%. Reading: source diversity did NOT make log-linear intervals more reliable on the development set (they get narrower and miss); pooled-call Chao2 over diverse sources is the only candidate worth carrying forward, and only as a two-sided prediction.
 - State: `make paper` not yet re-run on v3; E9/NC2 neutral run in progress (`/tmp/audit/phase2_e9.log`, output `results/runs/rev_e9_nc2/report.json`); a summary `rev_e9.json` with facts still has to be written (count valid by kind: hard_decoy, impossible, oracle_true).
+
+## Phase 2 (done, tag `checkpoint-2`, 2026-12-06)
+- E9/NC2 neutral re-run (`results/runs/rev_e9_nc2/report.json`, summary `results/summary/rev_e9.json`): hard decoys rejected 28/30, impossible air-gap items rejected 30/30, oracle-true items accepted 49/50. Presentation: positional IDs `C01..`, blank preconditions for every item, kinds shuffled within instance, independent batches of six. These numbers go into the paper in Phase 6 only (macros `\RvENine*`).
+- Paper rebuilt on v3 judging (`make paper NO_OPEN=1`, `make check` 103 tests pass). `main.tex` at this point: `~/paper_backups/checkpoint-2/`. Text now states one judging pipeline and how headline numbers moved (`\RvLegacy*`).
+- `results/runs/MANIFEST.sha256` regenerated to include the new run directories.
+- Decision 17: Theorem-2 pool size M now counts unique strings among accepted mechanisms the critic did not flag as duplicates (v3); stated in the paper as unvalidated.
+- Decision 18: E5b/E5c stay scored by the superseded pipelines and are labelled as such (illustrations only); E5d (FW3) will be scored with v3 against v3-scored references.
+- Observed under v3: critic rejection rates are low (1-3%); G3 (zero-coverage) is weaker than the audit found: Probe - Lenses-neutral +20.0 pp, p = 0.156; Lenses-original M2-only gain +8.3 pp.
+
+## Next: Phase 3
+- FW1/FW4 are computed (`rev_frontier.json`) but have no tests, table or figure yet, and no paper text. Add tests for `rev/mse.py` and `rev/frontier.py`.
+- FW2 (adaptive policy) and FW3 (E5d) need generation + critic calls on Adaption (~0.25 calls/s shared). Keep FW2 small: 13 instances x 20 calls, critic after every call.

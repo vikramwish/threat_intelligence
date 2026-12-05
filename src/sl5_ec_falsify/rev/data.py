@@ -85,7 +85,8 @@ class CellScore:
     calls: int
     completion_tokens: int
     prompt_tokens: int
-    accepted_mechanisms: list[tuple[str, str | None]]  # (normalised mechanism, oracle id)
+    # (normalised mechanism, oracle id[, critic duplicate flag])
+    accepted_mechanisms: list[tuple[Any, ...]]
     judged: bool
     stopped_early_round: int | None = None
 
@@ -96,6 +97,11 @@ class CellScore:
     @property
     def detected(self) -> set[str]:
         return {o for o, f in zip(self.oracle_ids, self.inc.any(axis=0), strict=True) if f}
+
+    @property
+    def n_distinct_accepted(self) -> int:
+        """Oracle-free count: accepted mechanisms the critic did not flag as duplicates."""
+        return len({m[0] for m in self.accepted_mechanisms if not (len(m) > 2 and m[2])})
 
     @property
     def recall(self) -> float:
@@ -181,7 +187,8 @@ def score_cell(
             if not ok:
                 rej += 1
                 continue
-            accepted.append((norm_mechanism(threat.get("exact_mechanism")), oid))
+            dup = bool((critics or {}).get(tid, {}).get("duplicate", False))
+            accepted.append((norm_mechanism(threat.get("exact_mechanism")), oid, dup))
             if oid in col:
                 inc[r_i, col[oid]] = 1
                 mentions[r_i, col[oid]] += 1

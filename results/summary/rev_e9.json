@@ -1,0 +1,125 @@
+{
+ "source": "results/runs/rev_e9_nc2/report.json",
+ "kinds": {
+  "hard_decoy": {
+   "n": 30,
+   "correct": 28,
+   "cp_low": 0.7792645984770381,
+   "cp_high": 0.9918218655393437
+  },
+  "impossible": {
+   "n": 30,
+   "correct": 30,
+   "cp_low": 0.8842966917779722,
+   "cp_high": 1.0
+  },
+  "oracle_true": {
+   "n": 50,
+   "correct": 49,
+   "cp_low": 0.8935304542885001,
+   "cp_high": 0.9994937720169592
+  }
+ },
+ "facts": {
+  "e9n_hard_decoy": {
+   "key": "e9n_hard_decoy",
+   "latex_macro": "RvENineHardDecoyFrac",
+   "value": [
+    28,
+    30
+   ],
+   "formatted": "28/30",
+   "ci": null,
+   "n": 30,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_hard_decoy_pct": {
+   "key": "e9n_hard_decoy_pct",
+   "latex_macro": "RvENineHardDecoyPct",
+   "value": 0.933333,
+   "formatted": "93.3\\%",
+   "ci": null,
+   "n": 30,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_hard_decoy_cp": {
+   "key": "e9n_hard_decoy_cp",
+   "latex_macro": "RvENineHardDecoyCP",
+   "value": [
+    0.779265,
+    0.991822
+   ],
+   "formatted": "[77.9\\%, 99.2\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_impossible": {
+   "key": "e9n_impossible",
+   "latex_macro": "RvENineImpossibleFrac",
+   "value": [
+    30,
+    30
+   ],
+   "formatted": "30/30",
+   "ci": null,
+   "n": 30,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_impossible_pct": {
+   "key": "e9n_impossible_pct",
+   "latex_macro": "RvENineImpossiblePct",
+   "value": 1.0,
+   "formatted": "100.0\\%",
+   "ci": null,
+   "n": 30,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_impossible_cp": {
+   "key": "e9n_impossible_cp",
+   "latex_macro": "RvENineImpossibleCP",
+   "value": [
+    0.884297,
+    1.0
+   ],
+   "formatted": "[88.4\\%, 100.0\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_oracle_true": {
+   "key": "e9n_oracle_true",
+   "latex_macro": "RvENineOracleTrueFrac",
+   "value": [
+    49,
+    50
+   ],
+   "formatted": "49/50",
+   "ci": null,
+   "n": 50,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_oracle_true_pct": {
+   "key": "e9n_oracle_true_pct",
+   "latex_macro": "RvENineOracleTruePct",
+   "value": 0.98,
+   "formatted": "98.0\\%",
+   "ci": null,
+   "n": 50,
+   "source_file": "results/summary/rev_e9.json"
+  },
+  "e9n_oracle_true_cp": {
+   "key": "e9n_oracle_true_cp",
+   "latex_macro": "RvENineOracleTrueCP",
+   "value": [
+    0.89353,
+    0.999494
+   ],
+   "formatted": "[89.4\\%, 99.9\\%]",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_e9.json"
+  }
+ },
+ "script": "scripts/run_revision_analyses.py"
+}

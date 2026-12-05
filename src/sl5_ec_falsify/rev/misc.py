@@ -209,6 +209,15 @@ def build_misc(  # noqa: C901
         if not r.get("valid_json")
     )
     facts.num("dev_invalid_rounds_kept", "RvDevInvalidRoundsKept", kept_invalid)
+    ln_dir = RUNS / "dev_lenses_neutral"
+    if ln_dir.exists():
+        ln_rounds = [r for _, c in iter_cell_files(ln_dir) for r in c["rounds"]]
+        facts.num("lenses_neutral_rounds", "RvLensesNeutralRounds", len(ln_rounds))
+        facts.num(
+            "lenses_neutral_invalid_rounds",
+            "RvLensesNeutralInvalidRounds",
+            sum(1 for r in ln_rounds if not r.get("valid_json")),
+        )
     # F04: redaction markers in the development CISA prompts
     for iid, tag in (("cisa_aa26-204a", "LB"), ("cisa_aa26-281a", "FX")):
         n = len(re.findall(r"\[TECHNIQUE_REDACTED\]", dev_instances()[iid].spec_text))
