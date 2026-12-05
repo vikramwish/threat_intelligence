@@ -4,16 +4,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from sl5_ec_falsify.analysis import aggregate_sprint_metrics
 from sl5_ec_falsify.figures_v2 import (
+    plot_advanced_diagnostics,
     plot_e5a_omission_power,
     plot_e7_chao2_calibration,
     plot_e8_theorem1_mc,
     plot_story_figure,
 )
 from sl5_ec_falsify.registry import ROOT, build_registry
+from sl5_ec_falsify.reviewer_revision import compute_revision_diagnostics, write_source_table
 from sl5_ec_falsify.zero_call_analyses import (
     run_e5a_omission_power,
     run_e6_portfolio,
@@ -21,6 +25,34 @@ from sl5_ec_falsify.zero_call_analyses import (
     run_e8_theorem1_mc,
     run_ws5_clustered_stats,
 )
+
+
+def write_detection_histogram_table(hist: dict, out_paths: list[Path]) -> None:
+    """Write full 0--10 Repeat detection-frequency counts as a generated LaTeX table."""
+    labels = (
+        ("pooled", "Pooled"),
+        ("cisa", "CISA"),
+        ("sl5_disg", "SL5-Disg"),
+        ("rand_sl3", "RAND-SL3"),
+    )
+    lines = [
+        r"\begin{tabular}{lrrrrrrrrrrrr}",
+        r"\toprule",
+        r"Stratum & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 0/1 ratio \\",
+        r"\midrule",
+    ]
+    for key, label in labels:
+        row = hist.get(key) or {}
+        counts = row.get("counts_0_to_10") or [0] * 11
+        ratio = row.get("zero_to_singleton_ratio")
+        ratio_txt = f"{float(ratio):.2f}$\\times$" if ratio is not None else "---"
+        vals = " & ".join(str(int(x)) for x in counts)
+        lines.append(f"{label} & {vals} & {ratio_txt} \\\\")
+    lines.extend([r"\bottomrule", r"\end{tabular}", ""])
+    text = "\n".join(lines)
+    for path in out_paths:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
 
 
 def main() -> int:
@@ -143,6 +175,57 @@ def main() -> int:
     e4_path = summary_dir / "e4_cisa_prior.json"
     e4_data = json.loads(e4_path.read_text(encoding="utf-8")) if e4_path.exists() else None
     plot_story_figure(metrics_glm, e7, e5a, fig_dir, e4_summary=e4_data)
+
+    print(
+        "[post] Running reviewer-revision diagnostics (detection frequencies/source clustering)..."
+    )
+    e1_path = summary_dir / "e1_passive_baselines.json"
+    e3_path = summary_dir / "e3_seeds.json"
+    e1_data = json.loads(e1_path.read_text(encoding="utf-8")) if e1_path.exists() else {}
+    e3_data = json.loads(e3_path.read_text(encoding="utf-8")) if e3_path.exists() else None
+    revision = compute_revision_diagnostics(
+        run_dir=run_dir,
+        metrics_glm=metrics_glm,
+        e1=e1_data,
+        e3=e3_data,
+        e7=e7,
+        fig_dir=fig_dir,
+    )
+    rev_path = summary_dir / "reviewer_revision.json"
+    rev_path.write_text(json.dumps(revision, indent=2), encoding="utf-8")
+    write_source_table(
+        revision["source_recall_table"],
+        [
+            ROOT / "paper" / "tables" / "table_source_recall.tex",
+            ROOT / "results" / "paper" / "tables" / "table_source_recall.tex",
+        ],
+    )
+    det = revision["repeat_detection_frequency"]
+    print(
+        f"  Repeat detection frequency: 0/10={det['frac_zero'] * 100:.1f}%, "
+        f">=8/10={det['frac_ge8'] * 100:.1f}%, bimodal={det['bimodal_descriptive']}"
+    )
+    sc = revision["source_clustered_contrasts"]["probe_vs_repeat"]
+    print(
+        f"  Source-clustered Probe-Repeat: {sc['mean'] * 100:+.1f} pp "
+        f"(bootstrap CI omitted; p={sc['p_perm_two_sided']:.3f}, {sc['n_clusters']} clusters)"
+    )
+
+    print("[post] Running advanced zero-call diagnostics and rendering diagnostic figure...")
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "run_advanced_diagnostics.py")],
+        cwd=ROOT,
+        check=True,
+    )
+    adv = json.loads((summary_dir / "advanced_diagnostics.json").read_text(encoding="utf-8"))
+    plot_advanced_diagnostics(adv, fig_dir)
+    write_detection_histogram_table(
+        adv.get("repeat_detection_histogram") or {},
+        [
+            ROOT / "paper" / "tables" / "table_repeat_detection_histogram.tex",
+            ROOT / "results" / "paper" / "tables" / "table_repeat_detection_histogram.tex",
+        ],
+    )
 
     reg = build_registry(
         metrics_path=glm_path,

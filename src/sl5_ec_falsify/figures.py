@@ -732,6 +732,31 @@ def _tex_escape(val: object) -> str:
     return s.replace(">=", "$\\ge$").replace("<=", "$\\le$")
 
 
+def _humanize_regime_key(key: str) -> tuple[str, str, bool]:
+    inst, _, mrole = key.partition(":")
+    is_named = inst == "facility_a_named"
+    inst_map = {
+        "cisa_aa26-204a": r"\texttt{AA26-204A}",
+        "cisa_aa26-281a": r"\texttt{AA26-281A}",
+        "facility_a_disguised": r"\texttt{SL5-Disg}",
+        "facility_a_named": r"\texttt{SL5-Named}*",
+    }
+    if inst in inst_map:
+        inst_lbl = inst_map[inst]
+    elif inst.startswith("facility_b_"):
+        num = inst.removeprefix("facility_b_")
+        inst_lbl = rf"\texttt{{RAND-SL3 B{num}}}"
+    else:
+        inst_lbl = _tex_escape(inst)
+    if "M1" in mrole:
+        mod_lbl = r"$M_1$"
+    elif "M2" in mrole:
+        mod_lbl = r"$M_2$"
+    else:
+        mod_lbl = _tex_escape(mrole)
+    return inst_lbl, mod_lbl, is_named
+
+
 def _write_regime_table(metrics: dict[str, Any], out_dir: Path) -> None:
     regimes = (metrics.get("diagnostics_10of10") or {}).get("regime_decomposition") or {}
     md_lines = [
@@ -741,22 +766,26 @@ def _write_regime_table(metrics: dict[str, Any], out_dir: Path) -> None:
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     tex_lines = [
-        "\\begin{tabular}{lrrrrrr}",
+        "\\begin{tabular}{llrrrrrr}",
         "\\toprule",
-        "Cell & $S_{\\text{true}}$ & $\\mathcal{R}_I$ & $\\mathcal{R}_{II}$ & "
-        "$\\mathcal{R}_{IIIa}$ & $\\mathcal{R}_{IIIb}^{\\text{rec}}$ & Blind \\\\",
+        "Instance & Model & $S_{\\text{true}}$ & Head ($\\mathcal{R}_I$) & "
+        "Tail ($\\mathcal{R}_{II}$) & Angle ($\\mathcal{R}_{IIIa}$) & "
+        "Cross ($\\mathcal{R}_{IIIb}^{\\text{rec}}$) & Blind \\\\",
         "\\midrule",
     ]
     for key, r in sorted(regimes.items()):
         disp_key = f"{key} [A4 control]" if key.startswith("facility_a_named:") else key
+        inst_lbl, mod_lbl, is_named = _humanize_regime_key(key)
+        r2_txt = "---" if is_named else str(r["R2_ec_probe_only_count"])
+        r3a_txt = "---" if is_named else str(r["R3a_lens_only_count"])
         md_lines.append(
             f"| {disp_key} | {r['s_true']} | {r['R1_iid_count']} | {r['R2_ec_probe_only_count']} | "
             f"{r['R3a_lens_only_count']} | {r['R3b_cross_or_adapted_only_count']} | "
             f"{r['R3b_universal_blind_spot_count']} |"
         )
         tex_lines.append(
-            f"{_tex_escape(disp_key)} & {r['s_true']} & {r['R1_iid_count']} & "
-            f"{r['R2_ec_probe_only_count']} & {r['R3a_lens_only_count']} & "
+            f"{inst_lbl} & {mod_lbl} & {r['s_true']} & {r['R1_iid_count']} & "
+            f"{r2_txt} & {r3a_txt} & "
             f"{r['R3b_cross_or_adapted_only_count']} & "
             f"{r['R3b_universal_blind_spot_count']} \\\\"
         )

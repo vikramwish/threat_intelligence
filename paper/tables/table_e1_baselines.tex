@@ -1,13 +1,13 @@
 % Auto-generated from results/summary/e1_passive_baselines.json — DO NOT EDIT
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccccc}
 \toprule
-Method (13 held-out instances) & Mean Recall & $M_1$ (397B) & $M_2$ (31B) & Calls & Invalid & $\Delta$ vs.\ Repeat [95\% CI] \\
+Method (13 held-out instances) & Mean Recall & $M_1$ (397B) & $M_2$ (31B) & Calls & Out Tok & Invalid & $\Delta$ vs.\ Repeat [95\% CI] \\
 \midrule
-Repeat ($T{=}10$, temp $0.7$) & 46.5\% & 47.6\% & 45.5\% & 10.0 & 9.7\% & Baseline \\
-Repeat-hot ($T{=}10$, temp $1.0$) & 48.6\% & 49.8\% & 47.4\% & 10.0 & 13.9\% & $+2.1$~pp $[-1.7, +6.0]$ \\
-Repeat-VS (verbalized tail) & 38.4\% & 35.5\% & 41.2\% & 10.0 & 30.6\% & $-8.1$~pp $[-11.9, -4.5]$ \\
-Repeat-tok (token-matched) & 51.3\% & 54.6\% & 47.9\% & 12.9 & 12.9\% & $+4.7$~pp $[+1.3, +8.4]$ \\
-\textbf{Probe (active exclusion)} & 53.3\% & 58.1\% & 48.4\% & 10.0 & 16.4\% & $+6.7$~pp $[+1.2, +12.4]$ \\
-\textbf{Lenses (5 security frames)} & 51.9\% & 52.7\% & 51.0\% & 10.0 & 13.9\% & --- \\
+Repeat ($T{=}10$, temp $0.7$) & 46.5\% & 47.6\% & 45.5\% & 10.0 & 24.9k & 9.7\% & Baseline \\
+Repeat-hot ($T{=}10$, temp $1.0$) & 48.6\% & 49.8\% & 47.4\% & 10.0 & 24.8k & 13.9\% & $+2.1$~pp $[-1.7, +6.0]$ \\
+Repeat-VS (verbalized tail) & 38.4\% & 35.5\% & 41.2\% & 10.0 & 27.1k & 30.6\% & $-8.1$~pp $[-11.9, -4.5]$ \\
+Repeat-tok (token-matched) & 51.3\% & 54.6\% & 47.9\% & 12.9 & 36.4k & 12.9\% & $+4.7$~pp $[+1.3, +8.4]$ \\
+\textbf{Probe (seq.\ novelty/excl.)} & 53.3\% & 58.1\% & 48.4\% & 10.0 & 34.3k & 16.4\% & $+6.7$~pp $[+1.2, +12.4]$ \\
+\textbf{Lenses (5 security frames)} & 51.9\% & 52.7\% & 51.0\% & 10.0 & 24.8k & 13.9\% & $+5.3$~pp $[+2.0, +8.7]$ \\
 \bottomrule
 \end{tabular}

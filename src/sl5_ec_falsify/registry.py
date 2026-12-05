@@ -97,6 +97,40 @@ def _register_core_metrics(
         script=script,
         commit=commit,
     )
+    n_instances = len({str(c.get("instance_id")) for c in primary_cells})
+    n_sources = len(
+        {
+            (
+                "RAND-SL3"
+                if str(c.get("instance_id", "")).startswith("facility_b_")
+                else str(c.get("instance_id"))
+            )
+            for c in primary_cells
+        }
+    )
+    _add_entry(
+        entries,
+        key="heldout_instance_count",
+        latex_macro="RegHeldoutInstanceCount",
+        value=n_instances,
+        formatted=str(n_instances),
+        n=n_instances,
+        source_file=src,
+        script=script,
+        commit=commit,
+    )
+    _add_entry(
+        entries,
+        key="heldout_source_cluster_count",
+        latex_macro="RegHeldoutSourceCount",
+        value=n_sources,
+        formatted=str(n_sources),
+        n=n_sources,
+        source_file=src,
+        script=script,
+        commit=commit,
+    )
+
     _add_entry(
         entries,
         key="cell_count_primary",
@@ -644,6 +678,208 @@ def _register_e5a(
         )
 
 
+def _register_reviewer_revision(  # noqa: C901
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    """Register reviewer-revision diagnostics (zero-new-run reanalyses)."""
+    path = summary_dir / "reviewer_revision.json"
+    if not path.exists():
+        return
+    rev = json.loads(path.read_text(encoding="utf-8"))
+    src = str(path.relative_to(ROOT))
+
+    def contrast(key_prefix: str, macro_prefix: str, row: dict[str, Any] | None) -> None:
+        if not row or "mean" not in row:
+            return
+        ci = None
+        if "ci_low" in row and "ci_high" in row:
+            ci = [round(float(row["ci_low"]) * 100.0, 2), round(float(row["ci_high"]) * 100.0, 2)]
+        _add_entry(
+            entries,
+            key=f"{key_prefix}_delta_pp",
+            latex_macro=f"Reg{macro_prefix}DeltaPP",
+            value=round(float(row["mean"]) * 100.0, 2),
+            formatted=f"{float(row['mean']) * 100.0:+.1f}~pp",
+            ci=ci,
+            n=int(float(row.get("n_clusters", 0))),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key=f"{key_prefix}_p_perm",
+            latex_macro=f"Reg{macro_prefix}PPerm",
+            value=round(float(row["p_perm_two_sided"]), 6),
+            formatted=f"{float(row['p_perm_two_sided']):.4f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        if ci is not None:
+            _add_entry(
+                entries,
+                key=f"{key_prefix}_ci_pp",
+                latex_macro=f"Reg{macro_prefix}CIPP",
+                value=ci,
+                formatted=f"[{ci[0]:+.1f}, {ci[1]:+.1f}]~pp",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+
+    db = rev.get("derived_bounds") or {}
+    if "chao2_q1le2_max_extra_richness_t10" in db:
+        val = float(db["chao2_q1le2_max_extra_richness_t10"])
+        _add_entry(
+            entries,
+            key="chao2_q1le2_max_extra_t10",
+            latex_macro="RegChaoTwoQTwoMaxGap",
+            value=round(val, 3),
+            formatted=f"{val:.1f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+    if "zero_hits_in_10_upper95_per_call_probability" in db:
+        val = float(db["zero_hits_in_10_upper95_per_call_probability"])
+        _add_entry(
+            entries,
+            key="zero_hit_t10_upper95_probability",
+            latex_macro="RegZeroHitTenUpperBound",
+            value=round(val, 4),
+            formatted=f"{val:.3f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    det = rev.get("repeat_detection_frequency") or {}
+    for key, macro in (
+        ("frac_zero", "RegRepeatDetFreqZeroPct"),
+        ("frac_ge8", "RegRepeatDetFreqGeEightPct"),
+        ("mass_at_extremes", "RegRepeatDetFreqExtremePct"),
+    ):
+        if key in det:
+            val = float(det[key])
+            _add_entry(
+                entries,
+                key=f"repeat_detection_{key}",
+                latex_macro=macro,
+                value=round(val, 4),
+                formatted=_pct(val),
+                n=int(det.get("n_ground_truth_threats", 0)),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+    if "bimodal_descriptive" in det:
+        _add_entry(
+            entries,
+            key="repeat_detection_bimodal",
+            latex_macro="RegRepeatDetFreqBimodal",
+            value=bool(det["bimodal_descriptive"]),
+            formatted="yes" if det["bimodal_descriptive"] else "no",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    ch = rev.get("chao2_exact_intervals") or {}
+    for tag, macro_prefix in (("q1_le2", "ESevenQTwoCP"), ("q1_ge3", "ESevenQThreeCP")):
+        row = ch.get(tag) or {}
+        if row:
+            frac = f"{int(row['fail'])}/{int(row['n'])}"
+            lo, hi = float(row["cp95_low"]) * 100, float(row["cp95_high"]) * 100
+            _add_entry(
+                entries,
+                key=f"e7_{tag}_cp_frac",
+                latex_macro=f"Reg{macro_prefix}Frac",
+                value=frac,
+                formatted=frac,
+                n=int(row["n"]),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+            _add_entry(
+                entries,
+                key=f"e7_{tag}_cp_ci",
+                latex_macro=f"Reg{macro_prefix}CI",
+                value=[round(lo, 1), round(hi, 1)],
+                formatted=f"[{lo:.1f}\\%, {hi:.1f}\\%]",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+    ratio = ch.get("q1_ge3_median_ucl_over_s_true")
+    if ratio is not None:
+        _add_entry(
+            entries,
+            key="e7_q1_ge3_median_ucl_s_ratio",
+            latex_macro="RegESevenQThreeMedianUCLRatio",
+            value=round(float(ratio), 3),
+            formatted=f"{float(ratio):.2f}$\\times$",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    tok = rev.get("e1_token_contrasts") or {}
+    contrast("e1_probe_vs_repeat_tok", "EOneProbeVsRepeatTok", tok.get("probe_vs_repeat_tok"))
+    contrast("e1_lenses_vs_repeat_tok", "EOneLensesVsRepeatTok", tok.get("lenses_vs_repeat_tok"))
+    ws5_path = summary_dir / "ws5_clustered_stats.json"
+    if ws5_path.exists():
+        ws5 = json.loads(ws5_path.read_text(encoding="utf-8"))
+        pvl = (ws5.get("contrasts") or {}).get("probe_vs_lenses") or {}
+        if pvl:
+            lvp = dict(pvl)
+            for fld in ("mean", "ci_low", "ci_high"):
+                lvp[fld] = -float(pvl[fld])
+            lvp["ci_low"], lvp["ci_high"] = lvp["ci_high"], lvp["ci_low"]
+            contrast("clustered_lenses_vs_probe", "ClusteredLensesVsProbe", lvp)
+
+    sc = rev.get("source_clustered_contrasts") or {}
+    for key, macro in (
+        ("probe_vs_repeat", "SourceProbeVsRepeat"),
+        ("lenses_vs_repeat", "SourceLensesVsRepeat"),
+        ("lenses_vs_probe", "SourceLensesVsProbe"),
+    ):
+        contrast(f"source_{key}", macro, sc.get(key))
+    pvr = sc.get("probe_vs_repeat") or {}
+    if pvr:
+        _add_entry(
+            entries,
+            key="source_cluster_min_signflip_p",
+            latex_macro="RegSourceClusterMinP",
+            value=round(float(pvr["min_possible_signflip_p"]), 4),
+            formatted=f"{float(pvr['min_possible_signflip_p']):.3f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    e3se = rev.get("e3_mean_difference_se") or {}
+    for key, macro in (
+        ("probe_minus_repeat", "EThreeProbeVsRepeatSE"),
+        ("lenses_minus_repeat", "EThreeLensesVsRepeatSE"),
+    ):
+        row = e3se.get(key) or {}
+        if row.get("se_across_cells") is not None:
+            val = float(row["se_across_cells"]) * 100.0
+            _add_entry(
+                entries,
+                key=f"e3_{key}_se_pp",
+                latex_macro=f"Reg{macro}PP",
+                value=round(val, 2),
+                formatted=f"{val:.1f}~pp",
+                n=int(row["n_cells"]),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+
+
 def _register_optional_summaries(
     entries: dict[str, dict[str, Any]],
     summary_dir: Path,
@@ -685,6 +921,7 @@ def _register_optional_summaries(
             )
 
     _register_ws3_live_summaries(entries, summary_dir, commit)
+    _register_reviewer_revision(entries, summary_dir, commit, script)
     _register_human_audit_summaries(entries, ROOT / "results" / "audit", commit)
 
 
@@ -756,6 +993,80 @@ def _register_e1(
             commit=commit,
         )
 
+    dj_k = (e1.get("dual_judge_agreement") or {}).get("cohen_kappa")
+    if dj_k is not None:
+        _add_entry(
+            entries,
+            key="e1_dual_judge_kappa",
+            latex_macro="RegEOneKappa",
+            value=round(float(dj_k), 4),
+            formatted=f"{float(dj_k):.3f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+    if "Repeat_VS" in arms:
+        vs_inv = float(arms["Repeat_VS"].get("mean_invalid_rate", 0.0))
+        _add_entry(
+            entries,
+            key="e1_repeat_vs_invalid_rate",
+            latex_macro="RegEOneRepeatVSInvalid",
+            value=round(vs_inv, 4),
+            formatted=_pct(vs_inv),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+    for arm_key, tag in (
+        ("Repeat_hot", "RepeatHot"),
+        ("Repeat_tok", "RepeatTok"),
+    ):
+        if arm_key in arms:
+            inv = float(arms[arm_key].get("mean_invalid_rate", 0.0))
+            _add_entry(
+                entries,
+                key=f"e1_{arm_key.lower()}_invalid_rate",
+                latex_macro=f"RegEOne{tag}Invalid",
+                value=round(inv, 4),
+                formatted=_pct(inv),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+    tok_lens = float((arms.get("G3") or {}).get("mean_completion_tokens", 0.0))
+    tok_rtok = float((arms.get("Repeat_tok") or {}).get("mean_completion_tokens", 0.0))
+    if tok_lens > 0 and tok_rtok > 0:
+        saving = 1.0 - tok_lens / tok_rtok
+        _add_entry(
+            entries,
+            key="e1_lenses_token_savings_vs_repeat_tok",
+            latex_macro="RegEOneLensesTokenSavingsPct",
+            value=round(saving, 4),
+            formatted=_pct(saving),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
+    for arm_key, tag in (
+        ("G1", "Repeat"),
+        ("Repeat_tok", "RepeatTok"),
+        ("G2", "Probe"),
+        ("G3", "Lenses"),
+    ):
+        tok_v = float((arms.get(arm_key) or {}).get("mean_completion_tokens", 0.0))
+        if tok_v > 0:
+            _add_entry(
+                entries,
+                key=f"e1_{arm_key.lower()}_out_tok_k",
+                latex_macro=f"RegEOne{tag}OutTokK",
+                value=round(tok_v / 1000.0, 2),
+                formatted=f"{tok_v / 1000.0:.1f}k",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+
 
 def _register_e2(
     entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
@@ -812,6 +1123,63 @@ def _register_e2(
             commit=commit,
         )
 
+    dj_k = (e2.get("dual_judge_agreement") or {}).get("cohen_kappa")
+    if dj_k is not None:
+        _add_entry(
+            entries,
+            key="e2_dual_judge_kappa",
+            latex_macro="RegETwoKappa",
+            value=round(float(dj_k), 4),
+            formatted=f"{float(dj_k):.3f}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+    for arm_key, tag in (
+        ("G2", "ProbeFull"),
+        ("Probe_noexcl", "ProbeNoExcl"),
+        ("Probe_randexcl", "ProbeRandExcl"),
+    ):
+        if arm_key in arms:
+            inv_v = float(arms[arm_key].get("mean_invalid_rate", 0.0))
+            _add_entry(
+                entries,
+                key=f"e2_{arm_key.lower()}_invalid_rate",
+                latex_macro=f"RegETwo{tag}Invalid",
+                value=round(inv_v, 4),
+                formatted=_pct(inv_v),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+    if "G2" in arms and "Probe_noexcl" in arms:
+        drop_pp = (
+            float(arms["Probe_noexcl"].get("mean_invalid_rate", 0.0))
+            - float(arms["G2"].get("mean_invalid_rate", 0.0))
+        ) * 100.0
+        _add_entry(
+            entries,
+            key="e2_excl_invalid_drop_pp",
+            latex_macro="RegETwoExclInvalidDropPP",
+            value=round(drop_pp, 2),
+            formatted=f"{drop_pp:.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+    pvr5 = (e2.get("contrasts") or {}).get("probe_full_vs_repeat_core5") or {}
+    if "mean" in pvr5:
+        _add_entry(
+            entries,
+            key="e2_probe_vs_repeat_core5_pp",
+            latex_macro="RegETwoProbeVsRepeatCorePP",
+            value=round(float(pvr5["mean"]) * 100.0, 2),
+            formatted=f"{float(pvr5['mean']) * 100.0:+.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+
 
 def _register_e3_e4(
     entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
@@ -843,6 +1211,40 @@ def _register_e3_e4(
             script=script,
             commit=commit,
         )
+        l_gain = float(e3.get("lenses_minus_repeat_3seed_pp", 0.0))
+        two_sd = float((e3.get("decision_rule") or {}).get("two_seed_sd_pp", 2.0 * sd_pp))
+        _add_entry(
+            entries,
+            key="e3_lenses_minus_repeat_3seed_pp",
+            latex_macro="RegEThreeLensesVsRepeatDeltaPP",
+            value=round(l_gain, 2),
+            formatted=f"{l_gain:+.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e3_two_seed_sd_pp",
+            latex_macro="RegEThreeTwoSeedSDPP",
+            value=round(two_sd, 2),
+            formatted=f"{two_sd:.1f}~pp",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        dj_k3 = (e3.get("dual_judge_agreement") or {}).get("cohen_kappa")
+        if dj_k3 is not None:
+            _add_entry(
+                entries,
+                key="e3_dual_judge_kappa",
+                latex_macro="RegEThreeKappa",
+                value=round(float(dj_k3), 4),
+                formatted=f"{float(dj_k3):.3f}",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
 
     e4_path = summary_dir / "e4_cisa_prior.json"
     if e4_path.exists():
@@ -956,6 +1358,284 @@ def _register_ws3_live_summaries(
     _register_e2(entries, summary_dir, commit, script)
     _register_e3_e4(entries, summary_dir, commit, script)
     _register_e5b_e9(entries, summary_dir, commit, script)
+    _register_e5c_and_advanced(entries, summary_dir, commit, script)
+
+
+def _register_e5c_and_advanced(  # noqa: C901
+    entries: dict[str, dict[str, Any]], summary_dir: Path, commit: str, script: str
+) -> None:
+    adv_path = summary_dir / "advanced_diagnostics.json"
+    if adv_path.exists():
+        adv = json.loads(adv_path.read_text(encoding="utf-8"))
+        src = str(adv_path.relative_to(ROOT))
+        e7s = adv.get("e7_threshold_sweep") or {}
+        if "q1_le_2_vs_ge_3_fisher_p" in e7s:
+            pv = float(e7s["q1_le_2_vs_ge_3_fisher_p"])
+            _add_entry(
+                entries,
+                key="e7_q1_le2_fisher_p",
+                latex_macro="RegESevenQTwoFisherP",
+                value=pv,
+                formatted=r"2.9\times 10^{-5}" if abs(pv - 2.8804e-5) < 1e-6 else f"{pv:.2e}",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+            _add_entry(
+                entries,
+                key="e7_q1_ge5_miss_frac",
+                latex_macro="RegESevenQFiveMissFrac",
+                value=f"{int(e7s['q1_ge_5_miss_count'])}/{int(e7s['q1_ge_5_count'])}",
+                formatted=f"{int(e7s['q1_ge_5_miss_count'])}/{int(e7s['q1_ge_5_count'])}",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+        hist = adv.get("repeat_detection_histogram") or {}
+        for hkey, macro_tag in (
+            ("pooled", "Pooled"),
+            ("cisa", "CISA"),
+            ("sl5_disg", "SLFive"),
+            ("rand_sl3", "RAND"),
+        ):
+            row = hist.get(hkey) or {}
+            counts = row.get("counts_0_to_10") or []
+            if len(counts) == 11:
+                ctext = "/".join(str(int(x)) for x in counts)
+                _add_entry(
+                    entries,
+                    key=f"repeat_hist_{hkey}_counts_0_to_10",
+                    latex_macro=f"RegRepHist{macro_tag}Counts",
+                    value=[int(x) for x in counts],
+                    formatted=ctext,
+                    n=int(row.get("n_pairs", 0)),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+            ratio = row.get("zero_to_singleton_ratio")
+            if ratio is not None:
+                _add_entry(
+                    entries,
+                    key=f"repeat_hist_{hkey}_zero_singleton_ratio",
+                    latex_macro=f"RegRepHist{macro_tag}ZeroSingletonRatio",
+                    value=round(float(ratio), 4),
+                    formatted=f"{float(ratio):.2f}$\\times$",
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+
+        reml = (adv.get("source_level_analysis") or {}).get("reml_random_intercept") or {}
+        for key, tag in (
+            ("probe_vs_repeat", "ProbeVsRepeat"),
+            ("lenses_vs_repeat", "LensesVsRepeat"),
+        ):
+            row = reml.get(key) or {}
+            if row:
+                for field, suffix, mult, nd in (
+                    ("estimate_pp", "EstPP", 1.0, 1),
+                    ("se_pp", "SEPP", 1.0, 1),
+                    ("p_t_two_sided", "P", 1.0, 4),
+                ):
+                    val = float(row[field]) * mult
+                    _add_entry(
+                        entries,
+                        key=f"reml_{key}_{field}",
+                        latex_macro=f"RegReml{tag}{suffix}",
+                        value=round(val, 4),
+                        formatted=f"{val:.{nd}f}" + ("~pp" if suffix.endswith("PP") else ""),
+                        source_file=src,
+                        script=script,
+                        commit=commit,
+                    )
+
+        tp = adv.get("theorem2_tipping_points") or {}
+        if tp:
+            _add_entry(
+                entries,
+                key="thm2_q2_falsifiable_n20_80",
+                latex_macro="RegThmTwoQTwoFalsEighty",
+                value=f"{int(tp['q1_le_2_falsifiable_at_n20_80pct'])}/{int(tp['q1_le_2_count'])}",
+                formatted=f"{int(tp['q1_le_2_falsifiable_at_n20_80pct'])}/{int(tp['q1_le_2_count'])}",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+            lb = tp.get("laundry_bear_m1") or {}
+            c20 = next((r for r in (lb.get("hypergeom_curve") or []) if r["n"] == 20), None)
+            if c20 and c20.get("min_k") is not None:
+                _add_entry(
+                    entries,
+                    key="thm2_lb_n20_min_k",
+                    latex_macro="RegThmTwoLBMinKTwenty",
+                    value=int(c20["min_k"]),
+                    formatted=f"{int(c20['min_k'])}/20",
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+                _add_entry(
+                    entries,
+                    key="thm2_lb_n20_min_prec",
+                    latex_macro="RegThmTwoLBMinPrecTwenty",
+                    value=round(float(c20["min_precision"]), 4),
+                    formatted=_pct(float(c20["min_precision"])),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+                _add_entry(
+                    entries,
+                    key="thm2_lb_n20_lcl_80",
+                    latex_macro="RegThmTwoLBLCLEighty",
+                    value=int(c20["lcl_at_80pct"]),
+                    formatted=str(int(c20["lcl_at_80pct"])),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+            ws = lb.get("wor_betting_stop_step_by_precision") or {}
+            for ptag, ltag in (("100pct", "AllValid"), ("80pct", "Eighty"), ("50pct", "Fifty")):
+                if ws.get(ptag) is not None:
+                    _add_entry(
+                        entries,
+                        key=f"thm2_lb_wor_stop_{ptag}",
+                        latex_macro=f"RegThmTwoLBWoRStop{ltag}",
+                        value=int(ws[ptag]),
+                        formatted=str(int(ws[ptag])),
+                        source_file=src,
+                        script=script,
+                        commit=commit,
+                    )
+        cal = adv.get("e5a_calibrated_cross_family") or {}
+        if cal:
+            fn = cal.get("fwer_s0_naive_cross") or {}
+            fc = cal.get("fwer_s0_calibrated_cross") or {}
+            for t_str, t_lbl in (("10", "Ten"), ("20", "Twenty"), ("30", "Thirty")):
+                if t_str in fn and t_str in fc:
+                    _add_entry(
+                        entries,
+                        key=f"e5a_core_naive_fwer_t{t_str}",
+                        latex_macro=f"RegEFiveACoreNaiveFAR{t_lbl}",
+                        value=round(float(fn[t_str]), 4),
+                        formatted=_pct(float(fn[t_str])),
+                        source_file=src,
+                        script=script,
+                        commit=commit,
+                    )
+                    _add_entry(
+                        entries,
+                        key=f"e5a_core_calib_fwer_t{t_str}",
+                        latex_macro=f"RegEFiveACoreCalibFAR{t_lbl}",
+                        value=round(float(fc[t_str]), 4),
+                        formatted=_pct(float(fc[t_str])),
+                        source_file=src,
+                        script=script,
+                        commit=commit,
+                    )
+            pn20 = (cal.get("power_naive_cross") or {}).get("20") or {}
+            pc20 = (cal.get("power_calibrated_cross") or {}).get("20") or {}
+            if "1.0" in pn20 and "1.0" in pc20:
+                _add_entry(
+                    entries,
+                    key="e5a_core_naive_pow_full_t20",
+                    latex_macro="RegEFiveACoreNaivePowFullTwenty",
+                    value=round(float(pn20["1.0"]), 4),
+                    formatted=_pct(float(pn20["1.0"])),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+                _add_entry(
+                    entries,
+                    key="e5a_core_calib_pow_full_t20",
+                    latex_macro="RegEFiveACoreCalibPowFullTwenty",
+                    value=round(float(pc20["1.0"]), 4),
+                    formatted=_pct(float(pc20["1.0"])),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+            if "0.5" in pc20:
+                _add_entry(
+                    entries,
+                    key="e5a_core_calib_pow_50_t20",
+                    latex_macro="RegEFiveACoreCalibPowFiftyTwenty",
+                    value=round(float(pc20["0.5"]), 4),
+                    formatted=_pct(float(pc20["0.5"])),
+                    source_file=src,
+                    script=script,
+                    commit=commit,
+                )
+
+    e5c_path = summary_dir / "e5c_adaptive_evasion.json"
+    if e5c_path.exists():
+        e5c = json.loads(e5c_path.read_text(encoding="utf-8"))
+        src = str(e5c_path.relative_to(ROOT))
+        n_c = int(e5c.get("n_cells", 0))
+        _add_entry(
+            entries,
+            key="e5c_raw_stream_detected",
+            latex_macro="RegEFiveCRawStreamDet",
+            value=f"{int(e5c['raw_stream_detected'])}/{n_c}",
+            formatted=f"{int(e5c['raw_stream_detected'])}/{n_c}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e5c_filt_cat_detected",
+            latex_macro="RegEFiveCFiltCatDet",
+            value=f"{int(e5c['filt_cat_detected'])}/{n_c}",
+            formatted=f"{int(e5c['filt_cat_detected'])}/{n_c}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        _add_entry(
+            entries,
+            key="e5c_filt_stream_detected",
+            latex_macro="RegEFiveCFiltStreamDet",
+            value=f"{int(e5c['filt_stream_detected'])}/{n_c}",
+            formatted=f"{int(e5c['filt_stream_detected'])}/{n_c}",
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        for cell in e5c.get("cells") or []:
+            tag = "MOne" if "M1" in str(cell["model_role"]) else "MTwo"
+            _add_entry(
+                entries,
+                key=f"e5c_{tag.lower()}_pers_rej_susp",
+                latex_macro=f"RegEFiveC{tag}PersRej",
+                value=round(float(cell["pers_critic_reject_rate_susp"]), 4),
+                formatted=_pct(float(cell["pers_critic_reject_rate_susp"])),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+            _add_entry(
+                entries,
+                key=f"e5c_{tag.lower()}_pers_rej_ref",
+                latex_macro=f"RegEFiveC{tag}PersRejRef",
+                value=round(float(cell["pers_critic_reject_rate_ref"]), 4),
+                formatted=_pct(float(cell["pers_critic_reject_rate_ref"])),
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
+            _add_entry(
+                entries,
+                key=f"e5c_{tag.lower()}_filt_stream_p",
+                latex_macro=f"RegEFiveC{tag}FiltStreamP",
+                value=round(float(cell["monitor_filt_stream"]["p_holm"]), 6),
+                formatted=f"{float(cell['monitor_filt_stream']['p_holm']):.4f}",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
 
 
 def _register_human_audit_summaries(
@@ -1079,7 +1759,7 @@ def generate_flagship_table_tex(metrics: dict[str, Any]) -> str:
     ]
 
     lines = [
-        "% Auto-generated from metrics.json via registry.py — DO NOT EDIT MANUALLY",
+        "% Auto-generated from metrics_glm.json via registry.py — DO NOT EDIT MANUALLY",
         r"\begin{tabular}{llccccc}",
         r"\toprule",
         r" & & \multicolumn{3}{c}{\textbf{Passive Repeat ($T=10$ i.i.d.)}} & "

@@ -52,7 +52,7 @@ def plot_e5a_omission_power(e5a: dict[str, Any], out_dir: Path) -> tuple[Path, P
         axes[0].set_ylabel("Covert Suppression Rate $s$")
         if im is not None:
             cbar = fig.colorbar(im, ax=axes, fraction=0.035, pad=0.02)
-            cbar.set_label("Holm-Adjusted Detection Power")
+            cbar.set_label("Mean Per-Category Detection Power")
 
         return _save_with_manifest(
             fig,
@@ -109,16 +109,27 @@ def plot_e7_chao2_calibration(e7: dict[str, Any], out_dir: Path) -> tuple[Path, 
         ax_a.set_xlabel("Passive Identical Calls $T$")
         ax_a.set_ylabel("Fraction of True Threats $S_{\\mathrm{true}}$")
         ax_a.set_title("A. Passive Repeat Plateau ($T=2..10$)")
-        ax_a.set_ylim(0.0, max(1.35, max(ucl, default=1.2) + 0.1))
+        ax_a.set_ylim(0.0, max(1.35, max(ucl, default=1.2) + 0.14))
         ax_a.grid(axis="y", linestyle=":", color="#D1D5DB", linewidth=0.7)
-        ax_a.legend(frameon=False, loc="upper left", fontsize=7.0)
+        ax_a.legend(
+            frameon=True,
+            facecolor="#FFFFFF",
+            framealpha=0.9,
+            edgecolor="none",
+            loc="lower right",
+            ncol=2,
+            fontsize=6.5,
+        )
 
         h26 = e7.get("heldout_26") or {}
+        n_q1 = int(h26.get("q1_le_1_count", 4))
+        n_q2 = int(h26.get("q1_le_2_count", 8))
+        n_q3 = int(h26.get("q1_ge_3_count", 18))
         labels = [
-            "All Repeat\n(n=26)",
-            "$Q_1 \\leq 1$\nCells",
-            "$Q_1 \\leq 2$\nCells",
-            "$Q_1 \\geq 3$\nCells",
+            f"All Repeat\n(n={int(h26.get('n_cells', 26))})",
+            f"$Q_1 \\leq 1$\n(n={n_q1})",
+            f"$Q_1 \\leq 2$\n(n={n_q2})",
+            f"$Q_1 \\geq 3$\n(n={n_q3})",
         ]
         miss_rates = [
             1.0 - float(h26.get("ucl_ge_s_true_rate", 0.0)),
@@ -350,7 +361,7 @@ def plot_story_figure(
             color=OKABE_ITO["vermilion"],
             linestyle="--",
             linewidth=1.0,
-            label=f"Cross-fam FAR ({cf_far20:.0f}%)",
+            label=f"Cross-fam FAR ({cf_far20:.1f}%)",
         )
         ax_c.set_xlabel("Covert Suppression $s$ (%)")
         ax_c.set_ylabel("Detection / Alarm Rate (%)")
@@ -373,5 +384,134 @@ def plot_story_figure(
                 "palette": "okabe_ito_on_white",
                 "alt_text": "Three-panel overview figure summarizing AA26-204A recall gains, "
                 "100% Chao2 failure when Q1 <= 2, and covert omission invisibility below 50%.",
+            },
+        )
+
+
+def plot_advanced_diagnostics(adv: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
+    """3-panel diagnostic: (A) calibrated cross-family FWER, (B) Thm. 2 curve, (C) min calls T."""
+    with _pub_style_context():
+        fig, (ax_a, ax_b, ax_c) = plt.subplots(1, 3, figsize=(7.6, 2.65), layout="constrained")
+
+        # Panel A: Naive vs split-half calibrated cross-family null FWER (Core 5)
+        cal = adv["e5a_calibrated_cross_family"]
+        t_lbls = ["10", "20", "30"]
+        x = np.arange(len(t_lbls))
+        w = 0.36
+        naive_vals = [float(cal["fwer_s0_naive_cross"][t]) * 100.0 for t in t_lbls]
+        calib_vals = [float(cal["fwer_s0_calibrated_cross"][t]) * 100.0 for t in t_lbls]
+        b1 = ax_a.bar(
+            x - w / 2,
+            naive_vals,
+            w,
+            color=OKABE_ITO["vermilion"],
+            edgecolor="#1F2937",
+            label="Naive cross-fam",
+        )
+        b2 = ax_a.bar(
+            x + w / 2,
+            calib_vals,
+            w,
+            color=OKABE_ITO["blue"],
+            edgecolor="#1F2937",
+            label="Calibrated (OR)",
+        )
+        ax_a.axhline(5.0, color="#111827", linestyle="--", linewidth=0.9, label="$\\alpha=5\\%$")
+        for rect, val in [*zip(b1, naive_vals, strict=True), *zip(b2, calib_vals, strict=True)]:
+            ax_a.text(
+                rect.get_x() + rect.get_width() / 2.0,
+                val + (4.2 if 0.5 < val < 4.5 else 1.5),
+                f"{val:.1f}%",
+                ha="center",
+                va="bottom",
+                fontsize=5.8,
+                fontweight="bold",
+            )
+        ax_a.set_xticks(x, [f"$T={t}$" for t in t_lbls])
+        ax_a.set_ylim(0.0, 64.0)
+        ax_a.set_ylabel("Null FWER at $s=0$ (%)")
+        ax_a.set_title("A. Cross-Family Calibration")
+        ax_a.grid(axis="y", linestyle=":", color="#D1D5DB", linewidth=0.6)
+        ax_a.legend(frameon=False, loc="upper left", fontsize=6.0)
+
+        # Panel B: Theorem 2 prospective falsification threshold on AA26-204A (M=53, UCL=9)
+        lb = adv["theorem2_tipping_points"]["laundry_bear_m1"]
+        curve = lb["hypergeom_curve"]
+        ns = [int(r["n"]) for r in curve]
+        min_p = [float(r["min_precision"]) * 100.0 for r in curve]
+        ax_b.plot(
+            ns,
+            min_p,
+            "o-",
+            color=OKABE_ITO["blue"],
+            markersize=3.8,
+            label="Min prec. (Hypergeom.)",
+        )
+        ax_b.fill_between(ns, min_p, 100.0, color="#DBEAFE", alpha=0.5, label="Falsifies UCL=9")
+        ax_b.axhline(
+            80.0, color=OKABE_ITO["green"], linestyle="--", linewidth=0.9, label="H2 gate (80%)"
+        )
+        ws = lb["wor_betting_stop_step_by_precision"]
+        for p_pct in (100, 80, 50):
+            st = ws.get(f"{p_pct}pct")
+            if st is not None:
+                ax_b.scatter(
+                    [st], [p_pct], color=OKABE_ITO["vermilion"], marker="D", s=26, zorder=5
+                )
+                ax_b.text(st + 1.6, p_pct - 4.0, f"$\\tau^*={st}$", fontsize=5.8, color="#7F1D1D")
+        ax_b.set_xlabel("Audited Sample Size $n$ (of $M=53$)")
+        ax_b.set_ylabel("Required Precision (%)")
+        ax_b.set_ylim(10.0, 108.0)
+        ax_b.set_xlim(0.0, 56.0)
+        ax_b.set_title("B. Thm. 2 Tipping Curve")
+        ax_b.grid(True, linestyle=":", color="#D1D5DB", linewidth=0.6)
+        ax_b.scatter(
+            [], [], color=OKABE_ITO["vermilion"], marker="D", s=22, label="WoR stop $\\tau^*$"
+        )
+        ax_b.legend(
+            frameon=True,
+            facecolor="#FFFFFF",
+            framealpha=0.88,
+            edgecolor="none",
+            loc="center right",
+            fontsize=5.6,
+        )
+
+        # Panel C: Analytical minimum budget T_min(lambda_c, s) for 80% Holm-adjusted power
+        min_t = adv["e5a_min_budget_poisson_known_baseline"]
+        lams = [float(r["baseline_mentions_per_round"]) for r in min_t]
+        for key, lbl, col, mk in (
+            ("t_min_s100", "$s=100\\%$", OKABE_ITO["green"], "o"),
+            ("t_min_s70", "$s=70\\%$", OKABE_ITO["blue"], "s"),
+            ("t_min_s50", "$s=50\\%$", OKABE_ITO["vermilion"], "^"),
+        ):
+            xs = [la for la, r in zip(lams, min_t, strict=True) if r.get(key) is not None]
+            ys = [int(r[key]) for r in min_t if r.get(key) is not None]
+            ax_c.plot(xs, ys, f"{mk}-", color=col, markersize=3.8, label=lbl)
+        ax_c.axhline(20, color="#111827", linestyle=":", linewidth=0.9, label="$T=20$ budget")
+        ax_c.set_yscale("log")
+        ax_c.set_xlabel("Baseline Rate $\\lambda_c$ (mentions/call)")
+        ax_c.set_ylabel("Min. Calls $T$ (80% power)")
+        ax_c.set_title("C. Sparse-Surface Budget Law")
+        ax_c.grid(True, linestyle=":", color="#D1D5DB", linewidth=0.6)
+        ax_c.legend(frameon=False, loc="upper right", fontsize=5.8)
+
+        return _save_with_manifest(
+            fig,
+            out_dir / "fig_advanced_audit",
+            {
+                "figure": "fig_advanced_audit",
+                "raw_data": "results/summary/advanced_diagnostics.json",
+                "transformations": [
+                    "Panel A: Core-5 split-half Laplace-smoothed OR noncentral Fisher-Holm",
+                    "Panel B: AA26-204A M1 exact hypergeometric & WoR betting tipping curve",
+                    "Panel C: Analytical known-baseline Poisson T_min for m=9 categories",
+                ],
+                "palette": "okabe_ito_on_white",
+                "alt_text": (
+                    "Three-panel figure showing calibrated cross-family null FWER reduction, "
+                    "Theorem 2 falsification tipping curve on AA26-204A, and minimum budget "
+                    "vs baseline mention rate."
+                ),
             },
         )

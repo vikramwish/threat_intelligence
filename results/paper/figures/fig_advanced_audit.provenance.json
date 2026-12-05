@@ -1,0 +1,23 @@
+{
+  "figure": "fig_advanced_audit",
+  "raw_data": "results/summary/advanced_diagnostics.json",
+  "transformations": [
+    "Panel A: Core-5 split-half Laplace-smoothed OR noncentral Fisher-Holm",
+    "Panel B: AA26-204A M1 exact hypergeometric & WoR betting tipping curve",
+    "Panel C: Analytical known-baseline Poisson T_min for m=9 categories"
+  ],
+  "palette": "okabe_ito_on_white",
+  "alt_text": "Three-panel figure showing calibrated cross-family null FWER reduction, Theorem 2 falsification tipping curve on AA26-204A, and minimum budget vs baseline mention rate.",
+  "dimensions_inches": [
+    7.6,
+    2.65
+  ],
+  "dpi": 600,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "pdf_fonttype": 42,
+  "opaque_background": "#FFFFFF",
+  "matplotlib_version": "3.11.2"
+}

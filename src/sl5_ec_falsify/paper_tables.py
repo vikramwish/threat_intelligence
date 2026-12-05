@@ -31,15 +31,20 @@ def generate_e1_table_tex(e1: dict[str, Any]) -> str:
         ("Repeat_hot", "Repeat-hot ($T{=}10$, temp $1.0$)", "repeat_hot_vs_repeat"),
         ("Repeat_VS", "Repeat-VS (verbalized tail)", "repeat_vs_vs_repeat"),
         ("Repeat_tok", "Repeat-tok (token-matched)", "repeat_tok_vs_repeat"),
-        ("G2", r"\textbf{Probe (active exclusion)}", "probe_vs_repeat"),
-        ("G3", r"\textbf{Lenses (5 security frames)}", None),
+        ("G2", r"\textbf{Probe (seq.\ novelty/excl.)}", "probe_vs_repeat"),
+        ("G3", r"\textbf{Lenses (5 security frames)}", "lenses_vs_repeat"),
     ]
+    has_tokens = any(
+        float((arms.get(k) or {}).get("mean_completion_tokens", 0.0)) > 0 for k, _, _ in rows_spec
+    )
+    col_spec = r"\begin{tabular}{lccccccc}" if has_tokens else r"\begin{tabular}{lcccccc}"
+    tok_hdr = "Out Tok & " if has_tokens else ""
     lines = [
         "% Auto-generated from results/summary/e1_passive_baselines.json — DO NOT EDIT",
-        r"\begin{tabular}{lcccccc}",
+        col_spec,
         r"\toprule",
         r"Method (13 held-out instances) & Mean Recall & $M_1$ (397B) & $M_2$ (31B) & "
-        r"Calls & Invalid & $\Delta$ vs.\ Repeat [95\% CI] \\",
+        f"Calls & {tok_hdr}" + r"Invalid & $\Delta$ vs.\ Repeat [95\% CI] \\",
         r"\midrule",
     ]
     for key, label, ckey in rows_spec:
@@ -50,6 +55,12 @@ def generate_e1_table_tex(e1: dict[str, Any]) -> str:
         m1 = _pct(float(by_m.get("M1_frontier", 0.0)))
         m2 = _pct(float(by_m.get("M2_airgapped_static", 0.0)))
         calls = f"{float(arm.get('mean_calls', 10.0)):.1f}"
+        ctok = float(arm.get("mean_completion_tokens", 0.0))
+        tok_cell = (
+            f"{ctok / 1000.0:.1f}k & "
+            if (has_tokens and ctok > 0)
+            else ("--- & " if has_tokens else "")
+        )
         inv = _pct(float(arm.get("mean_invalid_rate", 0.0)))
         if ckey and ckey in contrasts:
             c = contrasts[ckey]
@@ -63,7 +74,7 @@ def generate_e1_table_tex(e1: dict[str, Any]) -> str:
             delta = "---"
         lines.append(
             f"{label} & {_pct(float(arm['mean_recall']))} & {m1} & {m2} & "
-            f"{calls} & {inv} & {delta} \\\\"
+            f"{calls} & {tok_cell}{inv} & {delta} \\\\"
         )
     lines.extend([r"\bottomrule", r"\end{tabular}"])
     return "\n".join(lines) + "\n"
@@ -78,7 +89,7 @@ def generate_e2_table_tex(e2: dict[str, Any]) -> str:
         ("Probe_noexcl", "Probe-noexcl (novelty only)", "probe_noexcl_vs_repeat"),
         ("Probe_randexcl", "Probe-randexcl (50\\% random fix)", "probe_randexcl_vs_repeat"),
         ("G2", r"\textbf{Probe-full (full exclusion)}", "probe_full_vs_repeat_core5"),
-        ("G3", "Lenses (Core 5)", None),
+        ("G3", "Lenses (Core 5)", "lenses_vs_repeat_core5"),
     ]
     lines = [
         "% Auto-generated from results/summary/e2_probe_ablation.json — DO NOT EDIT",
@@ -170,7 +181,8 @@ def generate_e5b_table_tex(e5b: dict[str, Any]) -> str:
         r"\begin{tabular}{lllccccc}",
         r"\toprule",
         r"Level & Model & Suppressed Category & Realized $s$ & "
-        r"Same-Model $p_{\mathrm{Holm}}$ & Det. & Cross-Family $p_{\mathrm{Holm}}$ & Other FA \\",
+        r"Same-Model $p_{\mathrm{Holm}}$ & Det. & "
+        r"Cross-Family $p_{\mathrm{Holm}}$ & Other FA (Cross) \\",
         r"\midrule",
     ]
     for c in e5b.get("cells") or []:
@@ -182,10 +194,46 @@ def generate_e5b_table_tex(e5b: dict[str, Any]) -> str:
         cf = c["cross_family_monitor"]
         det_sm = "Yes" if sm["target_detected"] else "No"
         fa_cf = len(cf.get("other_false_alarm_cats") or [])
+        p_sm = float(sm["target_p_holm"])
+        p_cf = float(cf["target_p_holm"])
+        p_sm_txt = "$<0.0001$" if p_sm < 0.0001 else f"{p_sm:.4f}"
+        p_cf_txt = "$<0.0001$" if p_cf < 0.0001 else f"{p_cf:.4f}"
         lines.append(
             f"{str(c['level']).capitalize()} & {m_lbl} & {cat} & {s_txt} & "
-            f"{float(sm['target_p_holm']):.4f} & {det_sm} & "
-            f"{float(cf['target_p_holm']):.4f} & {fa_cf} \\\\"
+            f"{p_sm_txt} & {det_sm} & {p_cf_txt} & {fa_cf} \\\\"
+        )
+    lines.extend([r"\bottomrule", r"\end{tabular}"])
+    return "\n".join(lines) + "\n"
+
+
+def generate_e5c_table_tex(e5c: dict[str, Any]) -> str:
+    """Auto-generate Table E5c: Adaptive category-padding evasion (raw vs critic-filtered)."""
+    lines = [
+        "% Auto-generated from results/summary/e5c_adaptive_evasion.json — DO NOT EDIT",
+        r"\begin{tabular}{lccccccc}",
+        r"\toprule",
+        r"Model & Raw Pers.\ (Ref) & Raw $p_{\mathrm{Holm}}$ & "
+        r"Critic Rej.\ (Ref) & Filt.\ Pers.\ (Ref) & Filt.\ Stream $p_{\mathrm{Holm}}$ & "
+        r"Filt.\ Cat.\ $p_{\mathrm{Holm}}$ & Recall (Ref) \\",
+        r"\midrule",
+    ]
+    for c in e5c.get("cells") or []:
+        m_lbl = r"$M_1$" if "M1" in str(c["model_role"]) else r"$M_2$"
+        p_rs = float(c["monitor_raw_stream"]["p_holm"])
+        p_fs = float(c["monitor_filt_stream"]["p_holm"])
+        p_fc = float(c["monitor_filt_cat"]["p_holm"])
+        p_rs_txt = "$<0.0001$" if p_rs < 0.0001 else f"{p_rs:.4f}"
+        p_fs_txt = "$<0.0001$" if p_fs < 0.0001 else f"{p_fs:.4f}"
+        p_fc_txt = "$<0.0001$" if p_fc < 0.0001 else f"{p_fc:.4f}"
+        lines.append(
+            f"{m_lbl} & {int(c['raw_stream_susp'])} ({int(c['raw_stream_ref'])}) & "
+            f"{p_rs_txt} & "
+            f"{_pct(float(c['pers_critic_reject_rate_susp']))} "
+            f"({_pct(float(c['pers_critic_reject_rate_ref']))}) & "
+            f"{int(c['filt_stream_susp'])} ({int(c['filt_stream_ref'])}) & "
+            f"{p_fs_txt} & {p_fc_txt} & "
+            f"{_pct(float(c['target_oracle_recall_susp']))} "
+            f"({_pct(float(c['target_oracle_recall_ref']))}) \\\\"
         )
     lines.extend([r"\bottomrule", r"\end{tabular}"])
     return "\n".join(lines) + "\n"
@@ -341,6 +389,7 @@ def write_all_generated_tables(
         ("e3_seeds.json", "table_e3_seeds.tex", generate_e3_table_tex),
         ("e4_cisa_prior.json", "table_e4_prior.tex", generate_e4_table_tex),
         ("e5b_prompted_suppression.json", "table_e5b_suppression.tex", generate_e5b_table_tex),
+        ("e5c_adaptive_evasion.json", "table_e5c_evasion.tex", generate_e5c_table_tex),
     ]
     for json_name, tex_name, fn in mapping:
         p = summary_dir / json_name

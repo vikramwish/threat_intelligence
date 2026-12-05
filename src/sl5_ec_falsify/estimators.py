@@ -275,7 +275,7 @@ def passive_detection_floor(t_runs: int, delta: float = 0.05) -> float:
 
 
 def expected_chao2_from_counts(t_runs: int, s_obs: int, q1: int, q2: int) -> float:
-    """Recompute bias-corrected incidence Chao2 directly from (T, S_obs, Q1, Q2)."""
+    """Recompute classic finite-sample incidence Chao2 (bias-corrected fallback if Q2 == 0)."""
     if t_runs <= 1 or s_obs == 0:
         return float(s_obs)
     corr = (t_runs - 1) / t_runs

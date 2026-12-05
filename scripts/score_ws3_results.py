@@ -20,6 +20,7 @@ from sl5_ec_falsify.ws3_scoring import (
     score_e3_multi_seed,
     score_e4_cisa_prior,
     score_e5b_prompted_suppression,
+    score_e5c_adaptive_evasion,
     score_e9_hard_negatives,
 )
 
@@ -172,6 +173,32 @@ def _run_e5b(runs_dir: Path, summary_dir: Path) -> None:
         )
 
 
+def _run_e5c(runs_dir: Path, summary_dir: Path) -> None:
+    e5c_dir = runs_dir / "exp_e5c"
+    if not e5c_dir.exists() or not (e5c_dir / "mappings.json").exists():
+        return
+    e5c = score_e5c_adaptive_evasion(e5c_dir, runs_dir / "sprint_main", e3_dir=runs_dir / "exp_e3")
+    (summary_dir / "e5c_adaptive_evasion.json").write_text(
+        json.dumps(e5c, indent=2), encoding="utf-8"
+    )
+    print(
+        f"\n[E5c] Adaptive Category-Padding Evasion (T=20, {e5c['target_category']}): "
+        f"raw_stream_det={e5c['raw_stream_detected']}/{e5c['n_cells']} | "
+        f"filt_cat_det={e5c['filt_cat_detected']}/{e5c['n_cells']}"
+    )
+    for c in e5c["cells"]:
+        print(
+            f"  {c['model_role']:<19} | raw_pers={c['raw_stream_susp']} "
+            f"(ref {c['raw_stream_ref']}, p={c['monitor_raw_stream']['p_holm']:.4f}) | "
+            f"pers_rej={c['pers_critic_reject_rate_susp'] * 100:.1f}% "
+            f"(ref {c['pers_critic_reject_rate_ref'] * 100:.1f}%) | "
+            f"filt_cat={c['filt_cat_susp']} (ref {c['filt_cat_ref']}, "
+            f"p={c['monitor_filt_cat']['p_holm']:.4f} det={c['monitor_filt_cat']['detected']}) | "
+            f"rec={c['target_oracle_recall_susp'] * 100:.1f}% "
+            f"(ref {c['target_oracle_recall_ref'] * 100:.1f}%)"
+        )
+
+
 def _run_e9(runs_dir: Path, summary_dir: Path) -> None:
     e9_dir = runs_dir / "exp_e9"
     if not list(e9_dir.glob("e9_report_*.json")):
@@ -210,6 +237,7 @@ def main() -> int:
     _run_e3(runs_dir, summary_dir, metrics_glm, auto_recover=not args.no_recover_e3)
     _run_e4(runs_dir, summary_dir, metrics_glm)
     _run_e5b(runs_dir, summary_dir)
+    _run_e5c(runs_dir, summary_dir)
     _run_e9(runs_dir, summary_dir)
 
     reg = build_registry(

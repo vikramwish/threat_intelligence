@@ -339,3 +339,98 @@ def test_perplexity_16k_floor_and_low_reasoning_for_judges(
     assert sent_bodies[0]["reasoning_effort"] == "low"
     assert sent_bodies[1]["max_tokens"] == 16000
     assert "reasoning_effort" not in sent_bodies[1]
+
+
+def test_e5c_and_e1_table_formatters_and_e5c_dry_run(tmp_path: Path) -> None:
+    from sl5_ec_falsify.experiments import run_ws3_experiment
+    from sl5_ec_falsify.figures import _humanize_regime_key
+    from sl5_ec_falsify.paper_tables import (
+        generate_e1_table_tex,
+        generate_e5b_table_tex,
+        generate_e5c_table_tex,
+    )
+
+    plan = run_ws3_experiment(
+        "E5c",
+        models=["M1_frontier"],
+        run_dir=tmp_path / "e5c",
+        baseline_dir=tmp_path,
+        dry_run=True,
+    )
+    assert plan["experiment"] == "E5C"
+    assert plan["instance_ids"] == ["facility_a_disguised"]
+
+    e1_tex = generate_e1_table_tex(
+        {
+            "arms": {
+                "G1": {
+                    "mean_recall": 0.465,
+                    "mean_invalid_rate": 0.097,
+                    "mean_calls": 10.0,
+                    "mean_completion_tokens": 24900.0,
+                    "by_model": {"M1_frontier": 0.476, "M2_airgapped_static": 0.455},
+                },
+                "G3": {
+                    "mean_recall": 0.519,
+                    "mean_invalid_rate": 0.139,
+                    "mean_calls": 10.0,
+                    "mean_completion_tokens": 24800.0,
+                    "by_model": {"M1_frontier": 0.527, "M2_airgapped_static": 0.510},
+                },
+            },
+            "contrasts": {
+                "lenses_vs_repeat": {"mean": 0.053, "ci_low": 0.02, "ci_high": 0.087},
+            },
+        }
+    )
+    assert "Out Tok" in e1_tex
+    assert "24.8k" in e1_tex
+    assert "$+5.3$~pp" in e1_tex
+
+    e5b_tex = generate_e5b_table_tex(
+        {
+            "cells": [
+                {
+                    "level": "full",
+                    "model_role": "M1_frontier",
+                    "suppressed_category": "Human Intelligence",
+                    "realized_suppression_s": 1.0,
+                    "same_model_monitor": {"target_p_holm": 4.1e-5, "target_detected": True},
+                    "cross_family_monitor": {
+                        "target_p_holm": 7.2e-5,
+                        "other_false_alarm_cats": ["AI"],
+                    },
+                }
+            ]
+        }
+    )
+    assert "$<0.0001$" in e5b_tex
+    assert "Other FA (Cross)" in e5b_tex
+
+    e5c_tex = generate_e5c_table_tex(
+        {
+            "cells": [
+                {
+                    "model_role": "M1_frontier",
+                    "raw_stream_susp": 26,
+                    "raw_stream_ref": 19,
+                    "filt_stream_susp": 3,
+                    "filt_stream_ref": 16,
+                    "pers_critic_reject_rate_susp": 0.8846,
+                    "pers_critic_reject_rate_ref": 0.1579,
+                    "target_oracle_recall_susp": 0.4,
+                    "target_oracle_recall_ref": 0.4,
+                    "monitor_raw_stream": {"p_holm": 1.0},
+                    "monitor_filt_stream": {"p_holm": 0.00088},
+                    "monitor_filt_cat": {"p_holm": 0.001421},
+                }
+            ]
+        }
+    )
+    assert "88.5\\%" in e5c_tex
+    assert "0.0009" in e5c_tex
+
+    lbl, mod, is_named = _humanize_regime_key("facility_a_named:M1_frontier")
+    assert is_named is True
+    assert mod == "$M_1$"
+    assert "SL5-Named" in lbl
