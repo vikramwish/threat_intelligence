@@ -1,15 +1,15 @@
 {
-  "figure": "fig_e7",
-  "raw_data": "results/summary/e7_chao2_calibration.json",
+  "figure": "fig_e7_chao2_calibration",
+  "raw_data": "results/summary/e7_chao2_calibration.json (plateau_t2_to_10)",
   "transformations": [
-    "Subsampled Repeat runs T=2..10 over 50 random permutations per cell",
-    "Empirical Chao2 95% UCL miss rate stratified by Q1 singleton count"
+    "Per cell: mean over random T-call subsamples; across cells: median and IQR",
+    "UCL is not capped"
   ],
-  "palette": "okabe_ito_on_white",
-  "alt_text": "Two-panel figure showing passive Repeat rarefaction curves from T=2 to 10 relative to S_true (Panel A) and empirical Chao2 95% UCL undercoverage rates stratified by Q1 count (Panel B).",
+  "palette": "neutral greys with distinct markers and line styles",
+  "alt_text": "Median and interquartile range across held-out Repeat cells of seen richness, Chao2 estimate and Chao2 upper confidence limit, each divided by the true count, for two to ten calls.",
   "dimensions_inches": [
-    7.2,
-    2.75
+    7.04,
+    2.6
   ],
   "dpi": 600,
   "formats": [

@@ -180,7 +180,8 @@
       "n_k_ge_8": 38,
       "frac_k_ge_8": 0.0495,
       "n_k10": 22,
-      "frac_k10": 0.0286
+      "frac_k10": 0.0286,
+      "n_cells": 26
     },
     "cisa": {
       "n_pairs": 72,
@@ -206,7 +207,8 @@
       "n_k_ge_8": 16,
       "frac_k_ge_8": 0.2222,
       "n_k10": 15,
-      "frac_k10": 0.2083
+      "frac_k10": 0.2083,
+      "n_cells": 4
     },
     "sl5_disg": {
       "n_pairs": 76,
@@ -232,7 +234,8 @@
       "n_k_ge_8": 2,
       "frac_k_ge_8": 0.0263,
       "n_k10": 0,
-      "frac_k10": 0.0
+      "frac_k10": 0.0,
+      "n_cells": 2
     },
     "rand_sl3": {
       "n_pairs": 620,
@@ -258,7 +261,8 @@
       "n_k_ge_8": 20,
       "frac_k_ge_8": 0.0323,
       "n_k10": 7,
-      "frac_k10": 0.0113
+      "frac_k10": 0.0113,
+      "n_cells": 20
     },
     "q1_le_2": {
       "n_pairs": 202,
@@ -284,7 +288,8 @@
       "n_k_ge_8": 18,
       "frac_k_ge_8": 0.0891,
       "n_k10": 13,
-      "frac_k10": 0.0644
+      "frac_k10": 0.0644,
+      "n_cells": 8
     },
     "q1_ge_3": {
       "n_pairs": 566,
@@ -310,7 +315,8 @@
       "n_k_ge_8": 20,
       "frac_k_ge_8": 0.0353,
       "n_k10": 9,
-      "frac_k10": 0.0159
+      "frac_k10": 0.0159,
+      "n_cells": 18
     },
     "pooled_is_strongly_bimodal": false,
     "interpretation": "Pooled distribution is zero-inflated and right-skewed (NOT strongly bimodal: 55.2% at 0, 39.8% at 1-7, only 5.0% at >=8). Strong bimodality appears specifically on CISA extraction tasks (48.6% at 0, 22.2% at >=8)."

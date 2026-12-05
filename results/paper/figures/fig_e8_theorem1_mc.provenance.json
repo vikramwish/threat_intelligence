@@ -4,10 +4,10 @@
   "transformations": [
     "Monte Carlo (2000 trials/cell) of passive head+tail samplers"
   ],
-  "palette": "okabe_ito_on_white",
+  "palette": "neutral greys (simulation, not a method comparison)",
   "alt_text": "Four-panel log-scale plot comparing simulated optimal passive test and Chao2 Q1 test power against Theorem 1 minimax upper bound across T=5..40.",
   "dimensions_inches": [
-    7.4,
+    7.04,
     2.35
   ],
   "dpi": 600,

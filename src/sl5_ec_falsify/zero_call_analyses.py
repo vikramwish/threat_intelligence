@@ -847,6 +847,7 @@ def run_e7_chao2_calibration(
     curve_chao2: dict[int, list[float]] = {t: [] for t in t_levels}
     curve_ucl: dict[int, list[float]] = {t: [] for t in t_levels}
     curve_cov_frac: dict[int, list[float]] = {t: [] for t in t_levels}
+    curve_ucl_raw: dict[int, list[float]] = {t: [] for t in t_levels}
 
     for (inst_id, _mrole, geom), rounds in sorted(round_logs.items()):
         if geom != "G1" or inst_id == "facility_a_named" or len(rounds) < 10:
@@ -861,18 +862,20 @@ def run_e7_chao2_calibration(
                     full_inc[r_i, oid_idx[oid]] = 1
         s_true = float(len(oids))
         for t in t_levels:
-            so_l, c2_l, ucl_l, cov_l = [], [], [], []
+            so_l, c2_l, ucl_l, cov_l, ucl_raw_l = [], [], [], [], []
             for _ in range(n_perms):
                 idx = rng.choice(len(rounds), size=t, replace=False)
                 res = chao2(full_inc[idx])
                 so_l.append(res.s_obs / s_true)
                 c2_l.append(res.estimate / s_true)
                 ucl_l.append(min(3.0, res.ci_high / s_true))
+                ucl_raw_l.append(res.ci_high / s_true)
                 cov_l.append(1.0 if res.ci_high >= s_true else 0.0)
             curve_s_obs[t].append(float(np.mean(so_l)))
             curve_chao2[t].append(float(np.mean(c2_l)))
             curve_ucl[t].append(float(np.mean(ucl_l)))
             curve_cov_frac[t].append(float(np.mean(cov_l)))
+            curve_ucl_raw[t].append(float(np.mean(ucl_raw_l)))
 
     plateau = [
         {
@@ -886,6 +889,17 @@ def run_e7_chao2_calibration(
             "mean_ucl_frac_capped3x": (
                 round(float(np.mean(curve_ucl[t])), 4) if curve_ucl[t] else 0.0
             ),
+            **{
+                f"{name}_{stat}": round(float(np.quantile(vals[t], q)), 4)
+                for name, vals in (
+                    ("s_obs_frac", curve_s_obs),
+                    ("chao2_frac", curve_chao2),
+                    ("ucl_frac_uncapped", curve_ucl_raw),
+                )
+                for stat, q in (("q25", 0.25), ("median", 0.5), ("q75", 0.75))
+                if vals[t]
+            },
+            "n_cells": len(curve_s_obs[t]),
             "ucl_coverage_rate": (
                 round(float(np.mean(curve_cov_frac[t])), 4) if curve_cov_frac[t] else 0.0
             ),

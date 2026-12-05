@@ -43,9 +43,6 @@ from sl5_ec_falsify.client import (
 )
 from sl5_ec_falsify.figures import (
     export_tables_markdown_and_latex,
-    plot_fig1_link_barrier_and_falsification,
-    plot_fig2_regime_heatmap_and_nc1,
-    plot_fig3_pareto_and_adaptation,
 )
 from sl5_ec_falsify.geometries import (
     GeometryRunResult,
@@ -1042,11 +1039,8 @@ def cmd_status_m3(args: argparse.Namespace) -> int:
 def cmd_render_outputs(args: argparse.Namespace) -> int:
     metrics = json.loads(Path(args.metrics).read_text(encoding="utf-8"))
     out_dir = Path(args.out_dir)
-    plot_fig1_link_barrier_and_falsification(metrics, out_dir / "figures")
-    plot_fig2_regime_heatmap_and_nc1(metrics, out_dir / "figures")
-    plot_fig3_pareto_and_adaptation(metrics, out_dir / "figures")
     export_tables_markdown_and_latex(metrics, out_dir / "tables")
-    print(f"Rendered Figures 1-3 (PDF+PNG) and Tables 1-2 -> {out_dir}")
+    print(f"Rendered legacy Tables 1-3 -> {out_dir} (paper figures: `make exp-zerocall`)")
     return 0
 
 
@@ -1188,7 +1182,7 @@ def main() -> int:
     )
     p_aud.set_defaults(func=cmd_audit)
 
-    p_ren = sub.add_parser("render-outputs", help="Render publication Figures 1-3 & Tables 1-2")
+    p_ren = sub.add_parser("render-outputs", help="Render legacy Tables 1-3 from a metrics JSON")
     p_ren.add_argument("--metrics", required=True)
     p_ren.add_argument("--out-dir", default="results/paper")
     p_ren.set_defaults(func=cmd_render_outputs)

@@ -10,11 +10,15 @@ from pathlib import Path
 
 from sl5_ec_falsify.analysis import aggregate_sprint_metrics
 from sl5_ec_falsify.figures_v2 import (
-    plot_advanced_diagnostics,
+    plot_e5a_calibration,
     plot_e5a_omission_power,
-    plot_e7_chao2_calibration,
+    plot_e7_chao2_plateau,
     plot_e8_theorem1_mc,
-    plot_story_figure,
+    plot_efficiency,
+    plot_method_gains,
+    plot_never_proposed_chao2,
+    plot_omission_budget_law,
+    plot_thm2_prospective,
 )
 from sl5_ec_falsify.registry import ROOT, build_registry
 from sl5_ec_falsify.reviewer_revision import compute_revision_diagnostics, write_source_table
@@ -157,7 +161,7 @@ def main() -> int:
     (summary_dir / "e7_chao2_calibration.json").write_text(
         json.dumps(e7, indent=2), encoding="utf-8"
     )
-    plot_e7_chao2_calibration(e7, fig_dir)
+    plot_e7_chao2_plateau(e7, fig_dir)
     h26 = e7["heldout_26"]
     print(
         f"  E7 held-out (n={h26['n_cells']}): CI covers S_true in "
@@ -172,10 +176,6 @@ def main() -> int:
     plot_e8_theorem1_mc(e8, fig_dir)
     print(f"  E8 all Theorem 1 bounds satisfied: {e8['all_bounds_satisfied']}")
 
-    e4_path = summary_dir / "e4_cisa_prior.json"
-    e4_data = json.loads(e4_path.read_text(encoding="utf-8")) if e4_path.exists() else None
-    plot_story_figure(metrics_glm, e7, e5a, fig_dir, e4_summary=e4_data)
-
     print(
         "[post] Running reviewer-revision diagnostics (detection frequencies/source clustering)..."
     )
@@ -189,7 +189,6 @@ def main() -> int:
         e1=e1_data,
         e3=e3_data,
         e7=e7,
-        fig_dir=fig_dir,
     )
     rev_path = summary_dir / "reviewer_revision.json"
     rev_path.write_text(json.dumps(revision, indent=2), encoding="utf-8")
@@ -211,14 +210,19 @@ def main() -> int:
         f"(bootstrap CI omitted; p={sc['p_perm_two_sided']:.3f}, {sc['n_clusters']} clusters)"
     )
 
-    print("[post] Running advanced zero-call diagnostics and rendering diagnostic figure...")
+    print("[post] Running advanced zero-call diagnostics and rendering paper figures...")
     subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "run_advanced_diagnostics.py")],
         cwd=ROOT,
         check=True,
     )
     adv = json.loads((summary_dir / "advanced_diagnostics.json").read_text(encoding="utf-8"))
-    plot_advanced_diagnostics(adv, fig_dir)
+    plot_never_proposed_chao2(adv["repeat_detection_histogram"], e7, fig_dir)
+    plot_method_gains(revision, ws5, fig_dir)
+    plot_efficiency(revision, fig_dir)
+    plot_e5a_calibration(adv, fig_dir)
+    plot_thm2_prospective(adv, fig_dir)
+    plot_omission_budget_law(adv, fig_dir)
     write_detection_histogram_table(
         adv.get("repeat_detection_histogram") or {},
         [

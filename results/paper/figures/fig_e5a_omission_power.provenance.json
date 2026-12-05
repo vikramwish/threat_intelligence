@@ -1,14 +1,16 @@
 {
-  "figure": "fig_e5a",
+  "figure": "fig_e5a_omission_power",
   "raw_data": "results/summary/e5a_omission_power.json",
   "transformations": [
-    "Simulated covert omission (1000 reps/cell), Fisher-Holm alpha=0.05"
+    "(a) power_grid.same_model: mean per-category Holm-adjusted detection",
+    "(b) fwer_s0_by_t: any-category rejection rate at zero suppression",
+    "1000 simulation repetitions per cell"
   ],
-  "palette": "viridis_perceptually_uniform",
-  "alt_text": "Three-panel heatmap of covert-omission detection power across suppression rate s (0% to 100%) and call budget T (5 to 30) for same-model, cross-family, and Lenses reference monitors.",
+  "palette": "neutral greys with distinct markers and line styles",
+  "alt_text": "Left: detection power against share of a category removed, one line per call budget. Right: family-wise false-alarm rate against call budget for three reference monitors.",
   "dimensions_inches": [
-    7.4,
-    2.75
+    7.04,
+    2.8
   ],
   "dpi": 600,
   "formats": [

@@ -12,12 +12,11 @@ from itertools import product
 from pathlib import Path
 from typing import Any
 
-import matplotlib.pyplot as plt
 import numpy as np
 
 from sl5_ec_falsify.analysis import load_instance_lookup
-from sl5_ec_falsify.estimators import clopper_pearson_ci
-from sl5_ec_falsify.figures import OKABE_ITO, _pub_style_context, _save_with_manifest
+from sl5_ec_falsify.estimators import clopper_pearson_ci, clustered_paired_bootstrap_ci
+from sl5_ec_falsify.ws3_scoring import _index_glm_cells, _score_run_dir_cells
 from sl5_ec_falsify.zero_call_analyses import _load_round_logs
 
 CORE_METHODS = {"G1": "Repeat", "G2": "Probe", "G3": "Lenses"}
@@ -118,7 +117,7 @@ def _cell_recall_rows(metrics_glm: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def compute_detection_frequency(run_dir: Path, out_fig: Path) -> dict[str, Any]:
+def compute_detection_frequency(run_dir: Path) -> dict[str, Any]:
     """Count in how many of 10 Repeat runs each ground-truth threat appears."""
     instances = load_instance_lookup()
     logs = _load_round_logs(run_dir, primary_mapper_slot="secondary")
@@ -161,34 +160,121 @@ def compute_detection_frequency(run_dir: Path, out_fig: Path) -> dict[str, Any]:
         "mean_frequency": float(np.mean(frequencies)) if frequencies else None,
         "per_cell": per_cell,
     }
-    with _pub_style_context():
-        fig, ax = plt.subplots(figsize=(5.2, 2.75), layout="constrained")
-        ax.bar(
-            range(11),
-            np.asarray(hist) / total * 100.0,
-            color=OKABE_ITO["blue"],
-            edgecolor="#1F2937",
-            width=0.72,
-        )
-        ax.set_xticks(range(11))
-        ax.set_xlabel("Repeat Runs Surfacing the Threat (of 10)")
-        ax.set_ylabel("Held-Out Truth Threats (%)")
-        ax.grid(axis="y", linestyle=":", color="#D1D5DB", linewidth=0.6)
-        _save_with_manifest(
-            fig,
-            out_fig,
-            {
-                "figure": "fig_repeat_detection_frequency",
-                "raw_data": "results/runs/sprint_main round logs (GLM primary mapper)",
-                "transformations": [
-                    "Per ground-truth threat, count of the 10 held-out Repeat runs detecting it",
-                ],
-                "palette": "okabe_ito_on_white",
-                "alt_text": "Histogram of how many of ten Repeat runs surface each held-out "
-                "ground-truth threat, pooled across all held-out Repeat cells.",
-            },
-        )
     return result
+
+
+MIN_INSTANCES_FOR_CI = 8
+E1_ARMS = ("G1", "Repeat_hot", "Repeat_VS", "Repeat_tok", "G2", "G3")
+SOURCE_ORDER = ("CISA", "SL5-Disg", "RAND-SL3")
+
+
+def compute_per_instance_gains(metrics_glm: dict[str, Any]) -> list[dict[str, Any]]:
+    """Per-instance Probe/Lenses gains over Repeat (mean of the two single-run model cells)."""
+    by_inst: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in _cell_recall_rows(metrics_glm):
+        by_inst[str(row["instance_id"])].append(row)
+    return [
+        {
+            "instance_id": iid,
+            "source": source_group(iid),
+            "n_cells": len(rows),
+            "probe_minus_repeat_pp": float(np.mean([r["probe_minus_repeat"] for r in rows])) * 100,
+            "lenses_minus_repeat_pp": float(np.mean([r["lenses_minus_repeat"] for r in rows]))
+            * 100,
+        }
+        for iid, rows in sorted(by_inst.items())
+    ]
+
+
+def compute_e1_efficiency(
+    e1_dir: Path, metrics_glm: dict[str, Any], *, n_boot: int = 10000, seed: int = 20261204
+) -> dict[str, Any]:
+    """Per-arm recall/token means with instance-clustered bootstrap CIs, and Lenses - Repeat-tok.
+
+    Reads frozen E1 cells and their persisted mappings only; makes no model calls.
+    """
+    e1_cells, _dj = _score_run_dir_cells(e1_dir, primary_mapper_slot="primary")
+    sprint_dir = e1_dir.parent / "sprint_main"
+    glm = _index_glm_cells(metrics_glm, sprint_dir=sprint_dir if sprint_dir.exists() else None)
+    cells: dict[tuple[str, str], dict[str, dict[str, Any]]] = defaultdict(dict)
+    for (iid, mrole, geom), cell in glm.items():
+        if geom in {"G1", "G2", "G3"}:
+            cells[(iid, mrole)][geom] = cell
+    for cell in e1_cells:
+        cells[(cell["instance_id"], cell["model_role"])][cell["geometry"]] = cell
+    instances = sorted({iid for (iid, _m) in cells})
+
+    def _inst_vals(arm: str, field: str) -> dict[str, float]:
+        out: dict[str, float] = {}
+        for iid in instances:
+            vals = [
+                float(c[arm].get(field, 0) or 0)
+                for (i, _m), c in cells.items()
+                if i == iid and arm in c
+            ]
+            if vals:
+                out[iid] = float(np.mean(vals))
+        return out
+
+    rng = np.random.default_rng(seed)
+    arms: dict[str, Any] = {}
+    per_instance: dict[str, Any] = {}
+    for arm in E1_ARMS:
+        rec = _inst_vals(arm, "recall")
+        tok = _inst_vals(arm, "completion_tokens")
+        ids = sorted(rec)
+        r_arr = np.asarray([rec[i] for i in ids], dtype=float)
+        t_arr = np.asarray([tok[i] for i in ids], dtype=float)
+        idx = rng.integers(0, len(ids), size=(n_boot, len(ids)))
+        r_boot = r_arr[idx].mean(axis=1)
+        t_boot = t_arr[idx].mean(axis=1)
+        arms[arm] = {
+            "n_instances": len(ids),
+            "mean_recall": float(r_arr.mean()),
+            "recall_ci_low": float(np.quantile(r_boot, 0.025)),
+            "recall_ci_high": float(np.quantile(r_boot, 0.975)),
+            "mean_completion_tokens": float(t_arr.mean()),
+            "tokens_ci_low": float(np.quantile(t_boot, 0.025)),
+            "tokens_ci_high": float(np.quantile(t_boot, 0.975)),
+        }
+        per_instance[arm] = {i: {"recall": rec[i], "completion_tokens": tok[i]} for i in ids}
+
+    lens, rtok = per_instance["G3"], per_instance["Repeat_tok"]
+    deltas = {i: lens[i]["recall"] - rtok[i]["recall"] for i in sorted(set(lens) & set(rtok))}
+    by_source: dict[str, Any] = {}
+    for src in SOURCE_ORDER:
+        vals = [d for i, d in deltas.items() if source_group(i) == src]
+        row: dict[str, Any] = {
+            "n_instances": len(vals),
+            "n_cells": sum(
+                1 for (i, _m), c in cells.items() if source_group(i) == src and "Repeat_tok" in c
+            ),
+            "mean_pp": float(np.mean(vals)) * 100,
+            "ci_reported": len(vals) >= MIN_INSTANCES_FOR_CI,
+        }
+        if row["ci_reported"]:
+            boot = clustered_paired_bootstrap_ci(vals, n_boot=n_boot, seed=seed)
+            row["ci_low_pp"] = float(boot["ci_low"]) * 100
+            row["ci_high_pp"] = float(boot["ci_high"]) * 100
+        by_source[src] = row
+    overall = clustered_paired_bootstrap_ci(list(deltas.values()), n_boot=n_boot, seed=seed)
+    return {
+        "unit": "instance (mean of the two single-run model cells)",
+        "ci_method": f"instance-clustered percentile bootstrap, {n_boot} resamples",
+        "min_instances_for_ci": MIN_INSTANCES_FOR_CI,
+        "arms": arms,
+        "per_instance": per_instance,
+        "lenses_minus_repeat_tok": {
+            "per_instance_pp": {i: d * 100 for i, d in deltas.items()},
+            "by_source": by_source,
+            "all_instances": {
+                "n_instances": len(deltas),
+                "mean_pp": float(overall["mean"]) * 100,
+                "ci_low_pp": float(overall["ci_low"]) * 100,
+                "ci_high_pp": float(overall["ci_high"]) * 100,
+            },
+        },
+    }
 
 
 def compute_revision_diagnostics(
@@ -198,9 +284,8 @@ def compute_revision_diagnostics(
     e1: dict[str, Any],
     e3: dict[str, Any] | None,
     e7: dict[str, Any],
-    fig_dir: Path,
 ) -> dict[str, Any]:
-    det = compute_detection_frequency(run_dir, fig_dir / "fig_repeat_detection_frequency")
+    det = compute_detection_frequency(run_dir)
     rows = _cell_recall_rows(metrics_glm)
     source_rows: list[dict[str, Any]] = []
     for src in ("CISA", "SL5-Disg", "RAND-SL3"):
@@ -294,6 +379,8 @@ def compute_revision_diagnostics(
         },
         "repeat_detection_frequency": det,
         "source_recall_table": source_rows,
+        "per_instance_gains": compute_per_instance_gains(metrics_glm),
+        "e1_efficiency": compute_e1_efficiency(run_dir.parent / "exp_e1", metrics_glm),
         "source_clustered_contrasts": source_contrasts,
         "chao2_exact_intervals": {
             "q1_le2": {

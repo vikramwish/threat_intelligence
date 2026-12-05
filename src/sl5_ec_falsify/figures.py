@@ -33,6 +33,34 @@ OKABE_ITO = {
     "grey": "#52525B",  # dark slate grey (7.6:1 vs white)
 }
 
+# Final-size figure width: \\textwidth of research/paper_scaffold/main.tex is 508.78pt
+# (measured with \\typeout{\\the\\textwidth}); 508.78 / 72.27 = 7.04in. Figures are drawn at
+# this width and included with width=\\textwidth, so they are never rescaled.
+FIG_WIDTH_IN = 7.04
+
+# One fixed colour, marker and line style per method across ALL figures. No method uses the
+# vermilion "alarm" hue; markers and line styles differ so the encoding survives greyscale.
+METHOD_STYLE: dict[str, dict[str, Any]] = {
+    "G1": {"label": "Repeat", "color": "#111827", "marker": "o", "linestyle": "-"},
+    "Repeat_hot": {"label": "Repeat-hot", "color": "#52525B", "marker": "v", "linestyle": ":"},
+    "Repeat_VS": {"label": "Repeat-VS", "color": "#52525B", "marker": "X", "linestyle": ":"},
+    "Repeat_tok": {"label": "Repeat-tok", "color": "#996600", "marker": "D", "linestyle": "--"},
+    "G2": {"label": "Probe", "color": "#0072B2", "marker": "s", "linestyle": "-."},
+    "G3": {"label": "Lenses", "color": "#009E73", "marker": "^", "linestyle": "-"},
+    "union": {"label": "Two-model union", "color": "#AA3377", "marker": "P", "linestyle": "--"},
+}
+
+# One fixed colour and marker per benchmark source (Paul Tol "muted"; distinct from methods).
+SOURCE_STYLE: dict[str, dict[str, Any]] = {
+    "CISA": {"label": "CISA", "color": "#CC6677", "marker": "o"},
+    "SL5-Disg": {"label": "SL5-Disg", "color": "#44AA99", "marker": "s"},
+    "RAND-SL3": {"label": "RAND-SL3", "color": "#332288", "marker": "^"},
+}
+
+# Prospective / analytic (non-empirical) curves are drawn grey and dashed.
+PROSPECTIVE_STYLE: dict[str, Any] = {"color": "#6B7280", "linestyle": "--"}
+NEUTRAL_GRID = {"linestyle": ":", "color": "#D1D5DB", "linewidth": 0.6}
+
 _FONTS_REGISTERED = False
 
 
@@ -74,7 +102,7 @@ def _pub_style_context() -> mpl.RcParams | Any:
             "ytick.labelsize": 8,
             "xtick.color": "#374151",
             "ytick.color": "#374151",
-            "legend.fontsize": 7.6,
+            "legend.fontsize": 8,
             "axes.spines.top": False,
             "axes.spines.right": False,
             "pdf.fonttype": 42,
@@ -85,6 +113,12 @@ def _pub_style_context() -> mpl.RcParams | Any:
             "savefig.facecolor": "#FFFFFF",
         }
     )
+
+
+def _metrics_source_label(metrics: dict[str, Any]) -> str:
+    """Describe the metrics dict actually passed in (never assume a file name)."""
+    slot = metrics.get("primary_mapper_slot")
+    return f"caller-supplied metrics dict (primary_mapper_slot={slot!r})"
 
 
 def _save_with_manifest(
@@ -346,7 +380,7 @@ def plot_fig1_link_barrier_and_falsification(
             out_dir / "fig1_link_barrier_falsification",
             {
                 "figure": "fig1",
-                "raw_data": "results/summary/metrics.json",
+                "raw_data": _metrics_source_label(metrics),
                 "transformations": [
                     "G1 multi-run cell mean and mean per-cell 95% asymptotic CI",
                     "G2 cumulative critic-validated unique mechanisms across rounds 1..10",
@@ -444,7 +478,7 @@ def plot_fig2_regime_heatmap_and_nc1(
                 out_dir / "fig2_regimes_and_nc1",
                 {
                     "figure": "fig2",
-                    "raw_data": "results/summary/metrics.json",
+                    "raw_data": _metrics_source_label(metrics),
                     "palette": "viridis+okabe_ito_on_white",
                     "alt_text": "Heatmap of mean recall across 9 RAND SL5 categories (Panel A) "
                     "and pending NC1 panel (Panel B).",
@@ -492,7 +526,7 @@ def plot_fig2_regime_heatmap_and_nc1(
             out_dir / "fig2_regimes_and_nc1",
             {
                 "figure": "fig2",
-                "raw_data": "results/summary/metrics.json",
+                "raw_data": _metrics_source_label(metrics),
                 "transformations": [
                     "Per-category mean recall over facility_a + facility_b cells (0..1 scale)",
                     "Suppressed-category oracle recall on NC1 vs matched unsuppressed G1/G3",
@@ -708,7 +742,7 @@ def plot_fig3_pareto_and_adaptation(
             out_dir / "fig3_pareto_adaptation",
             {
                 "figure": "fig3",
-                "raw_data": "results/summary/metrics.json",
+                "raw_data": _metrics_source_label(metrics),
                 "transformations": [
                     "Per-(model, geometry) token sums and mean recall across 13 instances",
                     "Per-model mean recall, critic invalid rate, and 10-bin ECE across G1/G2/G3",

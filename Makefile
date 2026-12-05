@@ -59,7 +59,7 @@ m3-status: ## Inspect AutoScientist M3 training completion, win-rate, and live s
 audit-human: ## Code blinded human audit interactively (supports FAST=1 RESET=1 TARGET_N=50), then refresh metrics & paper
 	uv run --no-sync python -m sl5_ec_falsify audit --sheet results/audit/blind_audit_sheet.json $(if $(FAST),--fast,) $(if $(RESET),--reset,) $(if $(TARGET_N),--target-n $(TARGET_N),)
 	uv run --no-sync python -m sl5_ec_falsify analyze --run-dir results/runs/$(or $(RUN_ID),sprint_main) --audit-sheet results/audit/blind_audit_sheet.json --unblinding-key results/audit/unblinding_key.json --out results/summary/metrics.json
-	uv run --no-sync python -m sl5_ec_falsify render-outputs --metrics results/summary/metrics.json --out-dir results/paper
+	uv run --no-sync python -m sl5_ec_falsify render-outputs --metrics results/summary/metrics_glm.json --out-dir results/paper
 
 audit-build-v2: ## WS4: archive tainted v1 audit sheet and generate clean blinded H1/H2/H3 sheets
 	uv run --no-sync python scripts/build_human_audit_v2.py --build

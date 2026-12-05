@@ -534,7 +534,7 @@ def _register_ws5(
             latex_macro="RegMapperSensMaxPP",
             value=round(max_mean, 2),
             formatted=f"{max_mean:+.1f}~pp",
-            source_file=src,
+            source_file=f"{src}; results/summary/metrics.json (DeepSeek-mapped comparator)",
             script=script,
             commit=commit,
         )
@@ -899,6 +899,41 @@ def _register_reviewer_revision(  # noqa: C901
                     script=script,
                     commit=commit,
                 )
+
+    lt_src = ((rev.get("e1_efficiency") or {}).get("lenses_minus_repeat_tok") or {}).get(
+        "by_source"
+    ) or {}
+    for sname, tag in (("CISA", "CISA"), ("SL5-Disg", "SLFive"), ("RAND-SL3", "RAND")):
+        row = lt_src.get(sname) or {}
+        if "mean_pp" not in row:
+            continue
+        skey = sname.lower().replace("-", "_")
+        ci = None
+        if row.get("ci_reported"):
+            ci = [round(float(row["ci_low_pp"]), 2), round(float(row["ci_high_pp"]), 2)]
+        _add_entry(
+            entries,
+            key=f"e1_lenses_vs_repeat_tok_{skey}_delta_pp",
+            latex_macro=f"RegEOneLensesVsRepeatTok{tag}DeltaPP",
+            value=round(float(row["mean_pp"]), 2),
+            formatted=f"{float(row['mean_pp']):+.1f}~pp",
+            ci=ci,
+            n=int(row["n_instances"]),
+            source_file=src,
+            script=script,
+            commit=commit,
+        )
+        if ci is not None:
+            _add_entry(
+                entries,
+                key=f"e1_lenses_vs_repeat_tok_{skey}_ci_pp",
+                latex_macro=f"RegEOneLensesVsRepeatTok{tag}CIPP",
+                value=ci,
+                formatted=f"[{ci[0]:+.1f}, {ci[1]:+.1f}]~pp",
+                source_file=src,
+                script=script,
+                commit=commit,
+            )
 
     sc = rev.get("source_clustered_contrasts") or {}
     for key, macro in (
@@ -1474,6 +1509,18 @@ def _register_e5c_and_advanced(  # noqa: C901
                     script=script,
                     commit=commit,
                 )
+            for field, suffix in (("n_pairs", "Threats"), ("n_cells", "Cells")):
+                if row.get(field) is not None:
+                    _add_entry(
+                        entries,
+                        key=f"repeat_hist_{hkey}_{field}",
+                        latex_macro=f"RegRepHist{macro_tag}{suffix}",
+                        value=int(row[field]),
+                        formatted=str(int(row[field])),
+                        source_file=src,
+                        script=script,
+                        commit=commit,
+                    )
             ratio = row.get("zero_to_singleton_ratio")
             if ratio is not None:
                 _add_entry(

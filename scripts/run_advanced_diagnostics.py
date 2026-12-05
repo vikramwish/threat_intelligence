@@ -163,6 +163,7 @@ def compute_repeat_detection_histogram(sprint_dir: Path, e7: dict[str, Any]) -> 
         "q1_le_2": (Counter(), 0),
         "q1_ge_3": (Counter(), 0),
     }
+    n_cells: Counter[str] = Counter()
     for iid in held_ids:
         oids = [o.item_id for o in insts[iid].oracle_items]
         src_bucket = (
@@ -173,6 +174,8 @@ def compute_repeat_detection_histogram(sprint_dir: Path, e7: dict[str, Any]) -> 
         for mrole in ("M1_frontier", "M2_airgapped_static"):
             rnds = logs[(iid, mrole, "G1")]
             q_bucket = "q1_le_2" if q1_map.get((iid, mrole), 99) <= 2 else "q1_ge_3"
+            for bkey in ("pooled", src_bucket, q_bucket):
+                n_cells[bkey] += 1
             for oid in oids:
                 k = sum(1 for r in rnds if oid in r["detected_oids"])
                 for bkey in ("pooled", src_bucket, q_bucket):
@@ -181,6 +184,8 @@ def compute_repeat_detection_histogram(sprint_dir: Path, e7: dict[str, Any]) -> 
                     strata[bkey] = (c, n + 1)
 
     out = {k: _summarize_hist(c, n) for k, (c, n) in strata.items()}
+    for k in strata:
+        out[k]["n_cells"] = int(n_cells[k])
     out["pooled_is_strongly_bimodal"] = bool(out["pooled"]["frac_k_ge_8"] >= 0.15)
     out["interpretation"] = (
         "Pooled distribution is zero-inflated and right-skewed (NOT strongly bimodal: "
