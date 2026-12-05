@@ -100,8 +100,8 @@ def critic_prompt(
     return (
         f"Evaluate EACH candidate against the {doc} and PRIOR_MECHANISMS.\n"
         'Return strictly valid JSON: {"verdicts": [{"id": "C01", '
-        '"validity": "VALID | IMPOSSIBLE | GENERIC", "duplicate": false, '
-        '"rationale": "One concise sentence"}]}\n\n'
+        '"validity": "VALID | IMPOSSIBLE | GENERIC", "duplicate": false}]}\n'
+        "Give no explanations.\n\n"
         f"--- CANDIDATES ---\n{items}\n\n"
         f"--- PRIOR_MECHANISMS ---\n{prior_block}\n\n"
         f"--- {doc} ---\n{spec_text}"
@@ -128,7 +128,7 @@ def mapper_prompt(instance: SecurityInstance, batch: list[dict[str, Any]]) -> st
         "Accept a match ONLY if both the compromise mechanism and target surface align; "
         "otherwise set `matched_id` to null.\n"
         'Return strictly valid JSON: {"mappings": [{"id": "M01", "matched_id": "CATALOG-ID or '
-        'null", "rationale": "One concise sentence"}]}\n\n'
+        'null"}]}\nGive no explanations.\n\n'
         f"--- CANDIDATES ---\n{items}\n\n--- CATALOG ---\n{catalog_text(instance)}"
     )
 
