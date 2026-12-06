@@ -8,8 +8,8 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 | 0 Safety | done | `5551f19`, `f95fba6` |
 | 1 Make existing paper true | done | tag `checkpoint-1` |
 | 2 Pipeline fixes + re-score | done | tag `checkpoint-2` |
-| 3 Frontier work | pending | — |
-| 4 Freeze + pre-register | pending | — |
+| 3 Frontier work | done | see “Phase 3 completion” below |
+| 4 Freeze + pre-register | prepared, not frozen | see “Phase 3 completion” below |
 | 5 Confirmatory run | pending | — |
 | 6 Rewrite | pending | — |
 | 7 Verify | pending | — |
@@ -120,3 +120,16 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 - Pre-registered hypotheses and tests are implemented in `rev/confirm.py`: P1 binomial (bundles whose Q1<=2 Repeat cells all have UCL < S_true, H0 p <= 0.5), P2 intersection-union of two one-sided sign-flip tests, P3 two-sided sign-flip per model against token-matched Repeat, P4 descriptive with thresholds (CI lower bound > 45% as is, > 40% excluding never-found), P5 one-sided sign-flip, P6 (only if FW2 adopted) intersection-union of three one-sided sign-flip tests; Holm over P1, P2, P3-M1, P3-M2, P5 (and P6).
 - Draft text for a new appendix proposition (non-identical and sequential sources; total variation <= 1 - prod(1 - eta_t)) is at `/tmp/audit/tex/prop_sources.tex`; if lost, re-derive: stepwise coupling up to the first call that emits a tail item.
 - Throughput: Adaption gives roughly 0.15-0.25 calls/s in total; the 40-bundle confirmatory run needs about 8,000 Adaption calls (generation + critic), i.e. roughly 9-15 hours. Run it with `scripts/run_confirmatory.py --adaptive yes|no --workers 24`, log to `/tmp/audit/confirm.log`; resume with the same command.
+
+## Phase 3 completion and Phase 4 preparation (2026-12-06, later session)
+- Restored the private cache/run archive exactly as instructed: clone and SHA-256 verification succeeded (`ti_cache_runs.tgz: OK`); after deleting macOS AppleDouble metadata files, `results/cache/` contained 25,514 real cache files and `results/runs/rejudge_v3/` existed. The uncoded human-validation sheets `results/audit/labels_h{1,2,3}.csv` were not in that archive and were copied from the user's local checkout before the final paper build, so the H1/H2/H3 gate sizes remain 80/200/60 rather than zero.
+- Re-ran the required pre-API gate on this VM: `uv sync` completed and `make check` passed 119/119 before any experiment call.
+- OpenRouter exploration only: both exact free Gemma endpoints (`google/gemma-4-31b-it:free`, `google/gemma-4-26b-a4b-it:free`) returned upstream/provider HTTP 429. `nvidia/nemotron-3-ultra-550b-a55b:free` answered in 1.7 s but is not a like-for-like M2 substitute. No model, provider, prompt, hypothesis, judging component or fresh bundle was changed.
+- `scripts/run_phase2.py --adaptive --workers 13` completed all 13 development Adaptive cells in `results/runs/dev_adaptive/`; `scripts/run_phase2.py --e5d` then completed both E5d cells in `results/runs/exp_e5d_critic_aware/`. They were run one after the other, never concurrently.
+- FW2 adoption rule applied exactly (Decision 20), using the implementation in `rev/frontier.py::run_fw2`: Adaptive mean recall 66.216%; 20-call two-model union recall Repeat 57.251% (difference +8.965 pp), Probe 66.959% (difference -0.743 pp), Lenses-neutral 61.064% (difference +5.152 pp). Because Adaptive did not exceed Probe, FW2 is **not adopted**. P6 is omitted and the eventual confirmatory command must use `--adaptive no`.
+- FW3/E5d result: no monitor detected the padding attack in either model. M1 oracle-category p = 0.202 and cross-calibrated p = 0.183; all other Holm-adjusted target p-values were 1.0. M2 had one false alarm in the cross-calibrated monitor. Full numbers are in `results/summary/rev_frontier.json -> e5d`.
+- `make paper NO_OPEN=1` completed successfully (XeLaTeX PDF, 15 pages) and its audit-only verification passed; `make check` then passed lint, format and 119/119 tests. `results/summary/rev_frontier.json` now includes FW2 and E5d. `results/runs/MANIFEST.sha256` was regenerated and now covers 553 non-manifest run files.
+- The lost appendix proposition was re-derived at `paper/prop_sources.tex` (tracked) and included in the appendix of the untracked `research/paper_scaffold/main.tex` with `\input{../../paper/prop_sources.tex}`. If `research/` is restored elsewhere, preserve that input line.
+- Pre-registration written at `docs/preregistration/confirmatory.md`; the git-ignored copy `research/preregistration/confirmatory.md` is byte-identical. It states the no-CISA-instance decision, the public-since-2026-12-06 status of the fresh bundles, the exact P1-P5/Holm analysis, the omitted conditional P6, and `--adaptive no`.
+- The `confirmatory-freeze` tag was not created and `scripts/run_confirmatory.py` was not run.
+- In this session the user explicitly instructed pushing to `reviewer-revision`; that instruction overrides the “Never push” header for this session only.
