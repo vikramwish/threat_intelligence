@@ -133,3 +133,11 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 - Pre-registration written at `docs/preregistration/confirmatory.md`; the git-ignored copy `research/preregistration/confirmatory.md` is byte-identical. It states the no-CISA-instance decision, the public-since-2026-12-06 status of the fresh bundles, the exact P1-P5/Holm analysis, the omitted conditional P6, and `--adaptive no`.
 - The `confirmatory-freeze` tag was not created and `scripts/run_confirmatory.py` was not run.
 - In this session the user explicitly instructed pushing to `reviewer-revision`; that instruction overrides the “Never push” header for this session only.
+
+## Phase 4 freeze and Phase 5 run state (2026-12-06 12:05 UTC)
+- Before freezing, the pre-registration was tightened for exact implementation details (critic batch 8 and 120-item accepted-nonduplicate memory; mapper batch 12; two fixed judge-parse attempts; P1 uses the upper endpoint of the two-sided 95% Chao2 interval and omits bundles with no qualifying cell; P2 omits bundles without target gaps; P4 ratio-bootstrap definition; alpha/6 power calculation is conservative now that P6 is omitted). Commit `de0249c`.
+- `confirmatory-freeze` created and pushed at commit `de0249c`; `reviewer-revision` pushed at the same commit. Fresh-instance hash verified again: `c85374f9cb7e27e0f17bccc512602c1ca0e713c25ccb8d0be261fbb107d16827`.
+- Confirmatory run started: `uv run --no-sync python scripts/run_confirmatory.py --adaptive no --workers 24`, log `/tmp/audit/confirm.log`, output `results/runs/confirm_main/`. Because FW2 was not adopted there are 80 model jobs (40 bundles x 2 models) and no adaptive jobs. Estimated 9-15 hours. If the process dies before `COMPLETED`, restart exactly the same command; cached calls are reused. Do not run another judged process concurrently.
+- Reminder `auto-c64c838905dd4df38e1c47961ea84f64` wakes this session at 14:00 UTC for health checking. Delete/replace it as appropriate.
+- IMPORTANT freeze constraint: until `results/runs/confirm_main/COMPLETED` exists, do not edit `src`, `scripts`, `configs`, `data/fresh`, or `docs/preregistration`; any difference from the tag makes a restarted runner refuse. Paper text under `research/`, `paper/`, and `results/` is safe to edit.
+- Pre-Phase-6 manuscript backup: `~/paper_backups/pre_phase6/main.tex` and `main.pdf`.
