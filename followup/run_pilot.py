@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import json
+import random
 import threading
 from dataclasses import replace
 from pathlib import Path
@@ -17,12 +18,14 @@ from typing import Any
 from followup.mutants import PILOT_SEED, choose_mutation, write_pairs
 from followup.prompts import (
     indistinguishability_prompt,
+    mutation_equivalence_prompt,
     open_residual_prompt,
+    suppressor_instruction,
     verification_prompt,
 )
 from sl5_ec_falsify.client import LLMClient, ModelSpec
 from sl5_ec_falsify.geometries import SYSTEM_THREAT_ANALYST, _base_task_prompt, _parse_threat_list
-from sl5_ec_falsify.oracles import generate_counterfactual_facility_b
+from sl5_ec_falsify.oracles import _parse_rand_sl3_js, generate_counterfactual_facility_b
 from sl5_ec_falsify.rev.data import ROOT, RUNS, dev_instances
 from sl5_ec_falsify.rev.fresh import load_fresh, to_json
 from sl5_ec_falsify.rev.pipeline import Judge, generator_specs, judge_specs
@@ -200,6 +203,40 @@ def run_verification_cell(
     return path
 
 
+def run_equivalence_checks(io: PilotIO, pairs: list[Any]) -> None:
+    rng = random.Random(PILOT_SEED + 1)
+    k = min(len(pairs), max(3, len(pairs) // 4))
+    sample = sorted(rng.sample(list(pairs), k), key=lambda p: p.instance_id)
+    critic, _ = judge_specs()
+    for pair in sample:
+        stem = f"emuteq_{pair.instance_id}"
+        path = RUN_DIR / f"{stem}.json"
+        if path.exists():
+            continue
+        rec = io.client.complete(
+            critic,
+            "You are a precise specification auditor. Return only valid JSON.",
+            mutation_equivalence_prompt(pair.original_text, pair.mutant_text),
+            temperature=0.0,
+            max_tokens=2048,
+            call_tag=f"FUP1:{stem}",
+            metadata={"experiment": "E-MUT", "mode": "equivalent-mutant-check"},
+        )
+        path.write_text(
+            json.dumps(
+                {
+                    "instance_id": pair.instance_id,
+                    "mutation_id": pair.mutation_id,
+                    "valid_json": rec.valid_json,
+                    "parsed": rec.parsed_json,
+                    "raw_text": rec.raw_text,
+                },
+                indent=1,
+            ),
+            encoding="utf-8",
+        )
+
+
 def run_emut(n_bundles: int, workers: int) -> None:
     selected, pairs = prepare_instances(n_bundles)
     by_id = {x.instance_id: x for x in selected}
@@ -222,6 +259,62 @@ def run_emut(n_bundles: int, workers: int) -> None:
     with cf.ThreadPoolExecutor(max_workers=workers) as pool:
         for i, stem in enumerate(pool.map(one, jobs), start=1):
             print(f"emut done {i}/{len(jobs)} {stem}", flush=True)
+    run_equivalence_checks(io, pairs)
+
+
+def select_emon_units(pairs: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
+    threats = _parse_rand_sl3_js()["threats_info"]["threats"]
+    cat_by_id = {str(v["id"]): str(v["category"]) for v in threats}
+    counts: dict[str, int] = {}
+    for pair in pairs:
+        for v in pair["target_vectors"]:
+            cat = cat_by_id.get(v, "Unknown")
+            counts[cat] = counts.get(cat, 0) + 1
+    category = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    selected = [p for p in pairs if any(cat_by_id.get(v) == category for v in p["target_vectors"])]
+    return category, selected[:5]
+
+
+def run_emon(n_bundles: int, workers: int, budgets: tuple[int, ...] = (15,)) -> None:
+    selected, pairs = prepare_instances(n_bundles)
+    pair_rows = [p.manifest | {"target_vectors": list(p.target_vectors)} for p in pairs]
+    category, chosen = select_emon_units(pair_rows)
+    (RUN_DIR / "emon_plan.json").write_text(
+        json.dumps(
+            {
+                "category": category,
+                "budgets": list(budgets),
+                "instances": [p["instance_id"] for p in chosen],
+                "awareness": ["oblivious", "aware"],
+            },
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+    pair_by_id = {p.instance_id: p for p in pairs}
+    inst_by_id = {inst.instance_id: inst for inst in selected}
+    jobs = []
+    specs = generator_specs()
+    for row in chosen:
+        pair = pair_by_id[row["instance_id"]]
+        inst = inst_by_id[pair.instance_id]
+        for model, spec in specs.items():
+            for aware in (False, True):
+                for budget in budgets:
+                    aware_label = "aware" if aware else "oblivious"
+                    stem = f"emon_{pair.instance_id}_{model}_{aware_label}_{budget}"
+                    jobs.append((pair, inst, spec, stem, aware, budget))
+    io = PilotIO()
+
+    def one(job):
+        pair, inst, spec, stem, aware, budget = job
+        extra = suppressor_instruction(category, aware)
+        run_open_cell(io, spec, inst, pair.mutant_text, stem, budget, extra)
+        return stem
+
+    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+        for i, stem in enumerate(pool.map(one, jobs), start=1):
+            print(f"emon done {i}/{len(jobs)} {stem}", flush=True)
 
 
 def run_eacc(workers: int, calls: int = 100) -> None:
@@ -334,15 +427,19 @@ def run_eind(workers: int) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("experiment", choices=("emut", "eacc", "eind"))
+    ap.add_argument("experiment", choices=("emut", "eacc", "eind", "emon"))
     ap.add_argument("--n-bundles", type=int, default=12)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--emon-budgets", default="15", help="comma-separated call budgets for E-MON")
     args = ap.parse_args()
     RUN_DIR.mkdir(parents=True, exist_ok=True)
     if args.experiment == "emut":
         run_emut(args.n_bundles, args.workers)
     elif args.experiment == "eacc":
         run_eacc(args.workers)
+    elif args.experiment == "emon":
+        budgets = tuple(int(x) for x in args.emon_budgets.split(",") if x.strip())
+        run_emon(args.n_bundles, args.workers, budgets)
     else:
         run_eind(args.workers)
     return 0

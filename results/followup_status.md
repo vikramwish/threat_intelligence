@@ -29,6 +29,6 @@ No follow-up API job has started. Because P2 already saturates the same Adaption
 
 [established] A throwaway Adaption throughput probe would add concurrent load to the saturated provider/key and therefore conflicts with the instruction that P2 has absolute priority. No probe will be run. This is a registered methodological deviation: follow-up throughput is estimated from P2 telemetry instead of a throwaway probe.
 
-[inferred] Conservative pilot sizing uses a full E-MUT design of 12 mutation-feasible bundles and a pre-registered minimum of 6 bundles. Full E-MUT requires 528 generation calls before judging overhead. The reduced E-MON design is 300 generation calls; full E-MON (three budget levels) requires 1800 and will not be started unless E-MUT finishes with enough time. E-ACC requires 1000 generation calls and is lower priority.
+[inferred] Conservative pilot sizing uses a full E-MUT design of 12 mutation-feasible bundles and a pre-registered minimum of 6 bundles. Full E-MUT requires 528 generation calls before judging overhead. The reduced E-MON design is 300 generation calls; full E-MON (three budget levels) requires 2100 and will not be started unless E-MUT finishes with enough time. E-ACC requires 1000 generation calls and is lower priority.
 
 [established] Follow-up jobs will use the separate output directory `results/runs/followup_pilot/`, the separate cache directory `results/cache_followup/`, and unique `FUP1` call tags. This is stronger isolation than the shared default cache namespace and does not alter any frozen P2 path.
