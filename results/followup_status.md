@@ -48,3 +48,9 @@ No follow-up API job has started. Because P2 already saturates the same Adaption
 [established] P2 baseline immediately before launch: 1,254 ledger entries and 57 confirmatory cell files. A correct `valid_json` recount at 19:36 IST found 79 invalid rows total, all before pilot launch; none of the first post-launch rows were invalid. The first two minutes after launch extrapolated to higher, not lower, P2 throughput, so the pilot was not paused.
 
 [established] Pilot startup: first generation rows were valid JSON; no pilot invalid rows in the first 24 ledger entries.
+
+## E-MUT worker adjustment — 2026-12-06 19:58 IST
+
+[established] After roughly 24 minutes at four workers, P2 showed no clear throughput or error-rate degradation (post-launch throughput about 821 ledger calls/hour versus the Phase-0 estimate of 884; post-launch invalid share was lower than the pre-launch 15-minute window). To protect the 06:00 IST data cutoff, the pilot process was stopped and immediately restarted with the same command except `--workers 6`. Cache-backed completed calls resume; all JSON artifacts present at restart validated. Worker count was not part of the registered frozen design.
+
+[established] Before restart, the first two E-MUT open cells had completed generation and judging, confirming artifact shape end-to-end; no outcome analysis was run.
