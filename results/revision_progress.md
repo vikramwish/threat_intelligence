@@ -164,3 +164,8 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 
 - Converted the new head-retention/union/token-rescue manuscript numbers to generated registry macros using `paper/add_head_union_macros.py`; `paper/numbers.tex` and `results/registry.json` were regenerated idempotently. `scripts/verify_paper.py --audit-only` reports PASS.
 - Fixed the Figure 1B legend overlap by regenerating the figure through `paper/fix_figure1.py`, a presentation-only wrapper around the frozen plotting implementation; data values are unchanged.
+
+### README public reproducibility update (2026-12-06 20:40 IST)
+
+- Replaced the obsolete sprint README with an accurate reviewer-revision README: current evidence status, confirmatory/follow-up audit trails, quality gates, safety scope, and table-inspection instructions.
+- Known remaining reproducibility limitation: the manuscript scaffold remains private under `research/` pending human review, and bulk raw run outputs are not tracked; `results/runs/MANIFEST.sha256` covers archived artifacts. This must be resolved or explicitly disclosed before final submission.
