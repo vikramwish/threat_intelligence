@@ -1589,6 +1589,468 @@
    "mean_recall": 0.5163509800895201
   }
  },
+ "repeat_invisible_rescue": {
+  "instances": [
+   "cisa_aa26-204a",
+   "cisa_aa26-281a",
+   "facility_a_disguised",
+   "facility_b_01",
+   "facility_b_05"
+  ],
+  "n_cells": 10,
+  "n_invisible": 160,
+  "arms": {
+   "Repeat_fresh": {
+    "n_cells": 10,
+    "n_rescued": 22.5,
+    "n_invisible": 160,
+    "pooled_rate": 0.140625,
+    "mean_cell_rate": 0.15144321997804971,
+    "by_family": {
+     "CISA": {
+      "n_rescued": 5.5,
+      "n_invisible": 36,
+      "rate": 0.1527777777777778
+     },
+     "SL5-Disg": {
+      "n_rescued": 8.5,
+      "n_invisible": 52,
+      "rate": 0.16346153846153846
+     },
+     "RAND-SL3": {
+      "n_rescued": 8.5,
+      "n_invisible": 72,
+      "rate": 0.11805555555555555
+     }
+    },
+    "by_model": {
+     "M1": {
+      "n_rescued": 14.5,
+      "n_invisible": 82,
+      "rate": 0.17682926829268292
+     },
+     "M2": {
+      "n_rescued": 8.0,
+      "n_invisible": 78,
+      "rate": 0.10256410256410256
+     }
+    },
+    "noncisa": {
+     "n_rescued": 17.0,
+     "n_invisible": 124,
+     "rate": 0.13709677419354838
+    }
+   },
+   "Probe": {
+    "n_cells": 10,
+    "n_rescued": 58,
+    "n_invisible": 160,
+    "pooled_rate": 0.3625,
+    "mean_cell_rate": 0.39013631709993934,
+    "by_family": {
+     "CISA": {
+      "n_rescued": 19,
+      "n_invisible": 36,
+      "rate": 0.5277777777777778
+     },
+     "SL5-Disg": {
+      "n_rescued": 10,
+      "n_invisible": 52,
+      "rate": 0.19230769230769232
+     },
+     "RAND-SL3": {
+      "n_rescued": 29,
+      "n_invisible": 72,
+      "rate": 0.4027777777777778
+     }
+    },
+    "by_model": {
+     "M1": {
+      "n_rescued": 32,
+      "n_invisible": 82,
+      "rate": 0.3902439024390244
+     },
+     "M2": {
+      "n_rescued": 26,
+      "n_invisible": 78,
+      "rate": 0.3333333333333333
+     }
+    },
+    "noncisa": {
+     "n_rescued": 39,
+     "n_invisible": 124,
+     "rate": 0.31451612903225806
+    }
+   },
+   "Lenses": {
+    "n_cells": 10,
+    "n_rescued": 45,
+    "n_invisible": 160,
+    "pooled_rate": 0.28125,
+    "mean_cell_rate": 0.26622587514537976,
+    "by_family": {
+     "CISA": {
+      "n_rescued": 11,
+      "n_invisible": 36,
+      "rate": 0.3055555555555556
+     },
+     "SL5-Disg": {
+      "n_rescued": 12,
+      "n_invisible": 52,
+      "rate": 0.23076923076923078
+     },
+     "RAND-SL3": {
+      "n_rescued": 22,
+      "n_invisible": 72,
+      "rate": 0.3055555555555556
+     }
+    },
+    "by_model": {
+     "M1": {
+      "n_rescued": 23,
+      "n_invisible": 82,
+      "rate": 0.2804878048780488
+     },
+     "M2": {
+      "n_rescued": 22,
+      "n_invisible": 78,
+      "rate": 0.28205128205128205
+     }
+    },
+    "noncisa": {
+     "n_rescued": 34,
+     "n_invisible": 124,
+     "rate": 0.27419354838709675
+    }
+   },
+   "Lenses_neutral": {
+    "n_cells": 10,
+    "n_rescued": 25,
+    "n_invisible": 160,
+    "pooled_rate": 0.15625,
+    "mean_cell_rate": 0.13522327468999293,
+    "by_family": {
+     "CISA": {
+      "n_rescued": 7,
+      "n_invisible": 36,
+      "rate": 0.19444444444444445
+     },
+     "SL5-Disg": {
+      "n_rescued": 4,
+      "n_invisible": 52,
+      "rate": 0.07692307692307693
+     },
+     "RAND-SL3": {
+      "n_rescued": 14,
+      "n_invisible": 72,
+      "rate": 0.19444444444444445
+     }
+    },
+    "by_model": {
+     "M1": {
+      "n_rescued": 10,
+      "n_invisible": 82,
+      "rate": 0.12195121951219512
+     },
+     "M2": {
+      "n_rescued": 15,
+      "n_invisible": 78,
+      "rate": 0.19230769230769232
+     }
+    },
+    "noncisa": {
+     "n_rescued": 18,
+     "n_invisible": 124,
+     "rate": 0.14516129032258066
+    }
+   }
+  },
+  "contrasts": {
+   "Probe_vs_Repeat_fresh": {
+    "n": 5,
+    "mean": 0.23869309712188969,
+    "ci_low": 0.12809941520467832,
+    "ci_high": 0.33910732714138286,
+    "p": 0.0625
+   },
+   "Lenses_vs_Repeat_fresh": {
+    "n": 5,
+    "mean": 0.11478265516733008,
+    "ci_low": 0.025250000000000005,
+    "ci_high": 0.19899012236473534,
+    "p": 0.125
+   },
+   "Lenses_neutral_vs_Repeat_fresh": {
+    "n": 5,
+    "mean": -0.016219945288056748,
+    "ci_low": -0.12833551198257082,
+    "ci_high": 0.10363408521303259,
+    "p": 0.8125
+   }
+  },
+  "per_cell": [
+   {
+    "instance_id": "cisa_aa26-204a",
+    "family": "CISA",
+    "model": "M1",
+    "n_invisible": 16,
+    "Probe": {
+     "n_rescued": 9,
+     "rate": 0.5625
+    },
+    "Lenses": {
+     "n_rescued": 4,
+     "rate": 0.25
+    },
+    "Lenses_neutral": {
+     "n_rescued": 3,
+     "rate": 0.1875
+    },
+    "Repeat_fresh": {
+     "n_rescued": 3.0,
+     "rate": 0.1875,
+     "by_seed": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "instance_id": "cisa_aa26-204a",
+    "family": "CISA",
+    "model": "M2",
+    "n_invisible": 15,
+    "Probe": {
+     "n_rescued": 8,
+     "rate": 0.5333333333333333
+    },
+    "Lenses": {
+     "n_rescued": 6,
+     "rate": 0.4
+    },
+    "Lenses_neutral": {
+     "n_rescued": 4,
+     "rate": 0.26666666666666666
+    },
+    "Repeat_fresh": {
+     "n_rescued": 1.5,
+     "rate": 0.1,
+     "by_seed": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "instance_id": "cisa_aa26-281a",
+    "family": "CISA",
+    "model": "M1",
+    "n_invisible": 3,
+    "Probe": {
+     "n_rescued": 1,
+     "rate": 0.3333333333333333
+    },
+    "Lenses": {
+     "n_rescued": 1,
+     "rate": 0.3333333333333333
+    },
+    "Lenses_neutral": {
+     "n_rescued": 0,
+     "rate": 0.0
+    },
+    "Repeat_fresh": {
+     "n_rescued": 0.5,
+     "rate": 0.16666666666666666,
+     "by_seed": [
+      1,
+      0
+     ]
+    }
+   },
+   {
+    "instance_id": "cisa_aa26-281a",
+    "family": "CISA",
+    "model": "M2",
+    "n_invisible": 2,
+    "Probe": {
+     "n_rescued": 1,
+     "rate": 0.5
+    },
+    "Lenses": {
+     "n_rescued": 0,
+     "rate": 0.0
+    },
+    "Lenses_neutral": {
+     "n_rescued": 0,
+     "rate": 0.0
+    },
+    "Repeat_fresh": {
+     "n_rescued": 0.5,
+     "rate": 0.25,
+     "by_seed": [
+      1,
+      0
+     ]
+    }
+   },
+   {
+    "instance_id": "facility_a_disguised",
+    "family": "SL5-Disg",
+    "model": "M1",
+    "n_invisible": 27,
+    "Probe": {
+     "n_rescued": 4,
+     "rate": 0.14814814814814814
+    },
+    "Lenses": {
+     "n_rescued": 5,
+     "rate": 0.18518518518518517
+    },
+    "Lenses_neutral": {
+     "n_rescued": 1,
+     "rate": 0.037037037037037035
+    },
+    "Repeat_fresh": {
+     "n_rescued": 5.0,
+     "rate": 0.18518518518518517,
+     "by_seed": [
+      5,
+      5
+     ]
+    }
+   },
+   {
+    "instance_id": "facility_a_disguised",
+    "family": "SL5-Disg",
+    "model": "M2",
+    "n_invisible": 25,
+    "Probe": {
+     "n_rescued": 6,
+     "rate": 0.24
+    },
+    "Lenses": {
+     "n_rescued": 7,
+     "rate": 0.28
+    },
+    "Lenses_neutral": {
+     "n_rescued": 3,
+     "rate": 0.12
+    },
+    "Repeat_fresh": {
+     "n_rescued": 3.5,
+     "rate": 0.14,
+     "by_seed": [
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "instance_id": "facility_b_01",
+    "family": "RAND-SL3",
+    "model": "M1",
+    "n_invisible": 17,
+    "Probe": {
+     "n_rescued": 9,
+     "rate": 0.5294117647058824
+    },
+    "Lenses": {
+     "n_rescued": 4,
+     "rate": 0.23529411764705882
+    },
+    "Lenses_neutral": {
+     "n_rescued": 1,
+     "rate": 0.058823529411764705
+    },
+    "Repeat_fresh": {
+     "n_rescued": 3.5,
+     "rate": 0.20588235294117646,
+     "by_seed": [
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "instance_id": "facility_b_01",
+    "family": "RAND-SL3",
+    "model": "M2",
+    "n_invisible": 15,
+    "Probe": {
+     "n_rescued": 3,
+     "rate": 0.2
+    },
+    "Lenses": {
+     "n_rescued": 4,
+     "rate": 0.26666666666666666
+    },
+    "Lenses_neutral": {
+     "n_rescued": 2,
+     "rate": 0.13333333333333333
+    },
+    "Repeat_fresh": {
+     "n_rescued": 1.5,
+     "rate": 0.1,
+     "by_seed": [
+      3,
+      0
+     ]
+    }
+   },
+   {
+    "instance_id": "facility_b_05",
+    "family": "RAND-SL3",
+    "model": "M1",
+    "n_invisible": 19,
+    "Probe": {
+     "n_rescued": 9,
+     "rate": 0.47368421052631576
+    },
+    "Lenses": {
+     "n_rescued": 9,
+     "rate": 0.47368421052631576
+    },
+    "Lenses_neutral": {
+     "n_rescued": 5,
+     "rate": 0.2631578947368421
+    },
+    "Repeat_fresh": {
+     "n_rescued": 2.5,
+     "rate": 0.13157894736842105,
+     "by_seed": [
+      3,
+      2
+     ]
+    }
+   },
+   {
+    "instance_id": "facility_b_05",
+    "family": "RAND-SL3",
+    "model": "M2",
+    "n_invisible": 21,
+    "Probe": {
+     "n_rescued": 8,
+     "rate": 0.38095238095238093
+    },
+    "Lenses": {
+     "n_rescued": 5,
+     "rate": 0.23809523809523808
+    },
+    "Lenses_neutral": {
+     "n_rescued": 6,
+     "rate": 0.2857142857142857
+    },
+    "Repeat_fresh": {
+     "n_rescued": 1.0,
+     "rate": 0.047619047619047616,
+     "by_seed": [
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
  "facts": {
   "dev_instances": {
    "key": "dev_instances",
@@ -5704,6 +6166,321 @@
    "formatted": "+4.5~pp",
    "ci": null,
    "n": 10,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_repeat_fresh_pooled": {
+   "key": "rescue_repeat_fresh_pooled",
+   "latex_macro": "RvRescueRepeatFreshPct",
+   "value": 0.140625,
+   "formatted": "14.1\\%",
+   "ci": null,
+   "n": 160,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_repeat_fresh_mean_cell": {
+   "key": "rescue_repeat_fresh_mean_cell",
+   "latex_macro": "RvRescueRepeatFreshMeanCellPct",
+   "value": 0.151443,
+   "formatted": "15.1\\%",
+   "ci": null,
+   "n": 10,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_repeat_fresh_m1": {
+   "key": "rescue_repeat_fresh_m1",
+   "latex_macro": "RvRescueRepeatFreshMOnePct",
+   "value": 0.176829,
+   "formatted": "17.7\\%",
+   "ci": null,
+   "n": 82,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_repeat_fresh_m2": {
+   "key": "rescue_repeat_fresh_m2",
+   "latex_macro": "RvRescueRepeatFreshMTwoPct",
+   "value": 0.102564,
+   "formatted": "10.3\\%",
+   "ci": null,
+   "n": 78,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_repeat_fresh_noncisa": {
+   "key": "rescue_repeat_fresh_noncisa",
+   "latex_macro": "RvRescueRepeatFreshNonCISAPct",
+   "value": 0.137097,
+   "formatted": "13.7\\%",
+   "ci": null,
+   "n": 124,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_pooled": {
+   "key": "rescue_probe_pooled",
+   "latex_macro": "RvRescueProbePct",
+   "value": 0.3625,
+   "formatted": "36.2\\%",
+   "ci": null,
+   "n": 160,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_mean_cell": {
+   "key": "rescue_probe_mean_cell",
+   "latex_macro": "RvRescueProbeMeanCellPct",
+   "value": 0.390136,
+   "formatted": "39.0\\%",
+   "ci": null,
+   "n": 10,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_m1": {
+   "key": "rescue_probe_m1",
+   "latex_macro": "RvRescueProbeMOnePct",
+   "value": 0.390244,
+   "formatted": "39.0\\%",
+   "ci": null,
+   "n": 82,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_m2": {
+   "key": "rescue_probe_m2",
+   "latex_macro": "RvRescueProbeMTwoPct",
+   "value": 0.333333,
+   "formatted": "33.3\\%",
+   "ci": null,
+   "n": 78,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_noncisa": {
+   "key": "rescue_probe_noncisa",
+   "latex_macro": "RvRescueProbeNonCISAPct",
+   "value": 0.314516,
+   "formatted": "31.5\\%",
+   "ci": null,
+   "n": 124,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_n": {
+   "key": "rescue_probe_n",
+   "latex_macro": "RvRescueProbeN",
+   "value": 58,
+   "formatted": "58",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_pooled": {
+   "key": "rescue_lenses_pooled",
+   "latex_macro": "RvRescueLensesPct",
+   "value": 0.28125,
+   "formatted": "28.1\\%",
+   "ci": null,
+   "n": 160,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_mean_cell": {
+   "key": "rescue_lenses_mean_cell",
+   "latex_macro": "RvRescueLensesMeanCellPct",
+   "value": 0.266226,
+   "formatted": "26.6\\%",
+   "ci": null,
+   "n": 10,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_m1": {
+   "key": "rescue_lenses_m1",
+   "latex_macro": "RvRescueLensesMOnePct",
+   "value": 0.280488,
+   "formatted": "28.0\\%",
+   "ci": null,
+   "n": 82,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_m2": {
+   "key": "rescue_lenses_m2",
+   "latex_macro": "RvRescueLensesMTwoPct",
+   "value": 0.282051,
+   "formatted": "28.2\\%",
+   "ci": null,
+   "n": 78,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_noncisa": {
+   "key": "rescue_lenses_noncisa",
+   "latex_macro": "RvRescueLensesNonCISAPct",
+   "value": 0.274194,
+   "formatted": "27.4\\%",
+   "ci": null,
+   "n": 124,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_n": {
+   "key": "rescue_lenses_n",
+   "latex_macro": "RvRescueLensesN",
+   "value": 45,
+   "formatted": "45",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_pooled": {
+   "key": "rescue_lenses_neutral_pooled",
+   "latex_macro": "RvRescueLensesNeutralPct",
+   "value": 0.15625,
+   "formatted": "15.6\\%",
+   "ci": null,
+   "n": 160,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_mean_cell": {
+   "key": "rescue_lenses_neutral_mean_cell",
+   "latex_macro": "RvRescueLensesNeutralMeanCellPct",
+   "value": 0.135223,
+   "formatted": "13.5\\%",
+   "ci": null,
+   "n": 10,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_m1": {
+   "key": "rescue_lenses_neutral_m1",
+   "latex_macro": "RvRescueLensesNeutralMOnePct",
+   "value": 0.121951,
+   "formatted": "12.2\\%",
+   "ci": null,
+   "n": 82,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_m2": {
+   "key": "rescue_lenses_neutral_m2",
+   "latex_macro": "RvRescueLensesNeutralMTwoPct",
+   "value": 0.192308,
+   "formatted": "19.2\\%",
+   "ci": null,
+   "n": 78,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_noncisa": {
+   "key": "rescue_lenses_neutral_noncisa",
+   "latex_macro": "RvRescueLensesNeutralNonCISAPct",
+   "value": 0.145161,
+   "formatted": "14.5\\%",
+   "ci": null,
+   "n": 124,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_n": {
+   "key": "rescue_lenses_neutral_n",
+   "latex_macro": "RvRescueLensesNeutralN",
+   "value": 25,
+   "formatted": "25",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_invisible_n": {
+   "key": "rescue_invisible_n",
+   "latex_macro": "RvRescueInvisibleN",
+   "value": 160,
+   "formatted": "160",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_cells_n": {
+   "key": "rescue_cells_n",
+   "latex_macro": "RvRescueCellsN",
+   "value": 10,
+   "formatted": "10",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_vs_fresh_delta": {
+   "key": "rescue_probe_vs_fresh_delta",
+   "latex_macro": "RvRescueProbeVsFreshDelta",
+   "value": 0.238693,
+   "formatted": "+23.9~pp",
+   "ci": null,
+   "n": 5,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_vs_fresh_ci": {
+   "key": "rescue_probe_vs_fresh_ci",
+   "latex_macro": "RvRescueProbeVsFreshCI",
+   "value": [
+    0.128099,
+    0.339107
+   ],
+   "formatted": "[+12.8, +33.9]~pp",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_probe_vs_fresh_p": {
+   "key": "rescue_probe_vs_fresh_p",
+   "latex_macro": "RvRescueProbeVsFreshP",
+   "value": 0.0625,
+   "formatted": "0.062",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_vs_fresh_delta": {
+   "key": "rescue_lenses_vs_fresh_delta",
+   "latex_macro": "RvRescueLensesVsFreshDelta",
+   "value": 0.114783,
+   "formatted": "+11.5~pp",
+   "ci": null,
+   "n": 5,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_vs_fresh_ci": {
+   "key": "rescue_lenses_vs_fresh_ci",
+   "latex_macro": "RvRescueLensesVsFreshCI",
+   "value": [
+    0.02525,
+    0.19899
+   ],
+   "formatted": "[+2.5, +19.9]~pp",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_vs_fresh_p": {
+   "key": "rescue_lenses_vs_fresh_p",
+   "latex_macro": "RvRescueLensesVsFreshP",
+   "value": 0.125,
+   "formatted": "0.125",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_vs_fresh_delta": {
+   "key": "rescue_lenses_neutral_vs_fresh_delta",
+   "latex_macro": "RvRescueLensesNeutralVsFreshDelta",
+   "value": -0.01622,
+   "formatted": "-1.6~pp",
+   "ci": null,
+   "n": 5,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_vs_fresh_ci": {
+   "key": "rescue_lenses_neutral_vs_fresh_ci",
+   "latex_macro": "RvRescueLensesNeutralVsFreshCI",
+   "value": [
+    -0.128336,
+    0.103634
+   ],
+   "formatted": "[-12.8, +10.4]~pp",
+   "ci": null,
+   "n": null,
+   "source_file": "results/summary/rev_dev.json"
+  },
+  "rescue_lenses_neutral_vs_fresh_p": {
+   "key": "rescue_lenses_neutral_vs_fresh_p",
+   "latex_macro": "RvRescueLensesNeutralVsFreshP",
+   "value": 0.8125,
+   "formatted": "0.812",
+   "ci": null,
+   "n": null,
    "source_file": "results/summary/rev_dev.json"
   },
   "legacy_repeat_recall": {

@@ -2,7 +2,7 @@
   "passed": true,
   "issue_count": 0,
   "issues": [],
-  "checked_metrics": "/home/ubuntu/repos/threat_intelligence/results/summary/metrics_glm.json",
-  "checked_registry": "/home/ubuntu/repos/threat_intelligence/results/registry.json",
-  "checked_tex": "/home/ubuntu/repos/threat_intelligence/research/paper_scaffold/main.tex"
+  "checked_metrics": "/home/ubuntu/repos/threat_intelligence_hackathon_final/results/summary/metrics_glm.json",
+  "checked_registry": "/home/ubuntu/repos/threat_intelligence_hackathon_final/results/registry.json",
+  "checked_tex": "/home/ubuntu/repos/threat_intelligence_hackathon_final/research/paper_scaffold/main.tex"
 }
