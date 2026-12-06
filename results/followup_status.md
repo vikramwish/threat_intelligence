@@ -32,3 +32,11 @@ No follow-up API job has started. Because P2 already saturates the same Adaption
 [inferred] Conservative pilot sizing uses a full E-MUT design of 12 mutation-feasible bundles and a pre-registered minimum of 6 bundles. Full E-MUT requires 528 generation calls before judging overhead. The reduced E-MON design is 300 generation calls; full E-MON (three budget levels) requires 2100 and will not be started unless E-MUT finishes with enough time. E-ACC requires 1000 generation calls and is lower priority.
 
 [established] Follow-up jobs will use the separate output directory `results/runs/followup_pilot/`, the separate cache directory `results/cache_followup/`, and unique `FUP1` call tags. This is stronger isolation than the shared default cache namespace and does not alter any frozen P2 path.
+
+## 2026-12-06 18:50 IST / 13:20 UTC — follow-up pre-registration committed
+
+[established] Pre-registration commit: `8a1f924` (`2026-12-06T13:19:58Z`), ahead of the 16:00 UTC deadline. Canonical file: `followup/preregistration.md`; byte-identical untracked copy: `research/followup_prereg.md`. `make check` passed immediately before commit: 119/119 tests, lint, format, privacy guard, and secret scan.
+
+[established] No pilot instances were generated and no pilot API calls were made before the registration commit. Generation remains unstarted.
+
+[established] P2 health at this milestone: 1032 ledger entries (244 M1 generation, 259 M2 generation, 408 critic, 121 mapper); 59 invalid rows (5.7%), mostly fixed truncation retries; zero job-level retries; `COMPLETED` absent. P2 remains the priority workload.
