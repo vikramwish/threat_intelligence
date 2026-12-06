@@ -95,6 +95,7 @@ def run_dev(n_reps: int) -> None:
         out["never_detected"], out["chao2_cells"], FIG_DIR, name="fig_dev_detection_chao2"
     )
     figures.fig_accumulation(out["accumulation"], FIG_DIR)
+    figures.fig_repeat_invisible_rescue(out["repeat_invisible_rescue"], FIG_DIR)
 
     # Omission simulation on the Core-5 Repeat pools (30 rounds per model)
     from sl5_ec_falsify.zero_call_analyses import _oracle_category_map

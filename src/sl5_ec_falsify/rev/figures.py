@@ -163,6 +163,64 @@ def fig_accumulation(
     return save(fig, out_dir, name, {"source": source})
 
 
+def fig_repeat_invisible_rescue(
+    rescue: dict[str, Any],
+    out_dir: Path,
+    *,
+    name: str = "fig_dev_rescue",
+    source: str = "results/summary/rev_dev.json",
+) -> Path | None:
+    """Pooled rescue of Repeat-invisible oracle items, overall and stratified by family."""
+    if not rescue.get("arms"):
+        return None
+    apply_style()
+    panels = [
+        ("All", None),
+        *[
+            (fam, fam)
+            for fam in FAMILIES
+            if any(fam in a.get("by_family", {}) for a in rescue["arms"].values())
+        ],
+    ]
+    fig, axes = plt.subplots(1, len(panels), figsize=(FIG_WIDTH_IN, 2.25), sharey=True)
+    if len(panels) == 1:
+        axes = [axes]
+    arm_order = [
+        a for a in ("Repeat_fresh", "Probe", "Lenses", "Lenses_neutral") if a in rescue["arms"]
+    ]
+    labels = {
+        "Repeat_fresh": "Fresh\nRepeat",
+        "Probe": "Probe",
+        "Lenses": "Lenses\noriginal",
+        "Lenses_neutral": "Lenses\nneutral",
+    }
+    for ax, (title, fam) in zip(axes, panels, strict=True):
+        xs = np.arange(len(arm_order))
+        vals = []
+        for arm in arm_order:
+            row = rescue["arms"][arm]
+            if fam is None:
+                vals.append(100 * row["pooled_rate"])
+            else:
+                vals.append(100 * row.get("by_family", {}).get(fam, {}).get("rate", np.nan))
+        for x, arm, val in zip(xs, arm_order, vals, strict=True):
+            ax.bar(
+                x,
+                val,
+                width=0.68,
+                color=ARM_STYLE[arm]["color"],
+                edgecolor="black",
+                linewidth=0.35,
+            )
+        ax.set_xticks(xs)
+        ax.set_xticklabels([labels[a] for a in arm_order])
+        ax.set_title(title, fontsize=8.5)
+        ax.set_ylim(0, 100)
+    axes[0].set_ylabel("Repeat-invisible items rescued (%)")
+    fig.tight_layout(w_pad=0.8)
+    return save(fig, out_dir, name, {"source": source, "n_invisible": rescue.get("n_invisible")})
+
+
 def fig_omission(
     sim: dict[str, Any],
     out_dir: Path,

@@ -421,6 +421,197 @@ def never_detected(
 
 
 # ---------------------------------------------------------------------------
+# Rescue of Repeat-invisible items: direct development evidence for tail exposure
+# ---------------------------------------------------------------------------
+def repeat_invisible_rescue(  # noqa: C901
+    facts: Facts,
+    seeded: dict[tuple[str, str, str, int], CellScore],
+    seed1_cells: dict[Key, CellScore],
+    instances: tuple[str, ...],
+    arms: tuple[str, ...] = ("Probe", "Lenses", "Lenses_neutral"),
+) -> dict[str, Any]:
+    """How often an arm detects oracle items invisible in the first ten Repeat calls.
+
+    The comparison set is deliberately conditional: for each instance/model cell, take the
+    oracle items missed in Repeat seed 1 and ask whether another ten-call arm, or a fresh
+    Repeat draw, ever detects them. Fresh Repeat uses the mean of seeds 2 and 3.
+    """
+    base: dict[tuple[str, str], dict[str, Any]] = {}
+    for inst in instances:
+        for model in MODELS:
+            rep = seed1_cells.get((inst, model, "Repeat"))
+            if rep is None or rep.calls != 10:
+                continue
+            invisible = set(rep.oracle_ids) - rep.detected
+            if not invisible:
+                continue
+            row: dict[str, Any] = {
+                "instance_id": inst,
+                "family": family_of(inst),
+                "model": model,
+                "n_invisible": len(invisible),
+            }
+            for arm in arms:
+                c = seed1_cells.get((inst, model, arm))
+                if c is not None:
+                    row[arm] = {
+                        "n_rescued": len(invisible & c.detected),
+                        "rate": len(invisible & c.detected) / len(invisible),
+                    }
+            fresh_rates = []
+            fresh_counts = []
+            for seed in (2, 3):
+                c = seeded.get((inst, model, "Repeat", seed))
+                if c is not None:
+                    fresh_counts.append(len(invisible & c.detected))
+                    fresh_rates.append(len(invisible & c.detected) / len(invisible))
+            if fresh_rates:
+                row["Repeat_fresh"] = {
+                    "n_rescued": float(np.mean(fresh_counts)),
+                    "rate": float(np.mean(fresh_rates)),
+                    "by_seed": fresh_counts,
+                }
+            base[(inst, model)] = row
+
+    rows = list(base.values())
+    out: dict[str, Any] = {
+        "instances": list(instances),
+        "n_cells": len(rows),
+        "n_invisible": sum(r["n_invisible"] for r in rows),
+        "arms": {},
+        "contrasts": {},
+        "per_cell": rows,
+    }
+    if not rows:
+        return out
+
+    all_arms = ("Repeat_fresh", *arms)
+    labels = {
+        "Repeat_fresh": "RepeatFresh",
+        "Probe": "Probe",
+        "Lenses": "Lenses",
+        "Lenses_neutral": "LensesNeutral",
+    }
+    for arm in all_arms:
+        use = [r for r in rows if arm in r]
+        if not use:
+            continue
+        num = sum(r[arm]["n_rescued"] for r in use)
+        den = sum(r["n_invisible"] for r in use)
+        pooled = num / den if den else float("nan")
+        mean_cell = float(np.mean([r[arm]["rate"] for r in use]))
+        fam_rows: dict[str, Any] = {}
+        for fam in FAMILIES:
+            sub = [r for r in use if r["family"] == fam]
+            if not sub:
+                continue
+            fnum = sum(r[arm]["n_rescued"] for r in sub)
+            fden = sum(r["n_invisible"] for r in sub)
+            fam_rows[fam] = {
+                "n_rescued": fnum,
+                "n_invisible": fden,
+                "rate": fnum / fden if fden else float("nan"),
+            }
+        model_rows: dict[str, Any] = {}
+        for model in MODELS:
+            sub = [r for r in use if r["model"] == model]
+            if not sub:
+                continue
+            mnum = sum(r[arm]["n_rescued"] for r in sub)
+            mden = sum(r["n_invisible"] for r in sub)
+            model_rows[model] = {
+                "n_rescued": mnum,
+                "n_invisible": mden,
+                "rate": mnum / mden if mden else float("nan"),
+            }
+        noncisa = [r for r in use if r["family"] != "CISA"]
+        ncnum = sum(r[arm]["n_rescued"] for r in noncisa)
+        ncden = sum(r["n_invisible"] for r in noncisa)
+        noncisa_row = {
+            "n_rescued": ncnum,
+            "n_invisible": ncden,
+            "rate": ncnum / ncden if ncden else float("nan"),
+        }
+        out["arms"][arm] = {
+            "n_cells": len(use),
+            "n_rescued": num,
+            "n_invisible": den,
+            "pooled_rate": pooled,
+            "mean_cell_rate": mean_cell,
+            "by_family": fam_rows,
+            "by_model": model_rows,
+            "noncisa": noncisa_row,
+        }
+        tag = labels[arm]
+        facts.pct(f"rescue_{arm}_pooled".lower(), f"RvRescue{tag}Pct", pooled, n=den)
+        facts.pct(
+            f"rescue_{arm}_mean_cell".lower(),
+            f"RvRescue{tag}MeanCellPct",
+            mean_cell,
+            n=len(use),
+        )
+        for model in MODELS:
+            if model in model_rows:
+                facts.pct(
+                    f"rescue_{arm}_{model}".lower(),
+                    f"RvRescue{tag}{MODEL_TAG[model]}Pct",
+                    model_rows[model]["rate"],
+                    n=model_rows[model]["n_invisible"],
+                )
+        if ncden:
+            facts.pct(
+                f"rescue_{arm}_noncisa".lower(),
+                f"RvRescue{tag}NonCISAPct",
+                noncisa_row["rate"],
+                n=ncden,
+            )
+        if arm != "Repeat_fresh":
+            facts.num(
+                f"rescue_{arm}_n".lower(),
+                f"RvRescue{tag}N",
+                num,
+                d=1 if isinstance(num, float) and not num.is_integer() else 0,
+            )
+    facts.num("rescue_invisible_n", "RvRescueInvisibleN", out["n_invisible"])
+    facts.num("rescue_cells_n", "RvRescueCellsN", out["n_cells"])
+
+    def _rate(row: dict[str, Any], arm: str) -> float | None:
+        return row[arm]["rate"] if arm in row else None
+
+    for arm in arms:
+        deltas = []
+        for inst in instances:
+            vals = []
+            for model in MODELS:
+                row = base.get((inst, model))
+                if row is None:
+                    continue
+                a, b = _rate(row, arm), _rate(row, "Repeat_fresh")
+                if a is not None and b is not None:
+                    vals.append(a - b)
+            if vals:
+                deltas.append(float(np.mean(vals)))
+        if len(deltas) >= 2:
+            res = cluster_contrast(deltas)
+            out["contrasts"][f"{arm}_vs_Repeat_fresh"] = res
+            tag = labels[arm]
+            facts.pp(
+                f"rescue_{arm}_vs_fresh_delta".lower(),
+                f"RvRescue{tag}VsFreshDelta",
+                res["mean"],
+                n=res["n"],
+            )
+            facts.pp_ci(
+                f"rescue_{arm}_vs_fresh_ci".lower(),
+                f"RvRescue{tag}VsFreshCI",
+                res["ci_low"],
+                res["ci_high"],
+            )
+            facts.pval(f"rescue_{arm}_vs_fresh_p".lower(), f"RvRescue{tag}VsFreshP", res["p"])
+    return out
+
+
+# ---------------------------------------------------------------------------
 # G3: recall on each RAND bundle's designed zero-coverage vectors
 # ---------------------------------------------------------------------------
 def zero_coverage(

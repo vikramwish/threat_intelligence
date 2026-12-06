@@ -22,6 +22,7 @@ _C = matplotlib.colormaps["cividis"]
 
 ARM_STYLE: dict[str, dict[str, Any]] = {
     "Repeat": {"color": _V(0.02), "marker": "o", "label": "Repeat"},
+    "Repeat_fresh": {"color": _V(0.08), "marker": "o", "label": "Fresh Repeat"},
     "Repeat_tok": {"color": _V(0.16), "marker": "X", "label": "Repeat (token-matched)"},
     "Repeat_hot": {"color": _V(0.10), "marker": "P", "label": "Repeat-hot"},
     "Repeat_VS": {"color": _V(0.22), "marker": "*", "label": "Repeat-VS"},

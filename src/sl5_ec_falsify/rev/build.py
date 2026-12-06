@@ -217,5 +217,9 @@ def build_dev(  # noqa: C901
                     float(np.mean(d)),
                     n=len(d),
                 )
+    rescue_arms = tuple(a for a in ("Probe", "Lenses", "Lenses_neutral") if a in arms_present)
+    out["repeat_invisible_rescue"] = dev.repeat_invisible_rescue(
+        facts, seeded, cells, CORE5, rescue_arms
+    )
     out["facts"] = facts.rows
     return out, facts
