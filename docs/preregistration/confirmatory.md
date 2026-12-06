@@ -22,7 +22,7 @@ Generators are the two development models:
 - M1 (`M1_frontier`): Adaption `qwen3.5-397b`;
 - M2 (`M2_airgapped_static`): Adaption `gemma-4-31b-it`.
 
-Generation temperature is 0.7. The judging pipeline is fixed for every arm and instance: critic v3 is Adaption `deepseek-v4-flash`; mapper v3 is Perplexity `perplexity/glm-5.3-flash`, batch 12; both judge at temperature 0; there are no fallback models. The critic never sees the oracle. The mapper sees the oracle catalogue only for scoring. Prompts, fresh bundles, hypotheses, and the judging pipeline must not change after freeze.
+Generation temperature is 0.7. The exact generation and judge prompt text is the frozen source in `src/sl5_ec_falsify/geometries.py`, `src/sl5_ec_falsify/rev/pipeline.py`, and `src/sl5_ec_falsify/rev/adaptive.py` at the freeze tag. The judging pipeline is fixed for every arm and instance: critic v3 is Adaption `deepseek-v4-flash`, batch 8; mapper v3 is Perplexity `perplexity/glm-5.3-flash`, batch 12; both judge at temperature 0; there are no fallback models. The critic never sees the oracle. It judges rounds in order and carries forward compact mechanisms from accepted non-duplicate threats, using at most the most recent 120 as prior context. The mapper sees the oracle catalogue only for scoring. Each judge batch has at most the two fixed attempts implemented in the pipeline; a missing or unparsable judge row is scored as rejected (critic) or unmapped (mapper). Prompts, fresh bundles, hypotheses, and the judging pipeline must not change after freeze.
 
 ## 3. Arms and call budgets
 
@@ -34,11 +34,13 @@ For every bundle and each of M1 and M2:
 4. **Repeat stream** (`G1`): repeated baseline calls until at least ten calls have been made and cumulative completion tokens reach the largest completion-token total among that cell's Probe, Lenses-original, and Lenses-neutral cells, capped at 30 calls. The first ten calls are the Repeat arm. Prefixes of the same stream supply token-matched Repeat controls.
 5. In the first ten sorted bundles (`facility_c_01` through `facility_c_10`), the Repeat stream is exactly 30 calls for the budget-matched passive secondary check.
 
+The original frames are STRIDE, STPA-Sec, Physical_ICD705, Hardware_SupplyChain, and Personnel_HUMINT. The neutral frames are Frame_A_logic, Frame_B_procedures, Frame_C_site, Frame_D_parts, and Frame_E_people.
+
 If the FW2 adoption rule in Section 6 selects the adaptive arm, each bundle also has one **Adaptive** session of 20 calls total. Before each call, factorised Gamma-Poisson Thompson sampling chooses one of seven frames (Repeat, Probe, or the five neutral frames) and one of the two models. The critic judges every call immediately; the reward is the number of critic-valid, non-duplicate mechanisms in that call. The oracle is not shown to the policy.
 
 ## 4. Scoring and exclusions
 
-All cells are scored by the frozen v3 critic and mapper. A cell is excluded when it has fewer than ten initial rounds or more than two invalid-JSON rounds among its first ten rounds. Excluded cells and unmatched token-matching prefixes are counted and reported in `load_info`. Tests use only cells available for the relevant paired contrast; P5 additionally requires the complete pooled-source set specified below. No replacement calls or post-hoc prompt repairs are permitted after freeze.
+All cells are scored by the frozen v3 critic and mapper. A cell is excluded when it has fewer than ten initial rounds or more than two invalid-JSON rounds among its first ten rounds. Excluded cells and unmatched token-matching prefixes are counted and reported in `load_info`. Tests use only cells available for the relevant paired contrast; P5 additionally requires the complete pooled-source set specified below. Provider or transport failures may be retried by the frozen runner, but no successful protocol cell may be replaced because of its content, and no post-hoc prompt repairs are permitted after freeze.
 
 Recall is the fraction of oracle items mapped from critic-accepted threats. Chao2 is computed on call-by-item incidence. Zero-coverage recall is restricted to the designed target-gap oracle item IDs of each bundle.
 
@@ -50,11 +52,11 @@ Sign-flip tests are the paired permutation tests implemented in `rev/stats.py::s
 
 ### P1 — Chao2 upper limits fall below truth in low-singleton Repeat cells
 
-For Repeat cells with singleton count Q1 <= 2, mark a bundle positive when every such Repeat cell in that bundle has a Chao2 95% upper confidence limit below the true oracle count. Under the null, at most half of bundles are positive. Test: one-sided exact binomial test of the number of positive bundles against probability 0.5.
+For Repeat cells with singleton count Q1 <= 2, mark a bundle positive when every such Repeat cell in that bundle has the upper endpoint of its two-sided 95% Chao2 interval below the true oracle count. Bundles with no qualifying Repeat cell do not enter the binomial denominator. Under the null, at most half of bundles are positive. Test: one-sided exact binomial test of the number of positive bundles against probability 0.5.
 
 ### P2 — Probe detects designed zero-coverage vectors better than both passive repetition and neutral lenses
 
-For each bundle, compute recall restricted to the bundle's designed zero-coverage oracle items. Compute the bundle-level mean differences (over M1 and M2) for:
+For each bundle with designed zero-coverage oracle items, compute recall restricted to those target-gap IDs; bundles without target-gap IDs do not enter P2. Compute the bundle-level mean differences (over M1 and M2) for:
 
 - Probe minus Repeat;
 - Probe minus Lenses-neutral.
@@ -72,7 +74,7 @@ For the first ten Repeat calls, compute the pooled share of oracle items appeari
 1. as is, over all oracle items; and
 2. excluding oracle IDs detected in none of the loaded Repeat, Probe, Lenses-original, or Lenses-neutral cells of either model.
 
-Within each bundle, numerator and denominator are pooled over the two models before the bundle ratio is formed. Compute cluster-bootstrap intervals treating bundles as clusters. P4 is considered confirmed only if the lower interval endpoint is above 45% as is and above 40% after excluding never-found items. P4 is descriptive/thresholded evidence and is not included in the Holm family.
+Within each bundle, numerator and denominator are pooled over the two models before the bundle ratio is formed. The interval is the frozen cluster bootstrap for a pooled ratio, resampling bundles and dividing the resampled numerator total by the resampled denominator total. P4 is considered confirmed only if the lower interval endpoint is above 45% as is and above 40% after excluding never-found items. P4 is descriptive/thresholded evidence and is not included in the Holm family.
 
 ### P5 — pooled diverse-source Chao2 covers the truth more often than Repeat-alone Chao2
 
@@ -98,7 +100,7 @@ Development outcome: **not adopted**. On the 13 development instances, mean Adap
 
 ## 7. Sample size and power
 
-Forty bundles are the maximum permitted by the throughput budget and are the chosen sample size. The power calculation in `results/summary/rev_power.json` resamples the ten development bundles' joint paired differences for the two P2 contrasts. It is a planning approximation using paired t-tests, although the frozen analysis uses sign-flip tests. Under that approximation, 40 bundles give 95.575% power at nominal alpha 0.05 and 80.225% power at the most conservative Holm level alpha/6. The development mean effects used for planning were +21.6 pp for Probe minus Repeat and +20.0 pp for Probe minus Lenses-neutral, with standard deviations 39.9 pp and 37.9 pp.
+Forty bundles are the maximum permitted by the throughput budget and are the chosen sample size. The power calculation in `results/summary/rev_power.json` resamples the ten development bundles' joint paired differences for the two P2 contrasts. It is a planning approximation using paired t-tests, although the frozen analysis uses sign-flip tests. Under that approximation, 40 bundles give 95.575% power at nominal alpha 0.05 and 80.225% power at alpha/6. The alpha/6 calculation was made while P6 was still possible; with P6 omitted, the actual smallest Holm denominator is 5, so alpha/6 is conservative. The development mean effects used for planning were +21.6 pp for Probe minus Repeat and +20.0 pp for Probe minus Lenses-neutral, with standard deviations 39.9 pp and 37.9 pp.
 
 ## 8. Freeze, execution, and analysis
 
