@@ -1,0 +1,45 @@
+\begin{proposition}[Non-identical and sequential sources]
+\label{prop:sequential-sources}
+Fix a finite threat universe $V^* = \mathcal{R}_I \sqcup \mathcal{R}_{\mathrm{tail}}$ and a horizon $T$. At step $t$ an audit policy may choose a source $Z_t$ (for example a model, prompt, frame, or temperature) using the preceding observations $Y_{<t}$. Let $P^{(T)}_{V^*}$ be the resulting law of tail-inclusive observations and $P^{(T)}_{\mathcal{R}_I}$ the law of the corresponding tail-free observations. Assume marginal consistency on every history $h_{t-1}$ containing no tail item: projecting the next tail-inclusive output onto $\mathcal{R}_I$ gives the tail-free output law for the same source and history. Let
+\[
+F_t := \{Y_t \cap \mathcal{R}_{\mathrm{tail}} \neq \emptyset\}
+\]
+be the event that call $t$ emits at least one tail item, and suppose there are constants $\eta_t \in [0,1]$ such that, for every no-tail history $h_{t-1}$,
+\[
+\Pr_{P^{(T)}_{V^*}}\!\left(F_t \,\middle|\, Y_{<t}=h_{t-1}\right) \le \eta_t .
+\]
+Then
+\[
+\mathrm{TV}\!\left(P^{(T)}_{\mathcal{R}_I}, P^{(T)}_{V^*}\right)
+\;\le\;
+1 - \prod_{t=1}^T (1 - \eta_t)
+\;\le\;
+\sum_{t=1}^T \eta_t .
+\]
+Consequently, any level-$\alpha$ test of absence versus presence of the tail has power at most
+\[
+\alpha + 1 - \prod_{t=1}^T (1 - \eta_t)
+\;\le\;
+\alpha + \sum_{t=1}^T \eta_t .
+\]
+Neither independence across calls nor independence of items within a call is required. If the source sequence is fixed in advance, calls are independent, and $\eta_t$ is the exact probability that call $t$ emits at least one tail item, then $1-\prod_t(1-\eta_t)$ is the exact probability of at least one tail emission; for identical calls with $\eta_t=\eta$ this reduces to the bound in Theorem~\ref{thm:minimax}.
+\end{proposition}
+
+\begin{proof}
+Couple the two audit processes step by step. Up to the first tail emission their observations are identical, so the adaptive policy chooses the same source in both processes. On a no-tail history $h_{t-1}$, marginal consistency permits the next tail-free output to be the projection of the next tail-inclusive output; hence the coupled processes first disagree only on the first occurrence of $F_t$.
+
+Let $N_t := \bigcap_{j=1}^t F_j^c$ be the event that no tail item has appeared through call $t$, let $\mathcal{N}_{t-1}$ be the set of length-$(t-1)$ histories containing no tail item, and write $q_t(h_{t-1}) := \Pr(F_t \mid Y_{<t}=h_{t-1})$. Then
+\[
+\Pr(N_t)
+= \sum_{h_{t-1}\in\mathcal{N}_{t-1}} \Pr(Y_{<t}=h_{t-1})\bigl(1-q_t(h_{t-1})\bigr)
+\ge (1-\eta_t)\Pr(N_{t-1}).
+\]
+Iterating from $\Pr(N_0)=1$ yields
+\[
+\Pr(N_T) \ge \prod_{t=1}^T (1-\eta_t),
+\qquad
+\Pr\!\left(\bigcup_{t=1}^T F_t\right)
+\le 1-\prod_{t=1}^T (1-\eta_t).
+\]
+The constructed coupling agrees on $N_T$, so the coupling characterization of total variation gives the first inequality. The inequality $1-\prod_t(1-\eta_t)\le\sum_t\eta_t$ is Boole's inequality (equivalently, Bernoulli's inequality). The power statement follows from variational duality: changing the observation law by at most the displayed total-variation bound can increase the acceptance probability of any $[0,1]$-valued test by no more than that bound.
+\end{proof}
