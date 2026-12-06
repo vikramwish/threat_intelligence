@@ -1,0 +1,247 @@
+{
+ "interpretation": "Exploratory development-set no-API reanalysis.",
+ "n_repeated_draw_cells": 10,
+ "head_retention_means": {
+  "Probe": 0.800691391941392,
+  "Lenses": 0.7848823398823399,
+  "Lenses_neutral": 0.8071402208902209,
+  "Repeat": 1.0
+ },
+ "union_repeat_probe_mean": 0.6674912795184442,
+ "union_repeat_fresh_repeat_mean": 0.5449377990430622,
+ "union_delta_probe_minus_fresh": {
+  "n": 5,
+  "mean": 0.12255348047538202,
+  "ci_low": 0.02988115449915112,
+  "ci_high": 0.2152258064516129,
+  "p_signflip_two_sided": 0.125,
+  "instances_positive": 4,
+  "n_instances": 5
+ },
+ "token_rescue_m1": {
+  "n_instances": 5,
+  "mean_extension_rescue_share": 0.04951267056530214,
+  "mean_probe_rescue_share": 0.4094154913427359,
+  "probe_minus_extension": {
+   "n": 5,
+   "mean": 0.3599028207774338,
+   "ci_low": 0.21637426900584794,
+   "ci_high": 0.5034313725490196
+  },
+  "probe_minus_extension_p": 0.0625,
+  "instances_probe_above_extension": 5,
+  "rows": [
+   {
+    "instance_id": "cisa_aa26-204a",
+    "repeat_invisible_n": 16,
+    "repeat_tok_calls": 11,
+    "extension_rescue_share": 0.0,
+    "probe_rescue_share": 0.5625,
+    "extension_rescued": [],
+    "probe_rescued": [
+     "T1027",
+     "T1074",
+     "T1114",
+     "T1119",
+     "T1550",
+     "T1560",
+     "T1587",
+     "T1589",
+     "T1597"
+    ]
+   },
+   {
+    "instance_id": "cisa_aa26-281a",
+    "repeat_invisible_n": 3,
+    "repeat_tok_calls": 18,
+    "extension_rescue_share": 0.0,
+    "probe_rescue_share": 0.3333333333333333,
+    "extension_rescued": [],
+    "probe_rescued": [
+     "T1074"
+    ]
+   },
+   {
+    "instance_id": "facility_a_disguised",
+    "repeat_invisible_n": 27,
+    "repeat_tok_calls": 16,
+    "extension_rescue_share": 0.037037037037037035,
+    "probe_rescue_share": 0.14814814814814814,
+    "extension_rescued": [
+     "MWAV-28"
+    ],
+    "probe_rescued": [
+     "MWAV-19",
+     "MWAV-23",
+     "MWAV-28",
+     "MWAV-33"
+    ]
+   },
+   {
+    "instance_id": "facility_b_01",
+    "repeat_invisible_n": 17,
+    "repeat_tok_calls": 12,
+    "extension_rescue_share": 0.0,
+    "probe_rescue_share": 0.5294117647058824,
+    "extension_rescued": [],
+    "probe_rescued": [
+     "MWAV-08",
+     "MWAV-09",
+     "MWAV-11",
+     "MWAV-14",
+     "MWAV-16",
+     "MWAV-21",
+     "MWAV-33",
+     "MWAV-36",
+     "MWAV-37"
+    ]
+   },
+   {
+    "instance_id": "facility_b_05",
+    "repeat_invisible_n": 19,
+    "repeat_tok_calls": 15,
+    "extension_rescue_share": 0.21052631578947367,
+    "probe_rescue_share": 0.47368421052631576,
+    "extension_rescued": [
+     "MWAV-01",
+     "MWAV-16",
+     "MWAV-34",
+     "MWAV-38"
+    ],
+    "probe_rescued": [
+     "MWAV-07",
+     "MWAV-12",
+     "MWAV-14",
+     "MWAV-20",
+     "MWAV-26",
+     "MWAV-33",
+     "MWAV-34",
+     "MWAV-37",
+     "MWAV-38"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "instance_id": "cisa_aa26-204a",
+   "model": "M1",
+   "head_n": 9,
+   "Probe_retention": 1.0,
+   "Lenses_retention": 0.8888888888888888,
+   "Lenses_neutral_retention": 0.7777777777777778,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.72,
+   "union_repeat_fresh_repeat": 0.44,
+   "union_delta_probe_minus_fresh": 0.27999999999999997
+  },
+  {
+   "instance_id": "cisa_aa26-204a",
+   "model": "M2",
+   "head_n": 10,
+   "Probe_retention": 1.0,
+   "Lenses_retention": 0.9,
+   "Lenses_neutral_retention": 0.8,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.72,
+   "union_repeat_fresh_repeat": 0.44,
+   "union_delta_probe_minus_fresh": 0.27999999999999997
+  },
+  {
+   "instance_id": "cisa_aa26-281a",
+   "model": "M1",
+   "head_n": 8,
+   "Probe_retention": 0.875,
+   "Lenses_retention": 0.875,
+   "Lenses_neutral_retention": 1.0,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.8181818181818182,
+   "union_repeat_fresh_repeat": 0.8181818181818182,
+   "union_delta_probe_minus_fresh": 0.0
+  },
+  {
+   "instance_id": "cisa_aa26-281a",
+   "model": "M2",
+   "head_n": 9,
+   "Probe_retention": 0.6666666666666666,
+   "Lenses_retention": 0.8888888888888888,
+   "Lenses_neutral_retention": 0.7777777777777778,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.9090909090909091,
+   "union_repeat_fresh_repeat": 0.9090909090909091,
+   "union_delta_probe_minus_fresh": 0.0
+  },
+  {
+   "instance_id": "facility_a_disguised",
+   "model": "M1",
+   "head_n": 11,
+   "Probe_retention": 1.0,
+   "Lenses_retention": 0.7272727272727273,
+   "Lenses_neutral_retention": 0.8181818181818182,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.39473684210526316,
+   "union_repeat_fresh_repeat": 0.42105263157894735,
+   "union_delta_probe_minus_fresh": -0.02631578947368418
+  },
+  {
+   "instance_id": "facility_a_disguised",
+   "model": "M2",
+   "head_n": 13,
+   "Probe_retention": 0.5384615384615384,
+   "Lenses_retention": 0.8461538461538461,
+   "Lenses_neutral_retention": 0.6923076923076923,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.5,
+   "union_repeat_fresh_repeat": 0.42105263157894735,
+   "union_delta_probe_minus_fresh": 0.07894736842105265
+  },
+  {
+   "instance_id": "facility_b_01",
+   "model": "M1",
+   "head_n": 14,
+   "Probe_retention": 0.7142857142857143,
+   "Lenses_retention": 0.7142857142857143,
+   "Lenses_neutral_retention": 0.6428571428571429,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.7419354838709677,
+   "union_repeat_fresh_repeat": 0.5483870967741935,
+   "union_delta_probe_minus_fresh": 0.19354838709677424
+  },
+  {
+   "instance_id": "facility_b_01",
+   "model": "M2",
+   "head_n": 16,
+   "Probe_retention": 0.5625,
+   "Lenses_retention": 0.625,
+   "Lenses_neutral_retention": 0.8125,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.6129032258064516,
+   "union_repeat_fresh_repeat": 0.6129032258064516,
+   "union_delta_probe_minus_fresh": 0.0
+  },
+  {
+   "instance_id": "facility_b_05",
+   "model": "M1",
+   "head_n": 12,
+   "Probe_retention": 0.75,
+   "Lenses_retention": 0.5833333333333334,
+   "Lenses_neutral_retention": 0.75,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.6774193548387096,
+   "union_repeat_fresh_repeat": 0.4838709677419355,
+   "union_delta_probe_minus_fresh": 0.19354838709677413
+  },
+  {
+   "instance_id": "facility_b_05",
+   "model": "M2",
+   "head_n": 10,
+   "Probe_retention": 0.9,
+   "Lenses_retention": 0.8,
+   "Lenses_neutral_retention": 1.0,
+   "Repeat_retention": 1.0,
+   "union_repeat_probe": 0.5806451612903226,
+   "union_repeat_fresh_repeat": 0.3548387096774194,
+   "union_delta_probe_minus_fresh": 0.22580645161290325
+  }
+ ]
+}

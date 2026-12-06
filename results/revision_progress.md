@@ -152,3 +152,10 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 - Hard constraint reaffirmed by user: positive RAND coverage is not a known-negative label; no hit/false-alarm/d′/accuracy-from-coverage claims on existing bundles.
 - Required follow-up experiments to pre-register in `research/followup_prereg.md`: E-ACC Repeat to T=100 on 5 core x 2; E-MUT residual-risk substitution mutants on fresh non-development RAND bundles; E-IND/E-MON indistinguishability and omission monitor. Partial-data rule: complete units only at 06:00 IST cutoff.
 - Manuscript correctness fixes required while jobs run; see instruction lines 106-131. Priority order if time short: P2 protection/status, correctness fixes, pre-registration, E-MUT primary, head-retention/union, E-ACC, E-IND/E-MON, token-matched rescue.
+
+## 2026-12-06 19:00 IST / 13:30 UTC — follow-up pre-registration and no-API analyses
+
+- Follow-up pre-registration committed at `8a1f924` before any pilot generation or pilot API call. Canonical tracked file `followup/preregistration.md`; untracked byte copy `research/followup_prereg.md` because the privacy guard forbids tracked `research/` files.
+- `make check` passed after the pilot implementation: 119/119 tests, lint, format, privacy guard, secret scan.
+- Exploratory no-API head/union/token-rescue analysis written to `results/summary/head_union_dev.json` (script retained untracked at `research/head_union_dev.py`). Main results: Probe head retention 80.1%; Repeat∪Probe union recall 66.7% vs Repeat∪fresh-Repeat 54.5% at 20 total calls; M1 Repeat-tok extension rescue 5.0% vs Probe 40.9%, with Probe higher in 5/5 instances (sign-flip floor p=0.0625). These are development-set exploratory analyses, not confirmatory evidence.
+- Manuscript correctness edits are being made in the untracked scaffold. They cannot be committed without violating the repository privacy guard; this is a documented workflow deviation.
