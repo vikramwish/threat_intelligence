@@ -159,3 +159,8 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 - `make check` passed after the pilot implementation: 119/119 tests, lint, format, privacy guard, secret scan.
 - Exploratory no-API head/union/token-rescue analysis written to `results/summary/head_union_dev.json` (script retained untracked at `research/head_union_dev.py`). Main results: Probe head retention 80.1%; Repeat∪Probe union recall 66.7% vs Repeat∪fresh-Repeat 54.5% at 20 total calls; M1 Repeat-tok extension rescue 5.0% vs Probe 40.9%, with Probe higher in 5/5 instances (sign-flip floor p=0.0625). These are development-set exploratory analyses, not confirmatory evidence.
 - Manuscript correctness edits are being made in the untracked scaffold. They cannot be committed without violating the repository privacy guard; this is a documented workflow deviation.
+
+### Follow-up manuscript correctness — exploratory macros (2026-12-06 19:12 IST)
+
+- Converted the new head-retention/union/token-rescue manuscript numbers to generated registry macros using `paper/add_head_union_macros.py`; `paper/numbers.tex` and `results/registry.json` were regenerated idempotently. `scripts/verify_paper.py --audit-only` reports PASS.
+- Fixed the Figure 1B legend overlap by regenerating the figure through `paper/fix_figure1.py`, a presentation-only wrapper around the frozen plotting implementation; data values are unchanged.
