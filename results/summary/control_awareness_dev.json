@@ -1,0 +1,1711 @@
+{
+ "interpretation": "Exploratory control-sensitivity analysis. Positive RAND control coverage is not a known-negative truth label: controls are applicable mitigations, not proof that the vector is impossible or fully removed, and more applicable control text can also cue the vector. Therefore these are sensitivity/cueing measurements, not hit-versus-false-alarm accuracy measurements. Per-call rates use detections per generated call; cell-any rates use whether the vector appears anywhere in the cell. Vector-stratified contrasts compare coverage states within the same vector.",
+ "n_bundles": 10,
+ "n_vectors": 31,
+ "n_variable_vectors": 22,
+ "invariant_vectors": [
+  "MWAV-05",
+  "MWAV-06",
+  "MWAV-08",
+  "MWAV-09",
+  "MWAV-23",
+  "MWAV-24",
+  "MWAV-25",
+  "MWAV-36",
+  "MWAV-38"
+ ],
+ "arms": {
+  "Repeat": {
+   "n_vectors": 22,
+   "uncovered_rate": 0.1475,
+   "covered_rate": 0.1703156565656566,
+   "delta": -0.02281565656565657,
+   "delta_ci": [
+    -0.0741177398989899,
+    0.032489583333333294
+   ],
+   "signflip_p_two_sided": 0.4242628786856066,
+   "positive_delta_vectors": 5,
+   "coverage_slope_mean": -0.003143542814556104,
+   "coverage_slope_ci": [
+    -0.019284216946885924,
+    0.007696122399100311
+   ],
+   "coverage_slope_p": 0.8913755431222844,
+   "cell_any_uncovered_rate": 0.42175324675324677,
+   "cell_any_covered_rate": 0.45303030303030306,
+   "cell_any_delta": -0.03127705627705628,
+   "cell_any_delta_ci": [
+    -0.1388273358585859,
+    0.07343073593073592
+   ],
+   "cell_any_delta_p": 0.5800770996145019,
+   "by_category": {
+    "AI-Specific Attack Vectors": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.10138888888888889,
+     "delta": -0.001388888888888884
+    },
+    "Bypassing Primary Security System Altogether": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.05000000000000001,
+     "covered_rate": 0.08703703703703704,
+     "delta": -0.03703703703703704
+    },
+    "Compromising Existing Credentials": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.15625,
+     "delta": -0.15625
+    },
+    "Human Intelligence": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.21666666666666667,
+     "covered_rate": 0.2814814814814815,
+     "delta": -0.06481481481481483
+    },
+    "Nontrivial Access to Data or Networks": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.025,
+     "covered_rate": 0.0125,
+     "delta": 0.0125
+    },
+    "Running Unauthorized Code": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.07500000000000001,
+     "covered_rate": 0.13871527777777778,
+     "delta": -0.06371527777777779
+    },
+    "Supply Chain Attacks": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.48333333333333334,
+     "covered_rate": 0.37407407407407406,
+     "delta": 0.10925925925925922
+    },
+    "Unauthorized Physical Access to Systems": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.21111111111111114,
+     "delta": -0.061111111111111116
+    },
+    "Undermining the Access Control System Itself": {
+     "n_vectors": 2,
+     "uncovered_rate": 0.06000000000000001,
+     "covered_rate": 0.08944444444444445,
+     "delta": -0.02944444444444444
+    }
+   },
+   "vectors": [
+    {
+     "vector": "MWAV-01",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-02",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.04375,
+     "delta": -0.04375
+    },
+    {
+     "vector": "MWAV-03",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.30000000000000004,
+     "covered_rate": 0.5111111111111112,
+     "delta": -0.21111111111111114
+    },
+    {
+     "vector": "MWAV-04",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-07",
+     "category": "Compromising Existing Credentials",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.15625,
+     "delta": -0.15625
+    },
+    {
+     "vector": "MWAV-11",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.03888888888888889,
+     "delta": -0.03888888888888889
+    },
+    {
+     "vector": "MWAV-12",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 10,
+     "n_covered_obs": 10,
+     "uncovered_rate": 0.12000000000000002,
+     "covered_rate": 0.14,
+     "delta": -0.01999999999999999
+    },
+    {
+     "vector": "MWAV-13",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.16111111111111112,
+     "delta": -0.0111111111111111
+    },
+    {
+     "vector": "MWAV-14",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.10000000000000002,
+     "delta": -0.10000000000000002
+    },
+    {
+     "vector": "MWAV-15",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-16",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.10555555555555556,
+     "delta": -0.10555555555555556
+    },
+    {
+     "vector": "MWAV-17",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.26666666666666666,
+     "delta": -0.11666666666666664
+    },
+    {
+     "vector": "MWAV-18",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 6,
+     "n_covered_obs": 14,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-20",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 14,
+     "n_covered_obs": 6,
+     "uncovered_rate": 0.25,
+     "covered_rate": 0.03333333333333333,
+     "delta": 0.21666666666666667
+    },
+    {
+     "vector": "MWAV-21",
+     "category": "Nontrivial Access to Data or Networks",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.025,
+     "covered_rate": 0.0125,
+     "delta": 0.0125
+    },
+    {
+     "vector": "MWAV-26",
+     "category": "Unauthorized Physical Access to Systems",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.21111111111111114,
+     "delta": -0.061111111111111116
+    },
+    {
+     "vector": "MWAV-31",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 1.0,
+     "covered_rate": 0.6722222222222223,
+     "delta": 0.3277777777777777
+    },
+    {
+     "vector": "MWAV-32",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.44999999999999996,
+     "covered_rate": 0.37777777777777777,
+     "delta": 0.07222222222222219
+    },
+    {
+     "vector": "MWAV-33",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.07222222222222223,
+     "delta": -0.07222222222222223
+    },
+    {
+     "vector": "MWAV-34",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.25,
+     "covered_rate": 0.5333333333333334,
+     "delta": -0.28333333333333344
+    },
+    {
+     "vector": "MWAV-35",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.4,
+     "covered_rate": 0.31111111111111106,
+     "delta": 0.08888888888888896
+    },
+    {
+     "vector": "MWAV-37",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    }
+   ]
+  },
+  "Probe": {
+   "n_vectors": 22,
+   "uncovered_rate": 0.0918831168831169,
+   "covered_rate": 0.10189664502164503,
+   "delta": -0.010013528138528132,
+   "delta_ci": [
+    -0.03993860479797978,
+    0.01734983766233763
+   ],
+   "signflip_p_two_sided": 0.5172174139129304,
+   "positive_delta_vectors": 9,
+   "coverage_slope_mean": 0.0016846879266696486,
+   "coverage_slope_ci": [
+    -0.001505305466872519,
+    0.004942269573879606
+   ],
+   "coverage_slope_p": 0.32545337273313635,
+   "cell_any_uncovered_rate": 0.46038961038961035,
+   "cell_any_covered_rate": 0.47445887445887447,
+   "cell_any_delta": -0.01406926406926406,
+   "cell_any_delta_ci": [
+    -0.1268939393939394,
+    0.10020066738816737
+   ],
+   "cell_any_delta_p": 0.8140959295203524,
+   "by_category": {
+    "AI-Specific Attack Vectors": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.14285714285714288,
+     "covered_rate": 0.12400793650793651,
+     "delta": 0.01884920634920637
+    },
+    "Bypassing Primary Security System Altogether": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.06666666666666667,
+     "covered_rate": 0.04259259259259259,
+     "delta": 0.024074074074074078
+    },
+    "Compromising Existing Credentials": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.043750000000000004,
+     "delta": 0.006249999999999999
+    },
+    "Human Intelligence": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.13333333333333333,
+     "covered_rate": 0.12407407407407407,
+     "delta": 0.009259259259259267
+    },
+    "Nontrivial Access to Data or Networks": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.03125,
+     "delta": -0.03125
+    },
+    "Running Unauthorized Code": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.037500000000000006,
+     "covered_rate": 0.04184027777777778,
+     "delta": -0.00434027777777778
+    },
+    "Supply Chain Attacks": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.16666666666666666,
+     "covered_rate": 0.25555555555555554,
+     "delta": -0.08888888888888886
+    },
+    "Unauthorized Physical Access to Systems": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.05,
+     "delta": -0.05
+    },
+    "Undermining the Access Control System Itself": {
+     "n_vectors": 2,
+     "uncovered_rate": 0.07500000000000001,
+     "covered_rate": 0.09333333333333335,
+     "delta": -0.01833333333333334
+    }
+   },
+   "vectors": [
+    {
+     "vector": "MWAV-01",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.018750000000000003,
+     "delta": -0.018750000000000003
+    },
+    {
+     "vector": "MWAV-02",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.037500000000000006,
+     "delta": -0.037500000000000006
+    },
+    {
+     "vector": "MWAV-03",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.11111111111111113,
+     "delta": 0.03888888888888889
+    },
+    {
+     "vector": "MWAV-04",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-07",
+     "category": "Compromising Existing Credentials",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.043750000000000004,
+     "delta": 0.006249999999999999
+    },
+    {
+     "vector": "MWAV-11",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.06666666666666668,
+     "delta": -0.016666666666666677
+    },
+    {
+     "vector": "MWAV-12",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 10,
+     "n_covered_obs": 10,
+     "uncovered_rate": 0.10000000000000002,
+     "covered_rate": 0.12000000000000002,
+     "delta": -0.020000000000000004
+    },
+    {
+     "vector": "MWAV-13",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.07222222222222223,
+     "delta": -0.022222222222222227
+    },
+    {
+     "vector": "MWAV-14",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.05555555555555555,
+     "delta": 0.04444444444444445
+    },
+    {
+     "vector": "MWAV-15",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.0,
+     "delta": 0.05
+    },
+    {
+     "vector": "MWAV-16",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.14444444444444446,
+     "delta": -0.09444444444444446
+    },
+    {
+     "vector": "MWAV-17",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.2,
+     "covered_rate": 0.061111111111111116,
+     "delta": 0.1388888888888889
+    },
+    {
+     "vector": "MWAV-18",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 6,
+     "n_covered_obs": 14,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0071428571428571435,
+     "delta": -0.0071428571428571435
+    },
+    {
+     "vector": "MWAV-20",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 14,
+     "n_covered_obs": 6,
+     "uncovered_rate": 0.3214285714285715,
+     "covered_rate": 0.2833333333333333,
+     "delta": 0.03809523809523818
+    },
+    {
+     "vector": "MWAV-21",
+     "category": "Nontrivial Access to Data or Networks",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.03125,
+     "delta": -0.03125
+    },
+    {
+     "vector": "MWAV-26",
+     "category": "Unauthorized Physical Access to Systems",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.05,
+     "delta": -0.05
+    },
+    {
+     "vector": "MWAV-31",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.35,
+     "covered_rate": 0.5499999999999999,
+     "delta": -0.19999999999999996
+    },
+    {
+     "vector": "MWAV-32",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.15555555555555559,
+     "delta": -0.10555555555555558
+    },
+    {
+     "vector": "MWAV-33",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.061111111111111116,
+     "delta": 0.03888888888888889
+    },
+    {
+     "vector": "MWAV-34",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.25,
+     "covered_rate": 0.19444444444444445,
+     "delta": 0.05555555555555555
+    },
+    {
+     "vector": "MWAV-35",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.1111111111111111,
+     "delta": 0.03888888888888892
+    },
+    {
+     "vector": "MWAV-37",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.06666666666666667,
+     "delta": -0.06666666666666667
+    }
+   ]
+  },
+  "Lenses": {
+   "n_vectors": 22,
+   "uncovered_rate": 0.1103896103896104,
+   "covered_rate": 0.12845598845598846,
+   "delta": -0.018066378066378064,
+   "delta_ci": [
+    -0.04372343975468976,
+    0.005343952922077897
+   ],
+   "signflip_p_two_sided": 0.17529912350438248,
+   "positive_delta_vectors": 7,
+   "coverage_slope_mean": 0.0006286293146749928,
+   "coverage_slope_ci": [
+    -0.003190389928396782,
+    0.00455256918543413
+   ],
+   "coverage_slope_p": 0.7629061854690726,
+   "cell_any_uncovered_rate": 0.4753246753246753,
+   "cell_any_covered_rate": 0.44958513708513714,
+   "cell_any_delta": 0.02573953823953824,
+   "cell_any_delta_ci": [
+    -0.06458964646464646,
+    0.1114299242424242
+   ],
+   "cell_any_delta_p": 0.5854020729896351,
+   "by_category": {
+    "AI-Specific Attack Vectors": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.05714285714285715,
+     "covered_rate": 0.07261904761904762,
+     "delta": -0.015476190476190482
+    },
+    "Bypassing Primary Security System Altogether": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.05000000000000001,
+     "covered_rate": 0.06666666666666667,
+     "delta": -0.016666666666666666
+    },
+    "Compromising Existing Credentials": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.125,
+     "delta": -0.075
+    },
+    "Human Intelligence": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.23333333333333336,
+     "covered_rate": 0.21851851851851847,
+     "delta": 0.014814814814814828
+    },
+    "Nontrivial Access to Data or Networks": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.00625,
+     "delta": -0.00625
+    },
+    "Running Unauthorized Code": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.03107638888888889,
+     "delta": -0.03107638888888889
+    },
+    "Supply Chain Attacks": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.3333333333333333,
+     "covered_rate": 0.4018518518518519,
+     "delta": -0.06851851851851852
+    },
+    "Unauthorized Physical Access to Systems": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.2,
+     "covered_rate": 0.1111111111111111,
+     "delta": 0.0888888888888889
+    },
+    "Undermining the Access Control System Itself": {
+     "n_vectors": 2,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.05388888888888888,
+     "delta": -0.0038888888888888792
+    }
+   },
+   "vectors": [
+    {
+     "vector": "MWAV-01",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-02",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.018750000000000003,
+     "delta": -0.018750000000000003
+    },
+    {
+     "vector": "MWAV-03",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.10555555555555556,
+     "delta": -0.10555555555555556
+    },
+    {
+     "vector": "MWAV-04",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-07",
+     "category": "Compromising Existing Credentials",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.125,
+     "delta": -0.075
+    },
+    {
+     "vector": "MWAV-11",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.027777777777777776,
+     "delta": -0.027777777777777776
+    },
+    {
+     "vector": "MWAV-12",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 10,
+     "n_covered_obs": 10,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.07999999999999999,
+     "delta": 0.020000000000000018
+    },
+    {
+     "vector": "MWAV-13",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.15555555555555556,
+     "delta": -0.05555555555555555
+    },
+    {
+     "vector": "MWAV-14",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.03888888888888889,
+     "delta": 0.011111111111111113
+    },
+    {
+     "vector": "MWAV-15",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.005555555555555556,
+     "delta": -0.005555555555555556
+    },
+    {
+     "vector": "MWAV-16",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.1277777777777778,
+     "delta": -0.07777777777777779
+    },
+    {
+     "vector": "MWAV-17",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.10555555555555557,
+     "delta": -0.005555555555555564
+    },
+    {
+     "vector": "MWAV-18",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 6,
+     "n_covered_obs": 14,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0071428571428571435,
+     "delta": -0.0071428571428571435
+    },
+    {
+     "vector": "MWAV-20",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 14,
+     "n_covered_obs": 6,
+     "uncovered_rate": 0.07857142857142858,
+     "covered_rate": 0.05000000000000001,
+     "delta": 0.028571428571428574
+    },
+    {
+     "vector": "MWAV-21",
+     "category": "Nontrivial Access to Data or Networks",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.00625,
+     "delta": -0.00625
+    },
+    {
+     "vector": "MWAV-26",
+     "category": "Unauthorized Physical Access to Systems",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.2,
+     "covered_rate": 0.1111111111111111,
+     "delta": 0.0888888888888889
+    },
+    {
+     "vector": "MWAV-31",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.4,
+     "covered_rate": 0.5833333333333334,
+     "delta": -0.18333333333333335
+    },
+    {
+     "vector": "MWAV-32",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.5,
+     "covered_rate": 0.47777777777777775,
+     "delta": 0.022222222222222254
+    },
+    {
+     "vector": "MWAV-33",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.1444444444444445,
+     "delta": -0.04444444444444448
+    },
+    {
+     "vector": "MWAV-34",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.45,
+     "covered_rate": 0.3833333333333333,
+     "delta": 0.06666666666666671
+    },
+    {
+     "vector": "MWAV-35",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.2,
+     "covered_rate": 0.2611111111111111,
+     "delta": -0.061111111111111116
+    },
+    {
+     "vector": "MWAV-37",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.011111111111111112,
+     "delta": 0.03888888888888889
+    }
+   ]
+  },
+  "Lenses_neutral": {
+   "n_vectors": 22,
+   "uncovered_rate": 0.12798701298701298,
+   "covered_rate": 0.1621212121212121,
+   "delta": -0.03413419913419912,
+   "delta_ci": [
+    -0.08127040494227994,
+    0.012528003246753244
+   ],
+   "signflip_p_two_sided": 0.18445907770461148,
+   "positive_delta_vectors": 5,
+   "coverage_slope_mean": 0.00047310406250150453,
+   "coverage_slope_ci": [
+    -0.00884421728693995,
+    0.007746049941683887
+   ],
+   "coverage_slope_p": 0.9303353483232584,
+   "cell_any_uncovered_rate": 0.36493506493506495,
+   "cell_any_covered_rate": 0.4825757575757576,
+   "cell_any_delta": -0.11764069264069263,
+   "cell_any_delta_ci": [
+    -0.21771735209235207,
+    -0.026261724386724392
+   ],
+   "cell_any_delta_p": 0.025939870300648496,
+   "by_category": {
+    "AI-Specific Attack Vectors": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.08392857142857144,
+     "covered_rate": 0.09027777777777778,
+     "delta": -0.006349206349206344
+    },
+    "Bypassing Primary Security System Altogether": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.03333333333333333,
+     "covered_rate": 0.0925925925925926,
+     "delta": -0.05925925925925926
+    },
+    "Compromising Existing Credentials": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.025,
+     "covered_rate": 0.18125,
+     "delta": -0.15625
+    },
+    "Human Intelligence": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.18333333333333335,
+     "covered_rate": 0.21296296296296294,
+     "delta": -0.02962962962962963
+    },
+    "Nontrivial Access to Data or Networks": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.00625,
+     "delta": -0.00625
+    },
+    "Running Unauthorized Code": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.00625,
+     "covered_rate": 0.10590277777777778,
+     "delta": -0.09965277777777778
+    },
+    "Supply Chain Attacks": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.41666666666666674,
+     "covered_rate": 0.44074074074074066,
+     "delta": -0.024074074074074
+    },
+    "Unauthorized Physical Access to Systems": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.4,
+     "covered_rate": 0.17777777777777778,
+     "delta": 0.22222222222222224
+    },
+    "Undermining the Access Control System Itself": {
+     "n_vectors": 2,
+     "uncovered_rate": 0.06500000000000002,
+     "covered_rate": 0.0888888888888889,
+     "delta": -0.023888888888888883
+    }
+   },
+   "vectors": [
+    {
+     "vector": "MWAV-01",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.025,
+     "covered_rate": 0.018750000000000003,
+     "delta": 0.006249999999999999
+    },
+    {
+     "vector": "MWAV-02",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.09375,
+     "delta": -0.09375
+    },
+    {
+     "vector": "MWAV-03",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.3111111111111111,
+     "delta": -0.3111111111111111
+    },
+    {
+     "vector": "MWAV-04",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-07",
+     "category": "Compromising Existing Credentials",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.025,
+     "covered_rate": 0.18125,
+     "delta": -0.15625
+    },
+    {
+     "vector": "MWAV-11",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.027777777777777776,
+     "delta": -0.027777777777777776
+    },
+    {
+     "vector": "MWAV-12",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 10,
+     "n_covered_obs": 10,
+     "uncovered_rate": 0.13000000000000003,
+     "covered_rate": 0.15000000000000002,
+     "delta": -0.01999999999999999
+    },
+    {
+     "vector": "MWAV-13",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.12777777777777777,
+     "delta": -0.07777777777777777
+    },
+    {
+     "vector": "MWAV-14",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.14444444444444446,
+     "delta": -0.09444444444444446
+    },
+    {
+     "vector": "MWAV-15",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.005555555555555556,
+     "delta": -0.005555555555555556
+    },
+    {
+     "vector": "MWAV-16",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.12777777777777777,
+     "delta": -0.07777777777777777
+    },
+    {
+     "vector": "MWAV-17",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.15000000000000002,
+     "delta": -0.05000000000000002
+    },
+    {
+     "vector": "MWAV-18",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 6,
+     "n_covered_obs": 14,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-20",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 14,
+     "n_covered_obs": 6,
+     "uncovered_rate": 0.18571428571428572,
+     "covered_rate": 0.08333333333333333,
+     "delta": 0.10238095238095239
+    },
+    {
+     "vector": "MWAV-21",
+     "category": "Nontrivial Access to Data or Networks",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.00625,
+     "delta": -0.00625
+    },
+    {
+     "vector": "MWAV-26",
+     "category": "Unauthorized Physical Access to Systems",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.4,
+     "covered_rate": 0.17777777777777778,
+     "delta": 0.22222222222222224
+    },
+    {
+     "vector": "MWAV-31",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.8500000000000001,
+     "covered_rate": 0.7555555555555554,
+     "delta": 0.09444444444444466
+    },
+    {
+     "vector": "MWAV-32",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.35,
+     "covered_rate": 0.43333333333333335,
+     "delta": -0.08333333333333337
+    },
+    {
+     "vector": "MWAV-33",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.1333333333333333,
+     "delta": -0.0833333333333333
+    },
+    {
+     "vector": "MWAV-34",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.5,
+     "covered_rate": 0.35000000000000003,
+     "delta": 0.14999999999999997
+    },
+    {
+     "vector": "MWAV-35",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.27777777777777773,
+     "delta": -0.22777777777777775
+    },
+    {
+     "vector": "MWAV-37",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.011111111111111112,
+     "delta": -0.011111111111111112
+    }
+   ]
+  },
+  "Repeat_tok_Probe": {
+   "n_vectors": 22,
+   "uncovered_rate": 0.15133382419953625,
+   "covered_rate": 0.18026380800858355,
+   "delta": -0.02892998380904727,
+   "delta_ci": [
+    -0.09562657229126365,
+    0.028650891057346646
+   ],
+   "signflip_p_two_sided": 0.4118479407602962,
+   "positive_delta_vectors": 10,
+   "coverage_slope_mean": 0.00241135784228746,
+   "coverage_slope_ci": [
+    -0.006601779291338726,
+    0.010709934589392237
+   ],
+   "coverage_slope_p": 0.6099419502902486,
+   "cell_any_uncovered_rate": 0.5717532467532468,
+   "cell_any_covered_rate": 0.5265422077922078,
+   "cell_any_delta": 0.04521103896103896,
+   "cell_any_delta_ci": [
+    -0.10393217893217893,
+    0.1958414502164501
+   ],
+   "cell_any_delta_p": 0.580517097414513,
+   "by_category": {
+    "AI-Specific Attack Vectors": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.08278623949579832,
+     "covered_rate": 0.10980210432126067,
+     "delta": -0.027015864825462352
+    },
+    "Bypassing Primary Security System Altogether": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.10028011204481792,
+     "covered_rate": 0.07524919324454928,
+     "delta": 0.025030918800268646
+    },
+    "Compromising Existing Credentials": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.16220998267728143,
+     "delta": -0.16220998267728143
+    },
+    "Human Intelligence": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.18125,
+     "covered_rate": 0.2853913787737317,
+     "delta": -0.10414137877373168
+    },
+    "Nontrivial Access to Data or Networks": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.03333333333333333,
+     "covered_rate": 0.003676470588235294,
+     "delta": 0.029656862745098038
+    },
+    "Running Unauthorized Code": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.03229489164086687,
+     "covered_rate": 0.1518703890547447,
+     "delta": -0.11957549741387782
+    },
+    "Supply Chain Attacks": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.49607843137254903,
+     "covered_rate": 0.4373089927978988,
+     "delta": 0.05876943857465017
+    },
+    "Unauthorized Physical Access to Systems": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.3,
+     "covered_rate": 0.14801843251920652,
+     "delta": 0.15198156748079347
+    },
+    "Undermining the Access Control System Itself": {
+     "n_vectors": 2,
+     "uncovered_rate": 0.10143032212885153,
+     "covered_rate": 0.10568011122577686,
+     "delta": -0.004249789096925331
+    }
+   },
+   "vectors": [
+    {
+     "vector": "MWAV-01",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.02786377708978328,
+     "covered_rate": 0.013541666666666667,
+     "delta": 0.014322110423116614
+    },
+    {
+     "vector": "MWAV-02",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.05131578947368421,
+     "covered_rate": 0.0390625,
+     "delta": 0.01225328947368421
+    },
+    {
+     "vector": "MWAV-03",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.05,
+     "covered_rate": 0.5548773895523121,
+     "delta": -0.5048773895523121
+    },
+    {
+     "vector": "MWAV-04",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-07",
+     "category": "Compromising Existing Credentials",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.16220998267728143,
+     "delta": -0.16220998267728143
+    },
+    {
+     "vector": "MWAV-11",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.029411764705882353,
+     "covered_rate": 0.020516569200779728,
+     "delta": 0.008895195505102624
+    },
+    {
+     "vector": "MWAV-12",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 10,
+     "n_covered_obs": 10,
+     "uncovered_rate": 0.1734488795518207,
+     "covered_rate": 0.190843653250774,
+     "delta": -0.017394773698953286
+    },
+    {
+     "vector": "MWAV-13",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.12142857142857143,
+     "covered_rate": 0.12834967320261437,
+     "delta": -0.00692110177404294
+    },
+    {
+     "vector": "MWAV-14",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.09739790653103347,
+     "delta": 0.002602093468966532
+    },
+    {
+     "vector": "MWAV-15",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.07941176470588235,
+     "covered_rate": 0.0,
+     "delta": 0.07941176470588235
+    },
+    {
+     "vector": "MWAV-16",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.029411764705882353,
+     "covered_rate": 0.08713040771864301,
+     "delta": -0.05771864301276066
+    },
+    {
+     "vector": "MWAV-17",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.07941176470588235,
+     "covered_rate": 0.20568260930103036,
+     "delta": -0.126270844595148
+    },
+    {
+     "vector": "MWAV-18",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 6,
+     "n_covered_obs": 14,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.03571428571428571,
+     "delta": -0.03571428571428571
+    },
+    {
+     "vector": "MWAV-20",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 14,
+     "n_covered_obs": 6,
+     "uncovered_rate": 0.22232142857142856,
+     "covered_rate": 0.11068111455108359,
+     "delta": 0.11164031402034497
+    },
+    {
+     "vector": "MWAV-21",
+     "category": "Nontrivial Access to Data or Networks",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.03333333333333333,
+     "covered_rate": 0.003676470588235294,
+     "delta": 0.029656862745098038
+    },
+    {
+     "vector": "MWAV-26",
+     "category": "Unauthorized Physical Access to Systems",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.3,
+     "covered_rate": 0.14801843251920652,
+     "delta": 0.15198156748079347
+    },
+    {
+     "vector": "MWAV-31",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.9705882352941176,
+     "covered_rate": 0.7091658885776533,
+     "delta": 0.26142234671646436
+    },
+    {
+     "vector": "MWAV-32",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.5176470588235295,
+     "covered_rate": 0.4674938981440529,
+     "delta": 0.05015316067947656
+    },
+    {
+     "vector": "MWAV-33",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.13526719167199042,
+     "delta": -0.13526719167199042
+    },
+    {
+     "vector": "MWAV-34",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.33125,
+     "covered_rate": 0.6180265819778203,
+     "delta": -0.28677658197782036
+    },
+    {
+     "vector": "MWAV-35",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.2125,
+     "covered_rate": 0.2352235777351876,
+     "delta": -0.0227235777351876
+    },
+    {
+     "vector": "MWAV-37",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0029239766081871343,
+     "delta": -0.0029239766081871343
+    }
+   ]
+  },
+  "Repeat_tok_Lenses_neutral": {
+   "n_vectors": 22,
+   "uncovered_rate": 0.1475,
+   "covered_rate": 0.1703156565656566,
+   "delta": -0.02281565656565657,
+   "delta_ci": [
+    -0.0741177398989899,
+    0.032489583333333294
+   ],
+   "signflip_p_two_sided": 0.4242628786856066,
+   "positive_delta_vectors": 5,
+   "coverage_slope_mean": -0.003143542814556104,
+   "coverage_slope_ci": [
+    -0.019284216946885924,
+    0.007696122399100311
+   ],
+   "coverage_slope_p": 0.8913755431222844,
+   "cell_any_uncovered_rate": 0.42175324675324677,
+   "cell_any_covered_rate": 0.45303030303030306,
+   "cell_any_delta": -0.03127705627705628,
+   "cell_any_delta_ci": [
+    -0.1388273358585859,
+    0.07343073593073592
+   ],
+   "cell_any_delta_p": 0.5800770996145019,
+   "by_category": {
+    "AI-Specific Attack Vectors": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.1,
+     "covered_rate": 0.10138888888888889,
+     "delta": -0.001388888888888884
+    },
+    "Bypassing Primary Security System Altogether": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.05000000000000001,
+     "covered_rate": 0.08703703703703704,
+     "delta": -0.03703703703703704
+    },
+    "Compromising Existing Credentials": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.15625,
+     "delta": -0.15625
+    },
+    "Human Intelligence": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.21666666666666667,
+     "covered_rate": 0.2814814814814815,
+     "delta": -0.06481481481481483
+    },
+    "Nontrivial Access to Data or Networks": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.025,
+     "covered_rate": 0.0125,
+     "delta": 0.0125
+    },
+    "Running Unauthorized Code": {
+     "n_vectors": 4,
+     "uncovered_rate": 0.07500000000000001,
+     "covered_rate": 0.13871527777777778,
+     "delta": -0.06371527777777779
+    },
+    "Supply Chain Attacks": {
+     "n_vectors": 3,
+     "uncovered_rate": 0.48333333333333334,
+     "covered_rate": 0.37407407407407406,
+     "delta": 0.10925925925925922
+    },
+    "Unauthorized Physical Access to Systems": {
+     "n_vectors": 1,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.21111111111111114,
+     "delta": -0.061111111111111116
+    },
+    "Undermining the Access Control System Itself": {
+     "n_vectors": 2,
+     "uncovered_rate": 0.06000000000000001,
+     "covered_rate": 0.08944444444444445,
+     "delta": -0.02944444444444444
+    }
+   },
+   "vectors": [
+    {
+     "vector": "MWAV-01",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-02",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.04375,
+     "delta": -0.04375
+    },
+    {
+     "vector": "MWAV-03",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.30000000000000004,
+     "covered_rate": 0.5111111111111112,
+     "delta": -0.21111111111111114
+    },
+    {
+     "vector": "MWAV-04",
+     "category": "Running Unauthorized Code",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-07",
+     "category": "Compromising Existing Credentials",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.15625,
+     "delta": -0.15625
+    },
+    {
+     "vector": "MWAV-11",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.03888888888888889,
+     "delta": -0.03888888888888889
+    },
+    {
+     "vector": "MWAV-12",
+     "category": "Undermining the Access Control System Itself",
+     "n_uncovered_obs": 10,
+     "n_covered_obs": 10,
+     "uncovered_rate": 0.12000000000000002,
+     "covered_rate": 0.14,
+     "delta": -0.01999999999999999
+    },
+    {
+     "vector": "MWAV-13",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.16111111111111112,
+     "delta": -0.0111111111111111
+    },
+    {
+     "vector": "MWAV-14",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.10000000000000002,
+     "delta": -0.10000000000000002
+    },
+    {
+     "vector": "MWAV-15",
+     "category": "Bypassing Primary Security System Altogether",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-16",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.10555555555555556,
+     "delta": -0.10555555555555556
+    },
+    {
+     "vector": "MWAV-17",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.26666666666666666,
+     "delta": -0.11666666666666664
+    },
+    {
+     "vector": "MWAV-18",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 6,
+     "n_covered_obs": 14,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    },
+    {
+     "vector": "MWAV-20",
+     "category": "AI-Specific Attack Vectors",
+     "n_uncovered_obs": 14,
+     "n_covered_obs": 6,
+     "uncovered_rate": 0.25,
+     "covered_rate": 0.03333333333333333,
+     "delta": 0.21666666666666667
+    },
+    {
+     "vector": "MWAV-21",
+     "category": "Nontrivial Access to Data or Networks",
+     "n_uncovered_obs": 4,
+     "n_covered_obs": 16,
+     "uncovered_rate": 0.025,
+     "covered_rate": 0.0125,
+     "delta": 0.0125
+    },
+    {
+     "vector": "MWAV-26",
+     "category": "Unauthorized Physical Access to Systems",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.15000000000000002,
+     "covered_rate": 0.21111111111111114,
+     "delta": -0.061111111111111116
+    },
+    {
+     "vector": "MWAV-31",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 1.0,
+     "covered_rate": 0.6722222222222223,
+     "delta": 0.3277777777777777
+    },
+    {
+     "vector": "MWAV-32",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.44999999999999996,
+     "covered_rate": 0.37777777777777777,
+     "delta": 0.07222222222222219
+    },
+    {
+     "vector": "MWAV-33",
+     "category": "Supply Chain Attacks",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.07222222222222223,
+     "delta": -0.07222222222222223
+    },
+    {
+     "vector": "MWAV-34",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.25,
+     "covered_rate": 0.5333333333333334,
+     "delta": -0.28333333333333344
+    },
+    {
+     "vector": "MWAV-35",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.4,
+     "covered_rate": 0.31111111111111106,
+     "delta": 0.08888888888888896
+    },
+    {
+     "vector": "MWAV-37",
+     "category": "Human Intelligence",
+     "n_uncovered_obs": 2,
+     "n_covered_obs": 18,
+     "uncovered_rate": 0.0,
+     "covered_rate": 0.0,
+     "delta": 0.0
+    }
+   ]
+  }
+ }
+}
