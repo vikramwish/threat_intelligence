@@ -60,3 +60,7 @@ No follow-up API job has started. Because P2 already saturates the same Adaption
 [established] At the joint health check, P2 rolling throughput had fallen to roughly 664-757 ledger calls/hour (15/30/60-minute windows) versus the Phase-0 baseline of about 884 calls/hour, while E-MUT was consuming roughly 420-580 ledger calls/hour. Because the instruction makes P2 absolute priority and says to pause new jobs if they degrade P2 throughput, E-MUT was paused conservatively at 20:27 IST. Error rates did not rise: P2 invalid share was about 3-4% in recent windows and the pilot's cumulative invalid share was 6.8% (below the 10% stopping threshold).
 
 [established] Pause state: 17 E-MUT open-cell files, 13 verification files, 12 completed job lines, and all existing JSON artifacts validated. The cache and partial cells remain in the separate follow-up namespaces. E-MUT can resume with the same command after P2 throughput recovers or P2 completes; no outcome analysis has been run.
+
+## E-MUT cautious resume — 2026-12-06 20:43 IST
+
+[established] After the pause, clean P2 throughput recovered toward baseline: about 834 ledger calls/hour over the most recent 10 minutes and 804/hour over 15 minutes, with recent invalid shares at or below the pre-pilot range. E-MUT was resumed cautiously at `--workers 2` rather than 6. It will be paused again if P2 throughput or error rate degrades.
