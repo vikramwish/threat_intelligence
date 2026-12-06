@@ -64,3 +64,7 @@ No follow-up API job has started. Because P2 already saturates the same Adaption
 ## E-MUT cautious resume — 2026-12-06 20:43 IST
 
 [established] After the pause, clean P2 throughput recovered toward baseline: about 834 ledger calls/hour over the most recent 10 minutes and 804/hour over 15 minutes, with recent invalid shares at or below the pre-pilot range. E-MUT was resumed cautiously at `--workers 2` rather than 6. It will be paused again if P2 throughput or error rate degrades.
+
+## VM process restart recovery — 2026-12-06 21:41 IST
+
+[established] The session VM restarted its ephemeral OS state at about 21:39 IST; `/tmp/audit` logs were lost, but all repository disk artifacts, caches, ledgers, and run outputs were preserved. Both experiment processes had been killed. P2 was restarted with exactly `uv run --no-sync python scripts/run_confirmatory.py --adaptive no --workers 24`; E-MUT was restarted with the same cautious worker count, `uv run --no-sync python -m followup.run_pilot emut --n-bundles 12 --workers 2`. Both resumed from disk artifacts/cache. Because prior `/tmp` logs are gone, `done` counters in the new logs undercount total completed jobs; use artifact files and ledgers for ground truth.
