@@ -28,6 +28,7 @@ data/private/
 
 # Local caches & raw sprint scratch outputs
 results/cache/
+results/cache_followup/
 results/tmp/
 results/runs/
 results/raw/
