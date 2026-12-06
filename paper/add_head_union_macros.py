@@ -21,6 +21,25 @@ def pct(x: float) -> str:
     return f"{100 * x:.1f}\\%"
 
 
+def chao_q1two_ucl_example() -> float:
+    """UCL for T=10, S_obs=10, Q1=2, Q2=0 under the pipeline's Chao2 formula."""
+    import math
+
+    from scipy import stats
+
+    s_obs, t_runs, q1 = 10, 10, 2
+    corr = (t_runs - 1) / t_runs
+    f0 = corr * q1 * (q1 - 1) / 2.0
+    var_s = (
+        f0
+        + (corr**2) * q1 * ((2 * q1 - 1) ** 2) / 4.0
+        - (corr**2) * (q1**4) / (4.0 * max(1.0, s_obs + f0))
+    )
+    z = float(stats.norm.ppf(0.975))
+    c_val = math.exp(z * math.sqrt(math.log(1.0 + var_s / (f0 * f0))))
+    return s_obs + f0 * c_val
+
+
 def main() -> None:
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     union = data["union_delta_probe_minus_fresh"]
@@ -75,6 +94,11 @@ def main() -> None:
             "RvHURescuePositive",
             rescue["instances_probe_above_extension"] / rescue["n_instances"],
             f"{rescue['instances_probe_above_extension']}/{rescue['n_instances']}",
+        ),
+        "chao_q1two_ucl_example": (
+            "RegChaoTwoQTwoUCLExample",
+            chao_q1two_ucl_example(),
+            f"{chao_q1two_ucl_example():.1f}",
         ),
         "hu_rescue_p": (
             "RvHURescueP",

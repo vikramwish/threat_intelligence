@@ -40,3 +40,11 @@ No follow-up API job has started. Because P2 already saturates the same Adaption
 [established] No pilot instances were generated and no pilot API calls were made before the registration commit. Generation remains unstarted.
 
 [established] P2 health at this milestone: 1032 ledger entries (244 M1 generation, 259 M2 generation, 408 critic, 121 mapper); 59 invalid rows (5.7%), mostly fixed truncation retries; zero job-level retries; `COMPLETED` absent. P2 remains the priority workload.
+
+## E-MUT launch — 2026-12-06 19:34 IST
+
+[established] E-MUT generation started after pre-registration commit `8a1f924` (and after the correctness commits `fe99eb5`/`1469669`) with `uv run --no-sync python -m followup.run_pilot emut --n-bundles 12 --workers 4`; log `/tmp/audit/followup_emut.log`; cache namespace `results/cache_followup/`; output namespace `results/runs/followup_pilot/`; call-tag prefix `FUP1`. Starting early does not violate the registered rule because the registration commit already exists; it is a schedule deviation from the 21:30 IST nominal start and is recorded here.
+
+[established] P2 baseline immediately before launch: 1,254 ledger entries and 57 confirmatory cell files. A correct `valid_json` recount at 19:36 IST found 79 invalid rows total, all before pilot launch; none of the first post-launch rows were invalid. The first two minutes after launch extrapolated to higher, not lower, P2 throughput, so the pilot was not paused.
+
+[established] Pilot startup: first generation rows were valid JSON; no pilot invalid rows in the first 24 ledger entries.

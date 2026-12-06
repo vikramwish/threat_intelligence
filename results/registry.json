@@ -551,6 +551,17 @@
       "source_file": "results/summary/reviewer_revision.json",
       "value": 1.8
     },
+    "chao_q1two_ucl_example": {
+      "ci": null,
+      "commit": "1469669",
+      "formatted": "22.8",
+      "key": "chao_q1two_ucl_example",
+      "latex_macro": "RegChaoTwoQTwoUCLExample",
+      "n": 10,
+      "script": "paper/add_head_union_macros.py",
+      "source_file": "results/summary/head_union_dev.json",
+      "value": 22.77154599841219
+    },
     "clustered_lenses_vs_probe_ci_pp": {
       "ci": null,
       "commit": "ccb3ce3",
@@ -6961,7 +6972,7 @@
     },
     "hu_extension_rescue": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "5.0\\%",
       "key": "hu_extension_rescue",
       "latex_macro": "RvHUExtensionRescue",
@@ -6972,7 +6983,7 @@
     },
     "hu_lenses_head_retention": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "78.5\\%",
       "key": "hu_lenses_head_retention",
       "latex_macro": "RvHULensesHeadRetention",
@@ -6983,7 +6994,7 @@
     },
     "hu_lenses_neutral_head_retention": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "80.7\\%",
       "key": "hu_lenses_neutral_head_retention",
       "latex_macro": "RvHULensesNeutralHeadRetention",
@@ -6994,7 +7005,7 @@
     },
     "hu_probe_head_retention": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "80.1\\%",
       "key": "hu_probe_head_retention",
       "latex_macro": "RvHUProbeHeadRetention",
@@ -7005,7 +7016,7 @@
     },
     "hu_probe_rescue": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "40.9\\%",
       "key": "hu_probe_rescue",
       "latex_macro": "RvHUProbeRescue",
@@ -7016,7 +7027,7 @@
     },
     "hu_rescue_p": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "0.062",
       "key": "hu_rescue_p",
       "latex_macro": "RvHURescueP",
@@ -7027,7 +7038,7 @@
     },
     "hu_rescue_positive": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "5/5",
       "key": "hu_rescue_positive",
       "latex_macro": "RvHURescuePositive",
@@ -7038,7 +7049,7 @@
     },
     "hu_union_delta": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "12.3~pp",
       "key": "hu_union_delta",
       "latex_macro": "RvHUUnionDelta",
@@ -7049,7 +7060,7 @@
     },
     "hu_union_positive": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "4/5",
       "key": "hu_union_positive",
       "latex_macro": "RvHUUnionPositive",
@@ -7060,7 +7071,7 @@
     },
     "hu_union_repeat_fresh": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "54.5\\%",
       "key": "hu_union_repeat_fresh",
       "latex_macro": "RvHUUnionRepeatFresh",
@@ -7071,7 +7082,7 @@
     },
     "hu_union_repeat_probe": {
       "ci": null,
-      "commit": "fe99eb5",
+      "commit": "1469669",
       "formatted": "66.7\\%",
       "key": "hu_union_repeat_probe",
       "latex_macro": "RvHUUnionRepeatProbe",
@@ -12187,8 +12198,8 @@
       "value": 0.2589
     }
   },
-  "entry_count": 1050,
-  "generated_at_utc": "2026-12-06T13:33:38.907521+00:00",
+  "entry_count": 1051,
+  "generated_at_utc": "2026-12-06T13:36:09.918615+00:00",
   "git_commit": "ccb3ce3",
   "primary_mapper_slot": "secondary",
   "schema_version": "1.0"
