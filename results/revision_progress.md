@@ -169,3 +169,10 @@ Resume from this file alone. Branch: `reviewer-revision`. Never push. Audit: `~/
 
 - Replaced the obsolete sprint README with an accurate reviewer-revision README: current evidence status, confirmatory/follow-up audit trails, quality gates, safety scope, and table-inspection instructions.
 - Known remaining reproducibility limitation: the manuscript scaffold remains private under `research/` pending human review, and bulk raw run outputs are not tracked; `results/runs/MANIFEST.sha256` covers archived artifacts. This must be resolved or explicitly disclosed before final submission.
+
+### Confirmatory run completed and reported (2026-12-07 IST, local machine)
+
+- The Devin VM was suspended (out of quota) mid-run; its partial confirmatory outputs were never synced. The frozen command `scripts/run_confirmatory.py --adaptive no --workers 24` was restarted from zero on the local machine at 2026-12-06 23:2x IST under a watchdog and wrote `COMPLETED` at ~10:57 IST on 2026-12-07 (9,826 ledger entries, 320 cell files, no restarts). Frozen paths were unchanged from `confirmatory-freeze` throughout.
+- `scripts/analyze_confirmatory.py` -> `results/summary/rev_confirm.json` (40 bundles). Holm family P1, P2, P3-M1, P3-M2, P5: P1 confirmed (Holm p=0.012), P2 confirmed (0.0019), P3-M1 no difference detected (0.24), P3-M2 difference detected (0.0025), P5 not confirmed (0.24). P4 descriptive thresholds met (55.5% never detected).
+- Registry/macros: `paper/add_confirm_macros.py` (RvCf*, from rev_confirm.json) and `paper/add_rescue_macros.py` (RvRescue*, from `results/summary/rescue_dev.json`, copied from branch side/hackathon-revision-v2 commit f5c2073 without its frozen-path code). A full local `make paper` is NOT safe: local run outputs for FW2/E5d/head-union are older than the VM's and would drop 62 registry entries.
+- Manuscript (untracked `research/paper_scaffold/main.tex`) re-based on the "Completeness Illusion" hackathon version, keeping the later E5d correction and confirmatory design; Confirmatory Results section added from the template. Backup of the previous text: `~/paper_backups/pre_hackathon_port_main.tex`.
